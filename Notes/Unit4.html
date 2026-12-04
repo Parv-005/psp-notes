@@ -1952,7 +1952,8 @@ P[|Y(t)|\lt a]&=P[-a\lt Y(t)\lt a]\\
 
 <h3 id="pyqA">A. Definitions &amp; theory</h3>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q4a(ii)</span> Differentiate between strict-sense stationary and wide-sense stationary processes.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q4a(ii)</span></span>
+<p>Differentiate between strict-sense stationary and wide-sense stationary processes.</p>
 <details class="sol"><summary>Model answer</summary>
 <p><b>What to notice.</b> The examiner wants: both definitions with formulas, the "exact vs average" distinction, the implication SSS ⇒ WSS (with reason), the failure of the converse, and the Gaussian exception. A table scores well.</p>
 <p><b>SSS.</b> $X(t)$ is strict-sense stationary if, for every order $N$, all instants $t_1,\dots,t_N$ and every shift $T$,</p>
@@ -1972,7 +1973,8 @@ $$f_X(x_1,\dots,x_N;\,t_1,\dots,t_N)=f_X(x_1,\dots,x_N;\,t_1+T,\dots,t_N+T).$$
 <p><b>Why not the converse:</b> WSS constrains only means and correlations; the PDF shapes can still change with time (e.g. independent samples that are $N(0,1)$ at integer times and $U(-\sqrt3,\sqrt3)$ at other times: same mean 0 and variance 1, so WSS, but not SSS).</p>
 <p><b>Exception:</b> for a Gaussian process, WSS ⇒ SSS, because mean and covariance determine every Gaussian PDF.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES June 2026 Q4a</span> (5 marks) Define in detail: (i) stationary random process, (ii) ergodic process.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES June 2026 Q4a</span> (5 marks)</span>
+<p>Define in detail: (i) stationary random process, (ii) ergodic process.</p>
 <details class="sol"><summary>Model answer</summary>
 <p><b>What to notice.</b> "In detail" for 5 marks: give SSS and WSS for (i), time averages and the two kinds of ergodicity for (ii), one example and one non-example each.</p>
 <p><b>(i) Stationary process.</b> A random process whose statistical properties do not change with time, i.e. are invariant to a shift of the time origin.</p>
@@ -1992,7 +1994,8 @@ $$\langle x\rangle=\lim_{T\to\infty}\frac1{2T}\int_{-T}^Tx(t)\,dt,\qquad\mathcal
 <li><b>Importance:</b> ergodicity lets us estimate the mean, power and ACF of a process (e.g. noise) from one long recording.</li>
 </ul></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q5b</span> (5 marks) What do you understand by (i) an independent increment process, (ii) a stationary increment process, (iii) an ergodic random process? Explain with suitable examples.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q5b</span> (5 marks)</span>
+<p>What do you understand by (i) an independent increment process, (ii) a stationary increment process, (iii) an ergodic random process? Explain with suitable examples.</p>
 <details class="sol"><summary>Model answer</summary>
 <p><b>What to notice.</b> Definitions with formulas, and one worked example each. The binomial counting / Poisson process illustrate (i) and (ii) in one line each.</p>
 <p><b>(i) Independent increments.</b> $X(t)$ has independent increments if, for any $0\le t_1\lt t_2\lt\dots\lt t_n$, the increments</p>
@@ -2001,7 +2004,8 @@ $$X(t_1)-X(0),\ X(t_2)-X(t_1),\ \dots,\ X(t_n)-X(t_{n-1})$$
 <p><b>(ii) Stationary increments.</b> The distribution of $X(t+h)-X(s+h)$ is the same as that of $X(t)-X(s)$ for all $h$: it depends only on the interval length $t-s$. <em>Example:</em> Poisson process, $N(t+s)-N(s)\sim$ Poisson(λt) whatever $s$ is; random walk, $W_m-W_n$ has the same PMF as $W_{m-n}$. <em>Note:</em> a process with stationary independent increments and $X(0)=0$ has $E[X(t)]=\mu_1t$ and $\Var[X(t)]=\sigma_1^2t$, so the process itself is <b>not</b> stationary (Poisson: mean = variance = λt).</p>
 <p><b>(iii) Ergodic process.</b> A stationary process whose time averages over one sample function equal the ensemble averages: $\langle x\rangle=m_X$ (ergodic in mean), $\mathcal R_x(\tau)=R_X(\tau)$ (ergodic in ACF). <em>Example:</em> $X(t)=A\cos(\omega t+\Theta)$, Θ ~ U(−π, π): the time average of every sample function is 0 = $E[X(t)]$ and the time ACF is $\frac{A^2}{2}\cos\omega\tau=R_X(\tau)$. <em>Non-example:</em> $X(t)=A$ (random constant): time average $a$ varies from path to path, ensemble mean $E[A]$.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q4b</span> (5 marks) Define Gaussian random process and mention at least four properties.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q4b</span> (5 marks)</span>
+<p>Define Gaussian random process and mention at least four properties.</p>
 <details class="sol"><summary>Model answer</summary>
 <p><b>Definition.</b> A random process $X(t)$ is Gaussian if for every $n$ and every set of instants $t_1,\dots,t_n$, the RVs $X(t_1),\dots,X(t_n)$ are jointly Gaussian, with joint PDF</p>
 $$f_X(\mathbf x;\mathbf t)=\frac{1}{(2\pi)^{n/2}|\mathbf K|^{1/2}}\exp\Big\{-\tfrac12(\mathbf x-\boldsymbol\mu)^T\mathbf K^{-1}(\mathbf x-\boldsymbol\mu)\Big\},$$
@@ -2016,7 +2020,8 @@ $$f_X(\mathbf x;\mathbf t)=\frac{1}{(2\pi)^{n/2}|\mathbf K|^{1/2}}\exp\Big\{-\tf
 </ol>
 <p><b>Example:</b> thermal noise; the Wiener process (mean 0, $K=\alpha\min(t_1,t_2)$).</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2022 Q4b</span> (5 marks) Write a detailed note on the Gaussian random process. Show that if a Gaussian random process is WSS, then it is also SSS.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2022 Q4b</span> (5 marks)</span>
+<p>Write a detailed note on the Gaussian random process. Show that if a Gaussian random process is WSS, then it is also SSS.</p>
 <details class="sol"><summary>Model answer</summary>
 <p><b>What to notice.</b> Two halves: the note (definition + properties, as in the previous answer, kept shorter) and the proof (the main marks).</p>
 <p><b>Note.</b> $X(t)$ is a Gaussian process if any finite set of its samples is jointly Gaussian: $[X(t_1),\dots,X(t_n)]\sim N(\boldsymbol\mu,\mathbf K)$ with $\mu_i=m_X(t_i)$, $K_{ij}=K_X(t_i,t_j)$. It is fully described by $m_X(t)$ and $K_X(t_1,t_2)$. Uncorrelated samples are independent; linear filtering preserves Gaussianity; it models thermal noise (CLT). Example: zero-mean WSS Gaussian noise with $R_X(\tau)=4e^{-2|\tau|}$, for which $X(t)\sim N(0,4)$ at every $t$.</p>
@@ -2039,7 +2044,8 @@ f_X(\mathbf x;\,t_1+T,\dots,t_n+T)&=\frac{1}{(2\pi)^{n/2}|\mathbf K'|^{1/2}}e^{-
 <p><b>Step 4.</b> Since $n$, the $t_i$ and $T$ were arbitrary, $X(t)$ is SSS. ∎</p>
 <p><b>Remark.</b> The argument fails for non-Gaussian processes: equal means and covariances don't force equal PDFs, since higher-order moments can differ.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES June 2026 Q4c</span> (5 marks) If the random process is wide-sense stationary, prove that $R_{XX}(-\tau)=R_{XX}(\tau)$.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES June 2026 Q4c</span> (5 marks)</span>
+<p>If the random process is wide-sense stationary, prove that $R_{XX}(-\tau)=R_{XX}(\tau)$.</p>
 <details class="sol"><summary>Model answer</summary>
 <p><b>What to notice.</b> The whole proof is a change of variable plus the WSS property "the ACF doesn't depend on the starting time". State the definition first, then point out exactly where WSS is used.</p>
 <p><b>Definition.</b> For a WSS process, $R_{XX}(\tau)=E[X(t)X(t+\tau)]$, and this is the same for every $t$.</p>
@@ -2054,7 +2060,8 @@ R_{XX}(-\tau)&=E\big[X(t)\,X(t-\tau)\big] &&\why{definition with lag $-\tau$}\\
 <p><b>Interpretation.</b> The correlation between the present and τ seconds later equals the correlation between the present and τ seconds earlier, because a WSS process has no preferred time origin. Consequences: $R_{XX}$ is symmetric about τ = 0, its Fourier transform (the PSD) is real and even, and we only need $R_{XX}(\tau)$ for $\tau\ge0$.</p>
 <p class="small">To score full marks you may add the related facts $R_{XX}(0)=E[X^2(t)]\ge0$ and $|R_{XX}(\tau)|\le R_{XX}(0)$, and note that for two jointly WSS processes the analogue is $R_{XY}(-\tau)=R_{YX}(\tau)$, not evenness.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q5c</span> (5 marks) Write down the properties of the auto-correlation and cross-correlation function of a random process in detail.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q5c</span> (5 marks)</span>
+<p>Write down the properties of the auto-correlation and cross-correlation function of a random process in detail.</p>
 <details class="sol"><summary>Model answer</summary>
 <p><b>What to notice.</b> "In detail" means: state each property and give the one-line proof. Assume WSS / jointly WSS and state your convention $R_X(\tau)=E[X(t)X(t+\tau)]$, $R_{XY}(\tau)=E[X(t)Y(t+\tau)]$.</p>
 <p><b>Autocorrelation $R_X(\tau)$:</b></p>
@@ -2079,7 +2086,8 @@ R_{XX}(-\tau)&=E\big[X(t)\,X(t-\tau)\big] &&\why{definition with lag $-\tau$}\\
 
 <h3 id="pyqB">B. Mean, autocorrelation and the WSS test</h3>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q4b</span> &amp; <span class="tag-pyq">ES Nov–Dec 2024 Q4b(i)</span> $X(t)=A\cos(\omega_0t+\theta)$, $A$, $\omega_0$ constants, θ uniform on $(-\pi,\pi)$. Show that $X(t)$ is WSS.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q4b</span> &amp; <span class="tag-pyq">ES Nov–Dec 2024 Q4b(i)</span></span>
+<p>$X(t)=A\cos(\omega_0t+\theta)$, $A$, $\omega_0$ constants, θ uniform on $(-\pi,\pi)$. Show that $X(t)$ is WSS.</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> Only θ is random, and it is uniform over a full period (length 2π). So any sinusoid with θ (or 2θ) in its argument averages to 0 (warm-up W2). WSS needs two checks: constant mean and an ACF depending only on the lag.</p>
 <p><b>PDF of θ:</b> $f_\theta(\theta)=\frac{1}{2\pi}$ for $-\pi\lt\theta\lt\pi$.</p>
@@ -2104,7 +2112,8 @@ $$\boxed{R_X(\tau)=\frac{A^2}{2}\cos\omega_0\tau}$$
 <p><b>Conclusion.</b> The mean is constant (0) and the ACF depends only on τ, not on $t$. Also $E[X^2]=R_X(0)=\frac{A^2}{2}\lt\infty$. Hence $X(t)$ is <b>WSS</b>.</p>
 <p><b>Checks/interpretation.</b> $R_X(0)=A^2/2$ is the familiar average power of a sinusoid of amplitude $A$ ✓; $R_X$ is even and periodic with the same frequency as the signal ✓ (<a href="#acfprops">§5</a>). The random phase is what removes the time dependence: with a fixed phase the "process" would be a deterministic cosine whose mean $A\cos(\omega_0t+\theta_0)$ varies with $t$.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q4a</span> (5 marks) $X(t)=A\cos\omega_0t+B\sin\omega_0t$, $Y(t)=B\cos\omega_0t-A\sin\omega_0t$, where $A,B$ are uncorrelated zero-mean RVs with the same variance σ², and $\omega_0$ is a constant. $X(t)$ and $Y(t)$ are WSS. Find the cross-correlation $R_{XY}(t,t+\tau)$.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q4a</span> (5 marks)</span>
+<p>$X(t)=A\cos\omega_0t+B\sin\omega_0t$, $Y(t)=B\cos\omega_0t-A\sin\omega_0t$, where $A,B$ are uncorrelated zero-mean RVs with the same variance σ², and $\omega_0$ is a constant. $X(t)$ and $Y(t)$ are WSS. Find the cross-correlation $R_{XY}(t,t+\tau)$.</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> Everything random is in $A$ and $B$, and we know their second moments: $E[A^2]=E[B^2]=\sigma^2$ (zero mean ⇒ $E[A^2]=\Var A$) and $E[AB]=E[A]E[B]=0$ (uncorrelated, zero means). So: multiply out, keep only the $A^2$ and $B^2$ terms, then combine with a trig identity.</p>
 <p>Abbreviate $c_1=\cos\omega_0t$, $s_1=\sin\omega_0t$, $c_2=\cos\omega_0(t+\tau)$, $s_2=\sin\omega_0(t+\tau)$.</p>
@@ -2134,7 +2143,8 @@ $$\boxed{R_{XY}(\tau)=-\sigma^2\sin\omega_0\tau}$$
 <li>Bound: $|R_{XY}|\le\sigma^2=\sqrt{R_X(0)R_Y(0)}$ ✓.</li>
 </ul></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2022 Q4a</span> (5 marks) $Y(t)=e^{-At}\cos(\Omega t+\Theta)$ for $t\ge0$ and 0 elsewhere, where $A,\Omega,\Theta$ are independent and uniform on $[0,1]$, $[0,2]$ and $[0,2\pi]$ respectively. Find (i) $E[Y(t)]$, (ii) $R_{YY}(t_1,t_2)$, (iii) is the process WSS?</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2022 Q4a</span> (5 marks)</span>
+<p>$Y(t)=e^{-At}\cos(\Omega t+\Theta)$ for $t\ge0$ and 0 elsewhere, where $A,\Omega,\Theta$ are independent and uniform on $[0,1]$, $[0,2]$ and $[0,2\pi]$ respectively. Find (i) $E[Y(t)]$, (ii) $R_{YY}(t_1,t_2)$, (iii) is the process WSS?</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> Three independent RVs, so expectations of products split into products of expectations. Θ is uniform over a full period, so averaging over Θ first kills every term containing Θ, even though Ω is also random (condition on Ω: for each fixed Ω the phase average is 0). The factor $e^{-At}$ is what will spoil stationarity.</p>
 <p>Take $t,t_1,t_2\ge0$ (for negative times $Y=0$, so the mean and ACF are 0 there).</p>
@@ -2172,7 +2182,8 @@ $$E[Y^2(t)]=R_{YY}(t,t)=\frac{1-e^{-2t}}{2t}\cdot\frac12=\frac{1-e^{-2t}}{4t}$$
 <p>decreases with $t$ (it is ½ at $t\to0$, 0.123 at $t=2$, and tends to 0). Hence the process is <b>not WSS</b> (and not SSS).</p>
 <p><b>Interpretation.</b> Each sample function is a damped cosine with a random decay rate, random frequency and random phase. The random phase makes the mean zero, but the damping makes the power die out over time, which no stationary process can do.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q4a</span> (5 marks) $X(t)=Ae^{-Bt}$, $t\gt0$, where $A,B$ are independent and uniform on $[-1,1]$ and $[0,1]$. (i) Find the first-order density of the process. (ii) Compute $E[X(t)]$. (iii) Determine $R_{XX}(t,u)$. (iv) Is $X(t)$ WSS?</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q4a</span> (5 marks)</span>
+<p>$X(t)=Ae^{-Bt}$, $t\gt0$, where $A,B$ are independent and uniform on $[-1,1]$ and $[0,1]$. (i) Find the first-order density of the process. (ii) Compute $E[X(t)]$. (iii) Determine $R_{XX}(t,u)$. (iv) Is $X(t)$ WSS?</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> Parts (ii)–(iv) are routine: split expectations by independence. Part (i) is the hard part: $X(t)$ is a function of <em>two</em> RVs. The clean way is to <b>condition on $B$</b>: for fixed $B=b$, $X(t)=Ae^{-bt}$ is just a scaled uniform, which is uniform. Then average the conditional PDF over $b$ (total probability for densities: $f_X(x)=\int f_{X|B}(x|b)\,f_B(b)\,db$).</p>
 <p>Fix $t\gt0$ throughout.</p>
@@ -2223,7 +2234,8 @@ R_{XX}(t,u)&=E\big[Ae^{-Bt}\cdot Ae^{-Bu}\big]\\
 <p><b>(iv) WSS?</b> The mean is constant, but $R_{XX}(t,u)$ depends on $t+u$, not on $t-u$. E.g. $E[X^2(t)]=R_{XX}(t,t)=\frac{1-e^{-2t}}{6t}$ falls from $\frac13$ (as $t\to0$) towards 0. So $X(t)$ is <b>not WSS</b>.</p>
 <p><b>Interpretation.</b> Every sample function is an exponential decaying towards 0 from a random start $A$ at a random rate $B$. As time passes all paths squeeze towards 0: that's why the PDF gets taller and narrower (a flat top of width $2e^{-t}$) and the power decays.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q4a</span> (5 marks) The autocorrelation function of a random process is $R_{XX}(\tau)=25+\dfrac{4}{1+6\tau^2}$. Calculate the mean and variance of the process.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q4a</span> (5 marks)</span>
+<p>The autocorrelation function of a random process is $R_{XX}(\tau)=25+\dfrac{4}{1+6\tau^2}$. Calculate the mean and variance of the process.</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> $R_{XX}$ is given as a function of τ only, so the process is WSS. Two ACF properties do all the work: $R_X(0)=E[X^2]$ (total power) and $R_X(\infty)=m_X^2$ (DC power), valid since there is no periodic component.</p>
 <p><b>Step 1: the mean.</b> As $|\tau|\to\infty$ the covariance dies out and only the mean's contribution remains:</p>
@@ -2248,7 +2260,8 @@ $$\begin{aligned}
 
 <h3 id="pyqC">C. Ergodicity</h3>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q4c</span> (5 marks) Define an ergodic random process. Given $X(t)=A\cos(\omega t+\theta)$, where $A,\omega$ are constants and θ is uniform over $(-\pi,\pi)$. Is $X(t)$ ergodic in both mean and autocorrelation? Justify.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q4c</span> (5 marks)</span>
+<p>Define an ergodic random process. Given $X(t)=A\cos(\omega t+\theta)$, where $A,\omega$ are constants and θ is uniform over $(-\pi,\pi)$. Is $X(t)$ ergodic in both mean and autocorrelation? Justify.</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> Compute four things and compare in pairs: ensemble mean vs time mean, ensemble ACF vs time ACF. The ensemble side is the standard WSS calculation (<a href="#pyqB">§17B</a>). For the time side, fix the outcome θ (one sample function) and average over $t$ from −T to T, then let T → ∞.</p>
 <p><b>Definition.</b> A WSS process is ergodic if time averages of (almost) every sample function equal the ensemble averages. Ergodic in the mean: $\langle x\rangle=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}x(t)dt=E[X(t)]$. Ergodic in the autocorrelation: $\mathcal R_x(\tau)=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}x(t)x(t+\tau)dt=R_X(\tau)$.</p>
@@ -2277,7 +2290,8 @@ $$\begin{aligned}
 
 <h3 id="pyqD">D. Gaussian processes: numericals</h3>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q4b</span> (5 marks) $X(t)$ is a continuous-time Gaussian WSS process with mean $m_X=1$ and $R_X(\tau)=3-|\tau|$ for $-2\le\tau\le2$, and $R_X(\tau)=1$ elsewhere. (1) Find the joint PDF of $X(3)$, $X(-2)$. (2) Find $E[(X(1)+X(2)+X(3))^2]$.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q4b</span> (5 marks)</span>
+<p>$X(t)$ is a continuous-time Gaussian WSS process with mean $m_X=1$ and $R_X(\tau)=3-|\tau|$ for $-2\le\tau\le2$, and $R_X(\tau)=1$ elsewhere. (1) Find the joint PDF of $X(3)$, $X(-2)$. (2) Find $E[(X(1)+X(2)+X(3))^2]$.</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> A Gaussian process is pinned down by its mean and <em>covariance</em>, so first convert the given <em>correlation</em> into covariance: $K_X(\tau)=R_X(\tau)-m_X^2=R_X(\tau)-1$. For part (2), expand the square: a mean-square of a sum of samples is the double sum of $R$ over all pairs (<a href="#acfprops">§5</a>).</p>
 <p><b>Step 0: autocovariance.</b></p>
@@ -2300,7 +2314,8 @@ E\big[(X_1+X_2+X_3)^2\big]&=\sum_{i=1}^3\sum_{j=1}^3R_X(i-j)\\
 <p>(The off-diagonal pairs are (1,2) gap 1, (2,3) gap 1, (1,3) gap 2.)</p>
 <p><b>Check by mean + variance.</b> $S=X_1+X_2+X_3$ has mean $3m_X=3$ and variance $\sum\sum K(i-j)=3(2)+2[1+1+0]=10$, so $E[S^2]=10+3^2=19$ ✓.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q5c</span> (5 marks) $X(t)$ is a continuous-time Gaussian random process with mean $m_X(t)=3t$ and covariance $C_X(t_1,t_2)=9e^{-2|t_1-t_2|}$. Find $P[X(3)\lt6]$ and $P[X(1)+X(2)\gt2]$.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q5c</span> (5 marks)</span>
+<p>$X(t)$ is a continuous-time Gaussian random process with mean $m_X(t)=3t$ and covariance $C_X(t_1,t_2)=9e^{-2|t_1-t_2|}$. Find $P[X(3)\lt6]$ and $P[X(1)+X(2)\gt2]$.</p>
 <details class="sol"><summary>Solution</summary>
 <p class="small">The paper prints $9e^{2|t_1-t_2|}$; that would violate $|C(\tau)|\le C(0)$ (it would grow without bound), so it must be $9e^{-2|t_1-t_2|}$, as in Leon-Garcia's version of this problem.</p>
 <p><b>What to notice.</b> The process is <em>not</em> WSS (mean $3t$ changes), but that doesn't matter: for a Gaussian process each sample, and each linear combination of samples, is Gaussian with mean and variance computed from $m_X(t)$ and $C_X$. Then standardise and use the Q-function.</p>
@@ -2333,7 +2348,8 @@ P[S\gt2]&=P\Big[Z\gt\frac{2-9}{4.521}\Big]\\
 
 <h3 id="pyqE">E. Discrete-time processes &amp; random walk</h3>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q4c</span> (5 marks) $X_n$ is a sequence of independent Bernoulli RVs, an iid process taking values in {0, 1}. An up–down counter is driven by +1 or −1: the input is $D_n=2X_n-1$, i.e. $D_n=+1$ if $X_n=1$ and $-1$ if $X_n=0$. Find the mean and variance of $D_n$.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q4c</span> (5 marks)</span>
+<p>$X_n$ is a sequence of independent Bernoulli RVs, an iid process taking values in {0, 1}. An up–down counter is driven by +1 or −1: the input is $D_n=2X_n-1$, i.e. $D_n=+1$ if $X_n=1$ and $-1$ if $X_n=0$. Find the mean and variance of $D_n$.</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> $D_n$ is a linear function of a Bernoulli RV, so use $E[aX+b]=aE[X]+b$ and $\Var[aX+b]=a^2\Var X$. Let $P(X_n=1)=p$ (the paper doesn't give $p$; for a fair source take $p=\frac12$).</p>
 <p><b>PMF of $D_n$:</b> $P(D_n=1)=p$, $P(D_n=-1)=1-p$.</p>
@@ -2352,7 +2368,8 @@ $$\begin{aligned}
 <p><b>For $p=\frac12$:</b> mean 0, variance 1.</p>
 <p><b>Going further (the counter itself).</b> The counter value after $n$ inputs is the random walk $W_n=\sum_{k=1}^nD_k$, with mean $n(2p-1)$, variance $4np(1-p)$ and autocovariance $4p(1-p)\min(n,m)$ (<a href="#walk">§11</a>). The input process $D_n$ is iid, so it is SSS and WSS with $R_D[n,m]=(2p-1)^2$ for $n\ne m$ and 1 for $n=m$; the counter $W_n$ is not stationary.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q4c</span> (5 marks) Describe the random walk process in detail. Derive the expressions for the second-order joint PMF, the mean and the autocorrelation function.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q4c</span> (5 marks)</span>
+<p>Describe the random walk process in detail. Derive the expressions for the second-order joint PMF, the mean and the autocorrelation function.</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> Structure: definition → why it is a sum process (independent and stationary increments, Markov) → first-order PMF (needed for the second-order one) → second-order PMF by splitting into increments → mean → autocovariance → ACF. All derivations are in <a href="#walk">§11</a>; here is the exam-length version.</p>
 <p><b>Description.</b> Let $X_k$ be iid Bernoulli($p$) and $Y_k=2X_k-1\in\{+1,-1\}$ with $P(Y_k=1)=p$. The random walk is</p>
@@ -2390,7 +2407,8 @@ R_W[n,m]&=K_W[n,m]+E[W_n]E[W_m]\\
 
 <h3 id="pyqF">F. Poisson and Wiener processes</h3>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q5a</span> (5 marks) (i) What is a Poisson process? (ii) Let $\{N(t),t\in[0,\infty)\}$ be a Poisson process with rate λ = 0.5. (a) Find the probability of no arrivals in (3, 5]. (b) Find the probability that there is exactly one arrival in each of the intervals (0, 1], (1, 2], (2, 3] and (3, 4].</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q5a</span> (5 marks)</span>
+<p>(i) What is a Poisson process? (ii) Let $\{N(t),t\in[0,\infty)\}$ be a Poisson process with rate λ = 0.5. (a) Find the probability of no arrivals in (3, 5]. (b) Find the probability that there is exactly one arrival in each of the intervals (0, 1], (1, 2], (2, 3] and (3, 4].</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>(i) Definition.</b> A counting process $N(t)$ is a Poisson process with rate $\lambda\gt0$ if (1) $N(0)=0$; (2) it has independent increments; (3) the number of arrivals in any interval of length $t$ is Poisson with mean λt: $P[N(s+t)-N(s)=k]=\frac{(\lambda t)^ke^{-\lambda t}}{k!}$, $k=0,1,\dots$ Equivalently, the inter-arrival times are iid exponential with mean $1/\lambda$. Consequences: $E[N(t)]=\Var[N(t)]=\lambda t$, stationary increments, not stationary itself.</p>
 <p><b>What to notice for (ii).</b> Only the <em>length</em> of each interval matters (stationary increments), and disjoint intervals are independent (independent increments).</p>
@@ -2410,7 +2428,8 @@ P[\text{one in each}]&=\prod_{k=1}^{4}P\big[N(k)-N(k-1)=1\big] &&\why{independen
 \end{aligned}$$
 <p><b>Sanity check.</b> $P[N(1)=1]=0.5e^{-0.5}=0.303$; four independent events of probability 0.303 each: $0.303^4\approx0.0085$ ✓. Note this is much smaller than $P[N(4)=4]=\frac{2^4e^{-2}}{24}=0.090$, because "exactly 4 in total" allows them to bunch up, while (b) forces one per interval.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q4c</span> (5 marks) Patients arrive at a doctor's office according to a Poisson process with rate λ = 1/10 per minute. The doctor will not see a patient until at least 3 patients are in the waiting room. (i) Find the expected waiting time until the first patient is admitted to see the doctor. (ii) What is the probability that nobody is admitted to see the doctor in the first hour?</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q4c</span> (5 marks)</span>
+<p>Patients arrive at a doctor's office according to a Poisson process with rate λ = 1/10 per minute. The doctor will not see a patient until at least 3 patients are in the waiting room. (i) Find the expected waiting time until the first patient is admitted to see the doctor. (ii) What is the probability that nobody is admitted to see the doctor in the first hour?</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> "The first patient is admitted" happens exactly when the <b>3rd</b> patient arrives. So the waiting time is the 3rd arrival time $T_3$, which is Erlang(3, λ) (sum of 3 iid exponential inter-arrival times). For (ii), switch from a statement about $T_3$ to a statement about the count $N(t)$, which is Poisson: "$T_3\gt60$" ⇔ "fewer than 3 arrivals in 60 minutes".</p>
 <p><b>(i)</b> $T_3=\tau_1+\tau_2+\tau_3$, each $\tau_i\sim$ Exp(λ) with mean $1/\lambda=10$ min:</p>
@@ -2431,7 +2450,8 @@ P[\text{nobody admitted in first hour}]&=P[T_3\gt60]\\
 <div data-plot="poisPmf6"></div>
 <p><b>Interpretation.</b> On average 6 patients arrive per hour, so having fewer than 3 is unusual (about 6%). Equivalent route (longer): integrate the Erlang PDF, $P[T_3\gt60]=\int_{60}^{\infty}\frac{\lambda(\lambda x)^2}{2}e^{-\lambda x}dx$, which gives the same $25e^{-6}$.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2022 Q4c</span> (5 marks) Let $X(t)$ be a Poisson process with rate λ. Find $P\big(X(t-d)=k\mid X(t)=j\big)$, $d\gt0$.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2022 Q4c</span> (5 marks)</span>
+<p>Let $X(t)$ be a Poisson process with rate λ. Find $P\big(X(t-d)=k\mid X(t)=j\big)$, $d\gt0$.</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> We condition on the <em>later</em> count. $X(t-d)$ and $X(t)$ overlap, so they are dependent. Rewrite the joint event using the non-overlapping pieces $[0,t-d]$ and $(t-d,t]$, then apply independent and stationary increments, then Bayes' definition of conditional probability. Assume $0\lt d\lt t$ and write $s=t-d$.</p>
 <p><b>Step 1: conditional probability.</b></p>
@@ -2453,7 +2473,8 @@ $$\boxed{P\big(X(t-d)=k\mid X(t)=j\big)=\binom{j}{k}\Big(\frac{t-d}{t}\Big)^k\Bi
 <p><b>Interpretation.</b> Given $j$ arrivals in $[0,t]$, each arrival independently lies in the earlier part $[0,t-d]$ with probability $\frac{t-d}{t}$ (they are uniformly scattered, Example 12.2). So the number in the earlier part is Binomial$\big(j,\frac{t-d}{t}\big)$, and the rate λ doesn't matter. Check: summing over $k$ gives $\big(\frac{t-d}{t}+\frac dt\big)^j=1$ ✓; mean $j\frac{t-d}{t}$.</p>
 <div data-plot="es22c"></div></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q4a(i)</span> Write a short note on the Wiener process. State the expectation, variance, autocorrelation and autocovariance function for a Wiener process $X(t)$.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q4a(i)</span></span>
+<p>Write a short note on the Wiener process. State the expectation, variance, autocorrelation and autocovariance function for a Wiener process $X(t)$.</p>
 <details class="sol"><summary>Model answer</summary>
 <p><b>Short note.</b> The Wiener process (Brownian motion) models the position of a particle buffeted by countless molecular collisions. It is the limit of a symmetric random walk with step size $h$ taken every δ seconds, as δ → 0 with $h^2=\alpha\delta$ (so the variance stays finite). By the CLT the limit is Gaussian. Formally, $\{X(t),t\ge0\}$ is a Wiener process with parameter α (or σ²) if</p>
 <ol>

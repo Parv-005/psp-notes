@@ -1158,7 +1158,8 @@ W_q&=\frac{0.5143}{2.537}=0.2027\ \text{hr}=12.2\ \text{min}.
 <!-- ---------------- A ---------------- -->
 <h3 id="pyqA">A. The Markov property</h3>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2022 Q5b</span> (5 marks) Define and explain Markov process. Consider the moving average of a Bernoulli sequence: $Y_n=\frac13(X_n+X_{n-1}+X_{n-2})$, where the $X_i$ are independent Bernoulli random variables with $p=\frac12$. Is $Y_n$ a Markov process?</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2022 Q5b</span> (5 marks)</span>
+<p>Define and explain Markov process. Consider the moving average of a Bernoulli sequence: $Y_n=\frac13(X_n+X_{n-1}+X_{n-2})$, where the $X_i$ are independent Bernoulli random variables with $p=\frac12$. Is $Y_n$ a Markov process?</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>Part 1: definition (model answer).</b> A random process $X_n$ is a <b>Markov process</b> if, given its present value, its future is independent of its past:</p>
 $$P[X_{n+1}=x_{n+1}\mid X_n=x_n,\ X_{n-1}=x_{n-1},\dots,X_0=x_0]=P[X_{n+1}=x_{n+1}\mid X_n=x_n]$$
@@ -1197,7 +1198,8 @@ $$P\big[Y_n=1\mid Y_{n-1}=\tfrac23,\ Y_{n-2}=1\big]=0\ \ne\ \tfrac16=P\big[Y_n=1
 
 <p><b>Interpretation.</b> "$Y_{n-1}=\frac23$" means two of the three bits in the window are 1. Alone, it leaves open which bit is 0. "$Y_{n-2}=1$" tells us the old bits $X_{n-2},X_{n-3}$ were 1, so the 0 must be the newest bit $X_{n-1}$, which stays in the window and blocks $Y_n=1$. This is the three-term version of the lecturer's two-term example (§1). A moving average of iid variables is never Markov for this reason. (The triple $(X_n,X_{n-1},X_{n-2})$, an 8-state chain, <em>is</em> Markov.)</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q5b</span> (5 marks) Let $X_n$ be an iid random process. Show that $X_n$ is a Markov process and give its one-step transition probability matrix.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q5b</span> (5 marks)</span>
+<p>Let $X_n$ be an iid random process. Show that $X_n$ is a Markov process and give its one-step transition probability matrix.</p>
 <details class="sol"><summary>Solution</summary>
 <p class="small">(The printed paper says "id-valued"; it means iid, independent and identically distributed.)</p>
 <p><b>What to notice.</b> Independence is a much stronger property than the Markov property. If the next value is independent of <em>everything</em> before it, then in particular conditioning on the whole past or on the present alone gives the same answer: both equal the unconditional probability.</p>
@@ -1224,7 +1226,8 @@ $$P=\begin{bmatrix}a_0&a_1&a_2&\cdots\\a_0&a_1&a_2&\cdots\\a_0&a_1&a_2&\cdots\\\
 <!-- ---------------- B ---------------- -->
 <h3 id="pyqB">B. Discrete-time Markov chain numericals</h3>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2022 Q5c</span> (5 marks) Consider the DTMC with 3 states $\{1,2,3\}$ and transition matrix $P=\begin{bmatrix}1/2&1/4&1/4\\1/3&0&2/3\\1/2&1/2&0\end{bmatrix}$. (i) Compute $P(X_3=1,X_2=2,X_1=3)$ if $P(X_1=1)=P(X_1=2)=\frac14$. (ii) Draw the state-transition diagram and comment on the states.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2022 Q5c</span> (5 marks)</span>
+<p>Consider the DTMC with 3 states $\{1,2,3\}$ and transition matrix $P=\begin{bmatrix}1/2&1/4&1/4\\1/3&0&2/3\\1/2&1/2&0\end{bmatrix}$. (i) Compute $P(X_3=1,X_2=2,X_1=3)$ if $P(X_1=1)=P(X_1=2)=\frac14$. (ii) Draw the state-transition diagram and comment on the states.</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> (i) is a <b>path probability</b>. In time order the path is $X_1=3\to X_2=2\to X_3=1$. The chain starts (for this question) at time 1, so we need $P(X_1=3)$, which we get from the fact that the initial PMF sums to 1. Then multiply one transition probability per step (§2). (ii) is classification (§7).</p>
 <p><b>(i) Step 1: the missing initial probability.</b></p>
@@ -1264,7 +1267,8 @@ $$\begin{aligned}
 $$\pi=\Big[\tfrac{16}{35},\ \tfrac{9}{35},\ \tfrac{10}{35}\Big]\approx[0.457,\ 0.257,\ 0.286].$$
 <p>Check the first equation: $\frac12\cdot\frac{16}{35}+\frac13\cdot\frac9{35}+\frac12\cdot\frac{10}{35}=\frac{8+3+5}{35}=\frac{16}{35}$ ✓. In the long run the chain spends about 46% of its time in state 1.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q5a</span> (5 marks) Consider the Markov chain shown below (1→1: ¼, 1→2: ½, 1→3: ¼; 2→1: ⅓, 2→3: ⅔; 3→1: ½, 3→3: ½). (i) Find $P(X_4=3\mid X_3=2)$. (ii) Find $P(X_3=1\mid X_2=1)$. (iii) If $P(X_0=1)=\frac13$, find $P(X_0=1,X_1=2)$. (iv) If $P(X_0=1)=\frac13$, find $P(X_0=1,X_1=2,X_2=3)$.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q5a</span> (5 marks)</span>
+<p>Consider the Markov chain shown below (1→1: ¼, 1→2: ½, 1→3: ¼; 2→1: ⅓, 2→3: ⅔; 3→1: ½, 3→3: ½). (i) Find $P(X_4=3\mid X_3=2)$. (ii) Find $P(X_3=1\mid X_2=1)$. (iii) If $P(X_0=1)=\frac13$, find $P(X_0=1,X_1=2)$. (iv) If $P(X_0=1)=\frac13$, find $P(X_0=1,X_1=2,X_2=3)$.</p>
 <details class="sol"><summary>Solution</summary>
 <figure class="diagram"><div id="fig-nd24"></div><figcaption>ES Nov–Dec 2024 Q5a (redrawn)</figcaption></figure>
 <p><b>What to notice.</b> Everything is a <b>one-step</b> transition probability or a short path. For a homogeneous chain $P(X_{n+1}=j\mid X_n=i)=p_{ij}$ for every $n$: the time indices 3, 4 or 2, 3 are irrelevant. First turn the diagram into a matrix (rows = from, columns = to):</p>
@@ -1288,7 +1292,8 @@ P(X_0=1,X_1=2,X_2=3)&=P(X_0=1)\,P(X_1=2\mid X_0=1)\,P(X_2=3\mid X_1=2,X_0=1)\\
 <p><b>Why we never needed $P(X_0=2)$ or $P(X_0=3)$:</b> every event here fixes $X_0=1$. If a question asked for $P(X_1=2)$ alone, we would need the full initial PMF: $P(X_1=2)=\sum_iP(X_0=i)p_{i2}$.</p>
 <p class="small"><b>Extra for revision:</b> this chain is irreducible (1→2→3→1) and aperiodic (self-loops at 1 and 3), with stationary distribution $\pi=\big[\frac38,\frac3{16},\frac7{16}\big]$ (check column 2: $\frac12\pi_1=\frac3{16}=\pi_2$ ✓).</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q5c</span> (5 marks) A 2-state homogeneous DTMC $X_n$ has transition matrix $P=\begin{bmatrix}1-p&p\\q&1-q\end{bmatrix}$. (i) Find the PMF of the DTMC at time 3 if the initial PMF vector is $[p_0\ \ p_1]$. (ii) Given that the DTMC is in state 0 at time 5, what is the probability that it will be in state 1 at time 8?</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q5c</span> (5 marks)</span>
+<p>A 2-state homogeneous DTMC $X_n$ has transition matrix $P=\begin{bmatrix}1-p&p\\q&1-q\end{bmatrix}$. (i) Find the PMF of the DTMC at time 3 if the initial PMF vector is $[p_0\ \ p_1]$. (ii) Given that the DTMC is in state 0 at time 5, what is the probability that it will be in state 1 at time 8?</p>
 <details class="sol"><summary>Solution</summary>
 <figure class="diagram"><div id="fig-es25"></div><figcaption>ES 2025 Q5c: the general two-state chain</figcaption></figure>
 <p><b>What to notice.</b> This is the general two-state chain of §6 with $a=p$, $b=q$. (i) asks for $\mathbf p(3)=\mathbf p(0)P^3$; (ii) asks for a 3-step transition probability $p_{01}(3)$ (from time 5 to time 8, homogeneous ⇒ only the gap 3 matters). Rather than cubing a symbolic matrix blindly, derive the recursion; it gives a clean answer. To avoid a clash of letters, write the initial PMF as $[p_0,\ p_1]$ with $p_0+p_1=1$, and put $r=1-p-q$.</p>
@@ -1329,7 +1334,8 @@ $$P(X_8=1\mid X_5=0)=p\,\big[1+(1-p-q)+(1-p-q)^2\big].$$
 <p><b>Check by paths</b> ($n=3$, from 0 to 1): the expanded form says "leave 0 at some step and end in 1". With $p=0.2$, $q=0.3$: $0.2(1+0.5+0.25)=0.35$ ✓ (same as above).</p>
 <p><b>Interpretation.</b> As the gap grows, $(1-p-q)^n\to0$ (if $0\lt p+q\lt2$) and $p_{01}(n)\to\frac{p}{p+q}=\pi_1$: three steps after time 5 the chain has already partly forgotten that it was in state 0.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES June 2026 Q5a</span> (5 marks) A man's smoking habits are as follows. If he smokes filter cigarettes one week, he switches to nonfilter cigarettes the next week with probability 0.2. On the other hand, if he smokes nonfilter cigarettes one week, there is a probability of 0.7 that he will smoke nonfilter cigarettes the next week as well. In the long run, how often does he smoke filter cigarettes?</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES June 2026 Q5a</span> (5 marks)</span>
+<p>A man's smoking habits are as follows. If he smokes filter cigarettes one week, he switches to nonfilter cigarettes the next week with probability 0.2. On the other hand, if he smokes nonfilter cigarettes one week, there is a probability of 0.7 that he will smoke nonfilter cigarettes the next week as well. In the long run, how often does he smoke filter cigarettes?</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> The state is "what he smokes this week": F (filter) or N (nonfilter). Each row of $P$ is given by one number; the other entry is the complement. "In the long run, how often" = the stationary probability $\pi_F$ (by ergodicity it is both the long-run probability and the long-run fraction of weeks, §8).</p>
 <p><b>Step 1: transition matrix</b> (order F, N):</p>
@@ -1356,7 +1362,8 @@ $$\begin{aligned}
 <p><b>Answer:</b> in the long run he smokes filter cigarettes <b>60% of the weeks</b> ($\frac35$ of the time).</p>
 <p><b>Interpretation.</b> Although he leaves filter less readily (0.2) than he leaves nonfilter (0.3), both habits are sticky; the ratio of the leaving probabilities decides the split: $\pi_F/\pi_N=0.3/0.2$.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES June 2026 Q5b</span> (5 marks) A gambler's luck follows a pattern. If he wins a game, the probability of winning the next game is 0.6. However, if he loses a game, the probability of losing the next game is 0.7. There is an even chance that the gambler wins the first game. (i) What is the probability that he wins the second game? (ii) What is the probability that he wins the third game? (iii) In the long run, how often will he win?</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES June 2026 Q5b</span> (5 marks)</span>
+<p>A gambler's luck follows a pattern. If he wins a game, the probability of winning the next game is 0.6. However, if he loses a game, the probability of losing the next game is 0.7. There is an even chance that the gambler wins the first game. (i) What is the probability that he wins the second game? (ii) What is the probability that he wins the third game? (iii) In the long run, how often will he win?</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> State = result of the current game: W or L. "Even chance he wins the first game" is the initial PMF, attached to game 1. Games 2 and 3 are one and two steps later: $\mathbf p(2)=\mathbf p(1)P$, $\mathbf p(3)=\mathbf p(2)P$. "Long run" = stationary distribution.</p>
 <p><b>Transition matrix</b> (order W, L): from W, win 0.6, lose 0.4; from L, lose 0.7, win 0.3.</p>
@@ -1386,7 +1393,8 @@ $$\begin{aligned}
 <div data-plot="gambler"></div>
 <p><b>Interpretation.</b> In the long run he wins 3 games out of 7 (about 43%). The sequence 0.5, 0.45, 0.435, … approaches 3/7, the gap shrinking by the factor $1-0.4-0.3=0.3$ each game (§6): $0.5-\frac37=0.0714$, then $0.0214$, then $0.0064$.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES June 2026 Q5c</span> (5 marks) For a Markov chain, the transition matrix is $P=\begin{pmatrix}1/2&1/2\\3/4&1/4\end{pmatrix}$ with initial probability distribution $p^{(0)}=\big(\frac14,\frac34\big)$. Find (i) $P^{(2)}_{21}$, $P^{(2)}_{12}$ and (ii) $p^{(2)}$.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES June 2026 Q5c</span> (5 marks)</span>
+<p>For a Markov chain, the transition matrix is $P=\begin{pmatrix}1/2&1/2\\3/4&1/4\end{pmatrix}$ with initial probability distribution $p^{(0)}=\big(\frac14,\frac34\big)$. Find (i) $P^{(2)}_{21}$, $P^{(2)}_{12}$ and (ii) $p^{(2)}$.</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> The states are labelled 1 and 2 (row 1 = state 1). $P^{(2)}_{ij}$ is entry $(i,j)$ of $P^2$ (Chapman–Kolmogorov, §4): row $i$ of $P$ times column $j$ of $P$. $p^{(2)}=p^{(0)}P^2$ (§5).</p>
 <figure class="diagram"><div id="fig-es26"></div><figcaption>ES June 2026 Q5c</figcaption></figure>
@@ -1413,7 +1421,8 @@ p^{(2)}&=p^{(0)}P^2=\Big[\tfrac14,\ \tfrac34\Big]\begin{bmatrix}5/8&3/8\\9/16&7/
 <!-- ---------------- C ---------------- -->
 <h3 id="pyqC">C. Birth–death processes</h3>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q4b(ii)</span> Define Birth–Death process with state transition diagram and equilibrium equations.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q4b(ii)</span></span>
+<p>Define Birth–Death process with state transition diagram and equilibrium equations.</p>
 <details class="sol"><summary>Solution (model answer)</summary>
 <p><b>Definition.</b> A birth–death process is a continuous-time Markov chain $N(t)$ on the states $\{0,1,2,\dots\}$ (e.g. the number of customers in a system) such that:</p>
 <ol>
@@ -1440,7 +1449,8 @@ $$p_n=\frac{\lambda_0\lambda_1\cdots\lambda_{n-1}}{\mu_1\mu_2\cdots\mu_n}\,p_0,\
 <!-- ---------------- D ---------------- -->
 <h3 id="pyqD">D. Queueing theory: explain and derive</h3>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q5a</span> (5 marks) In the M/M/1 queueing system, the arrival process is the Poisson process with rate λ (mean arrival rate) and the service time is exponentially distributed with parameter μ (mean service time). Derive the expression for (a) the average number of customers in the system and (b) the average number of customers waiting in the queue.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q5a</span> (5 marks)</span>
+<p>In the M/M/1 queueing system, the arrival process is the Poisson process with rate λ (mean arrival rate) and the service time is exponentially distributed with parameter μ (mean service time). Derive the expression for (a) the average number of customers in the system and (b) the average number of customers waiting in the queue.</p>
 <details class="sol"><summary>Solution</summary>
 <p class="small">(The paper calls μ the "mean service time"; strictly, μ is the mean service <em>rate</em> and the mean service time is $1/\mu$. Say this in one line in your answer.)</p>
 <p><b>What to notice.</b> The derivation has three stages: (1) model the number in the system as a birth–death process; (2) solve its equilibrium equations to get the geometric distribution $p_n=(1-\rho)\rho^n$; (3) compute the means with the geometric-series derivative trick. Present all three: the examiner wants to see where $p_n$ comes from.</p>
@@ -1488,7 +1498,8 @@ L_q&=\sum_{n=1}^{\infty}(n-1)\,p_n\\
 <p><b>Add for completeness (by Little's law $L=\lambda W$, $L_q=\lambda W_q$):</b> $W=\frac{1}{\mu-\lambda}$, $W_q=\frac{\lambda}{\mu(\mu-\lambda)}$, and $W=W_q+\frac1\mu$.</p>
 <p><b>Interpretation.</b> $L-L_q=\rho$ is the average number in service (= probability the server is busy). Both $L$ and $L_q$ grow without bound as $\rho\to1$; the formulas hold only for $\rho\lt1$.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2022 Q5a</span> (5 marks) Explain the following queueing models: (a) M/M/1 queueing system (b) M/M/1/N queueing system.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2022 Q5a</span> (5 marks)</span>
+<p>Explain the following queueing models: (a) M/M/1 queueing system (b) M/M/1/N queueing system.</p>
 <details class="sol"><summary>Solution (model answer)</summary>
 <p><b>Notation.</b> In Kendall's notation A/B/s/K, A is the arrival process, B the service-time distribution, s the number of servers and K the system capacity (omitted = unlimited). "M" stands for Markov (memoryless): Poisson arrivals / exponential service times.</p>
 
@@ -1518,7 +1529,8 @@ $$L=\frac{\rho}{1-\rho}-\frac{(N+1)\rho^{N+1}}{1-\rho^{N+1}}\ \ (\rho\ne1),\ \ L
 <li><b>Relation:</b> as $N\to\infty$ (with ρ &lt; 1), M/M/1/N → M/M/1.</li>
 </ul></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q5a</span> (5 marks) Describe the Markovian queueing models (M/M/1, M/M/1/M) in brief.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q5a</span> (5 marks)</span>
+<p>Describe the Markovian queueing models (M/M/1, M/M/1/M) in brief.</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> This is the same question as ES 2022 Q5a; here the capacity is called $M$ instead of $N$ (don't confuse this $M$, a number, with the letter M for "Markov" in the first two positions). Write the ES 2022 Q5a answer with $N$ replaced by $M$. Compact version:</p>
 <p><b>M/M/1:</b> Poisson(λ) arrivals, Exp(μ) service, 1 server, infinite capacity. Birth–death with $\lambda_n=\lambda$, $\mu_n=\mu$. For $\rho=\lambda/\mu\lt1$: $p_n=(1-\rho)\rho^n$; $L=\frac{\rho}{1-\rho}$; $L_q=\frac{\rho^2}{1-\rho}$; $W=\frac1{\mu-\lambda}$; $W_q=\frac{\rho}{\mu-\lambda}$.</p>
@@ -1530,7 +1542,8 @@ $$p_n=\frac{(1-\rho)\rho^n}{1-\rho^{M+1}}\ \ (\rho\ne1),\qquad p_n=\frac1{M+1}\ 
 <!-- ---------------- E ---------------- -->
 <h3 id="pyqE">E. Queueing numericals</h3>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q5b</span> <span class="tag-pyq">ES Nov–Dec 2024 Q5c</span> (5 marks) Customers arrive at a watch repair shop according to a Poisson process at a rate of 1 per every 10 minutes, and the service time is an exponential random variable with mean 8 minutes. (i) Find the average number of customers L, the average time a customer spends in the shop W, and the average time a customer spends in waiting for service $W_q$. (ii) Suppose that the arrival rate of the customers increases 10 percent. Find the corresponding changes in L, W and $W_q$.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q5b</span> <span class="tag-pyq">ES Nov–Dec 2024 Q5c</span> (5 marks)</span>
+<p>Customers arrive at a watch repair shop according to a Poisson process at a rate of 1 per every 10 minutes, and the service time is an exponential random variable with mean 8 minutes. (i) Find the average number of customers L, the average time a customer spends in the shop W, and the average time a customer spends in waiting for service $W_q$. (ii) Suppose that the arrival rate of the customers increases 10 percent. Find the corresponding changes in L, W and $W_q$.</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> Poisson arrivals + exponential service + one repairman = <b>M/M/1</b>. Convert both statements into <b>rates per minute</b>: "1 every 10 minutes" ⇒ λ = 1/10; "mean service 8 minutes" ⇒ μ = 1/8 (a rate is 1/mean time). "Time in the shop" = time in the system (W); "time waiting for service" = time in the queue ($W_q$).</p>
 <p><b>(i) Step 1: rates and traffic intensity.</b></p>
@@ -1566,7 +1579,8 @@ W_q'&=66.67-8=58.67\ \text{min}
 <p><b>Interpretation.</b> A mere 10% rise in traffic nearly doubles the queue. This is the "explosion near ρ = 1" effect (§12 graph): $W=\frac{1}{\mu-\lambda}$ depends on the <em>spare capacity</em> $\mu-\lambda$, which fell from 0.025 to 0.015 per minute (−40%).</p>
 <p class="small"><b>Note on Schaum's version (Prob. 9.7).</b> Schaum takes the new arrival rate as λ = 1/9 per minute (one every 9 minutes, really an 11% increase) and gets ρ = 8/9, $L=8$, $W=72$ min, $W_q=64$ min, remarking that L and $W_q$ double. Either reading is acceptable if you state it; λ′ = 0.11 is the literal "10 percent".</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q5b(i)</span> A drive-in banking service is modelled as an M/M/1 queueing system with customer arrival rate of 2 per minute. It is desired to have fewer than 5 customers line up 99% of the time. How fast should the service rate be?</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q5b(i)</span></span>
+<p>A drive-in banking service is modelled as an M/M/1 queueing system with customer arrival rate of 2 per minute. It is desired to have fewer than 5 customers line up 99% of the time. How fast should the service rate be?</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> "Fewer than 5 customers 99% of the time" ⇔ $P[N\ge5]\le0.01$. For M/M/1 the tail has the beautiful closed form $P[N\ge k]=\rho^k$, so the condition is one inequality in ρ, hence in μ.</p>
 <p><b>Step 1: the tail probability.</b></p>
@@ -1590,7 +1604,8 @@ $$\begin{aligned}
 <p><b>Meaning.</b> The teller must serve at least about 5 customers a minute (mean service ≈ 12 s), i.e. be busy only ≈ 40% of the time. Keeping long queues <em>rare</em> needs a lot of spare capacity.</p>
 <p class="small"><b>If "line up" is read as "waiting in the queue"</b> (not counting the one being served), "fewer than 5 waiting" ⇔ $N\le5$, so the condition becomes $P[N\ge6]=\rho^6\le0.01$, giving ρ ≤ 0.464 and μ ≥ 4.31 per min. Schaum (Prob. 9.8) uses the first reading (customers in the system), with answer 5.024.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q5b(ii)</span> A corporate computing centre has 2 computers of the same capacity. The jobs arriving at the centre are of two types, internal jobs and external jobs. These jobs have Poisson arrival times with rates 18 and 15 per hour respectively. The service time for a job is an exponential random variable with mean 3 minutes. Find the average waiting time per job when one computer is used exclusively for internal jobs and the other for external jobs.</span>
+<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q5b(ii)</span></span>
+<p>A corporate computing centre has 2 computers of the same capacity. The jobs arriving at the centre are of two types, internal jobs and external jobs. These jobs have Poisson arrival times with rates 18 and 15 per hour respectively. The service time for a job is an exponential random variable with mean 3 minutes. Find the average waiting time per job when one computer is used exclusively for internal jobs and the other for external jobs.</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> Because each computer serves only its own job type, the centre splits into <b>two separate M/M/1 queues</b>. "Waiting time" in queueing language means time in the queue, $W_q$ (we also give $W$). Work in minutes: mean service 3 min ⇒ μ = 1/3 per min for both computers.</p>
 <p><b>Internal jobs (computer 1).</b></p>

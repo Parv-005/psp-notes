@@ -33,6 +33,35 @@
     list.addEventListener('click', e => { if (e.target.tagName === 'A') document.body.classList.remove('toc-open'); });
   }
 
+  // unit switcher at the top of the sidebar
+  const UNITS = [
+    ['Unit1.html', 'Unit 1', 'Probability'],
+    ['Unit2.html', 'Unit 2', 'Random Variables'],
+    ['Unit3.html', 'Unit 3', 'Multiple Random Variables'],
+    ['Unit4.html', 'Unit 4', 'Random Processes'],
+    ['Unit5.html', 'Unit 5', 'Markov Chains & Queues']
+  ];
+  function unitNav() {
+    const toc = document.getElementById('toc');
+    if (!toc) return;
+    const here = (location.pathname.split('/').pop() || '').toLowerCase();
+    const nav = document.createElement('div');
+    nav.className = 'unit-nav';
+    const home = document.createElement('a');
+    home.href = '../index.html'; home.className = 'unit-home'; home.textContent = '← All units';
+    nav.appendChild(home);
+    const row = document.createElement('div');
+    row.className = 'unit-row';
+    UNITS.forEach(([file, label, name], i) => {
+      const a = document.createElement('a');
+      a.href = file; a.textContent = String(i + 1); a.title = label + ': ' + name;
+      if (file.toLowerCase() === here) { a.classList.add('current'); a.setAttribute('aria-current', 'page'); }
+      row.appendChild(a);
+    });
+    nav.appendChild(row);
+    toc.insertBefore(nav, toc.firstChild);
+  }
+
   function tools() {
     const box = document.querySelector('#toc .toc-tools');
     if (!box) return;
@@ -77,6 +106,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (window.renderPlots) renderPlots();
     math();
+    unitNav();
     buildTOC();
     tools();
     if (PRINT) document.querySelectorAll('details').forEach(d => d.open = true);

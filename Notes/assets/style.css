@@ -64,6 +64,14 @@ a:hover { text-decoration: underline; }
 #toc a:hover { background: var(--line); text-decoration: none; }
 #toc a.active { background: var(--accent); color: #fff; }
 #toc .toc-tools { display: flex; gap: 6px; margin: 10px 0 14px; flex-wrap: wrap; }
+#toc .unit-nav { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+#toc .unit-home { display: inline-block; font-size: 12.5px; color: var(--muted); padding: 0; margin-bottom: 6px; }
+#toc .unit-home:hover { background: none; color: var(--accent); }
+#toc .unit-row { display: flex; gap: 6px; }
+#toc .unit-row a { flex: 1; text-align: center; padding: 4px 0; font-weight: 600; font-size: 13.5px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+#toc .unit-row a:hover { border-color: var(--accent); background: var(--bg); }
+#toc .unit-row a.current { background: var(--accent); border-color: var(--accent); color: #fff; }
 button.tool {
   font: inherit; font-size: 12.5px; padding: 4px 9px; border-radius: 6px; cursor: pointer;
   border: 1px solid var(--line); background: var(--bg); color: var(--fg);
