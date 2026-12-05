@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSP — Formulas &amp; key points for the PYQs</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/common.js"></script>
+<style>
+  .fgrid { columns: 2 380px; column-gap: 22px; }
+  .fc { break-inside: avoid; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px 8px; margin: 0 0 16px; background: var(--bg2); }
+  .fc h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--accent); }
+  .fc .fl { line-height: 2; }
+  .fc .fl b { font-weight: 600; }
+  .fc ul { margin: 6px 0 4px; padding-left: 18px; }
+  .fc li { margin: 3px 0; }
+  .fc .kp-t { font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+  .fc .used { font-size: 12.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 5px; margin-top: 8px; }
+  .fc .used a { color: var(--muted); text-decoration: underline; }
+  .warn-i { color: var(--pyq); font-weight: 700; }
+  .fc .katex { font-size: 1.07em; }
+  .fc .fl .katex { white-space: nowrap; }
+  .fc .fl { overflow-x: auto; overflow-y: hidden; }
+  html.print .fgrid { columns: 2; }
+</style>
+</head>
+<body>
+<button id="tocbtn" class="tool">☰ Contents</button>
+<nav id="toc">
+  <div class="toc-title">PSP · Formulas</div>
+  <div class="toc-sub">Only what the past-paper questions use, unit by unit</div>
+  <div class="toc-tools"></div>
+  <ol></ol>
+</nav>
+
+<main>
+<header class="unit-head">
+  <div class="kicker">Probability &amp; Stochastic Processes · revision</div>
+  <h1>Formulas &amp; Key Points for the PYQs</h1>
+  <p>One card per type of past-paper question (end-sem and mid-sem papers 2021–2026, plus the professor's assignments). Each card lists the formulas you need, the points that decide the method, and <span class="warn-i">⚠</span> the usual traps. The grey line at the bottom of each card links to the solved questions in the unit pages.</p>
+</header>
+
+<!-- ============================================================ -->
+<h2 id="u1" data-short="Unit 1 · Probability"><span class="num">1</span>Probability</h2>
+<div class="fgrid">
+
+<div class="fc"><h3 id="u1-sets">Set rules &amp; the addition rule</h3>
+<div class="fl">
+$P(A^c)=1-P(A)$, $\ P(AB^c)=P(A)-P(AB)$<br>
+$P(A\cup B)=P(A)+P(B)-P(AB)$<br>
+$P(A\cup B\cup C)=P(A)+P(B)+P(C)$<br>$\qquad-P(AB)-P(AC)-P(BC)+P(ABC)$<br>
+De Morgan: $P(A^c\cup B^c)=1-P(AB)$<br>$\qquad\qquad\ \ P(A^cB^c)=1-P(A\cup B)$<br>
+$P(A^c\cup B)=1-P(AB^c)$<br>
+$P(A\triangle B)=P(A\cup B)-P(AB)$<br>$\qquad\quad\ \ =P(A)+P(B)-2P(AB)$<br>
+$P(AB)\le P(A)\le P(A\cup B)$ (since $AB\subset A\subset A\cup B$)<br>
+$P(ABC)=P(A\mid BC)\,P(B\mid C)\,P(C)$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Given $P(A),P(B),P(A\cup B)$: first get $P(AB)=P(A)+P(B)-P(A\cup B)$; every other event follows from it.</li>
+<li>Prove 3-event inclusion–exclusion by applying the 2-event rule to $A_1\cup(A_2\cup A_3)$, then distribute: $A_1(A_2\cup A_3)=A_1A_2\cup A_1A_3$.</li>
+<li>Independent: $P(A\cup B)=P(A)+P(B)-P(A)P(B)$. Disjoint: $P(A\cup B)=P(A)+P(B)$.</li>
+<li><span class="warn-i">⚠</span> Disjoint ≠ independent. Disjoint events with positive probabilities are <b>dependent</b> ($P(AB)=0\ne P(A)P(B)$).</li>
+</ul>
+<div class="used"><a href="Unit1.html#pyqA">PYQs:</a> ES 2022/23 Q1a–c · MS 2023 Q1a, Q2a · MS 2024 Q1a · MS 2025 Q1a · ES 2025 Q1b</div></div>
+
+<div class="fc"><h3 id="u1-cond">Conditional probability &amp; independence</h3>
+<div class="fl">
+$P(A\mid B)=\dfrac{P(AB)}{P(B)}$<br>
+$AB=\varnothing$: $0$ · $A\subset B$: $\frac{P(A)}{P(B)}$ · $A\supset B$: $1$<br>
+Independent: $P(AB)=P(A)P(B)\iff P(A\mid B)=P(A)$<br>
+Series system: $\prod_k(1-p_k)$ · parallel: $1-\prod_kp_k$ ($p_k$ = fail prob.)<br>
+At least $k$ of $n$ independent hits: $\sum_{i\ge k}\binom ni p^i(1-p)^{n-i}$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Independence carries over to complements: $A,B$ indep. ⇒ $A^c,B^c$ indep., so $P(C^cD^c)=P(C^c)P(D^c)$.</li>
+<li>Three events are (mutually) independent only if all three pairs <b>and</b> $P(ABC)=P(A)P(B)P(C)$ hold. Dice example (A first odd, B second odd, C sum odd): pairs are fine, but $P(ABC)=0$.</li>
+<li>From a table: $P(A\mid B)=\dfrac{\text{count in }A\cap B}{\text{count in }B}$ (restrict to the row/column of $B$).</li>
+<li>Conditioning on $C$ is still a probability: $P(A\cup B\mid C)=$ $P(A\mid C)+P(B\mid C)-P(AB\mid C)$.</li>
+<li>"Random point / random time": probability = favourable area ÷ total area. Meeting problem: $P(|X-Y|\gt10)=(50/60)^2$.</li>
+<li>"Divisible by 3 or 5": count multiples, then inclusion–exclusion.</li>
+</ul>
+<div class="used"><a href="Unit1.html#pyqB">PYQs:</a> MS 2025 Q1b · ES 2025 Q1a, Q1c · ES 2021 Q1a, Q1b · ES Nov–Dec 2024 Q1b(ii) · MS 2023 Q4b · MS 2024 Q2a</div></div>
+
+<div class="fc"><h3 id="u1-bayes">Total probability &amp; Bayes</h3>
+<div class="fl">
+$P(B)=\sum_iP(B\mid A_i)\,P(A_i)$ ($A_i$ a partition)<br>
+$P(A_j\mid B)=\dfrac{P(B\mid A_j)P(A_j)}{\sum_iP(B\mid A_i)P(A_i)}$<br>
+Binary channel: $P(\text{error})=P(0)P(1\mid0)+P(1)P(0\mid1)$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>The partition is the <b>hidden cause</b>: which basket, flashlight type, coin, sent symbol, or the ball that was transferred.</li>
+<li>Draw a tree: Bayes = (the one branch you want) ÷ (all branches ending in the observed event).</li>
+<li>Transfer problems: first condition on what was moved, then recount the second urn.</li>
+<li>Evidence update: $P(G\mid E)=\dfrac{P(E\mid G)P(G)}{P(E\mid G)P(G)+P(E\mid G^c)P(G^c)}$ (guilty suspect: $P(E\mid G)=1$, $P(E\mid G^c)=0.2$).</li>
+</ul>
+<div class="used"><a href="Unit1.html#pyqC">PYQs:</a> ES July 2024 Q1c · ES Nov–Dec 2024 Q1a, Q1b(i), Q1c(i) · ES 2021 Q1c</div></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="u2" data-short="Unit 2 · Random Variables"><span class="num">2</span>Random Variables</h2>
+<div class="fgrid">
+
+<div class="fc"><h3 id="u2-valid">CDF, PMF, PDF: validity, constants, probabilities</h3>
+<div class="fl">
+PDF: $f\ge0$, $\int f=1$ · PMF: $p_k\ge0$, $\sum p_k=1$<br>
+CDF: non-decreasing, right-continuous, $F(-\infty)=0$, $F(\infty)=1$<br>
+$P(a\lt X\le b)=F(b)-F(a)$, $\ P(X=a)=F(a)-F(a^-)$, $\ P(X\lt a)=F(a^-)$<br>
+$f=F'$; a jump $J$ at $a$ ⇒ $J\,\delta(x-a)$ in $f$, i.e. $P(X=a)=J$<br>
+$F=\sum p_ku(x-x_k)$ ⇒ PMF = jump sizes<br>
+Memoryless: $P(X\ge x+a\mid X\ge a)=P(X\ge x)=e^{-\lambda x}$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Constant from normalisation: $\int f=1$ (or $\sum p=1$). For ratios like $2p_1=3p_2=p_3=5p_4$, set them all equal to $k$.</li>
+<li>Gaussian-looking PDF: complete the square, $-x^2+x-a=-(x-\frac12)^2+\frac14-a$, and use $\int e^{-(x-m)^2}dx=\sqrt\pi$.</li>
+<li>Type of RV: only jumps → discrete; only slopes → continuous; both → <b>mixed</b>. A CDF that starts at $\frac12$ at $x=0$ has $P(X=0)=\frac12$.</li>
+<li>Is $F$ a valid CDF? Check the limits, check that every piece is non-decreasing, and check that it never jumps <em>down</em>.</li>
+<li>Useful sums/integrals: $\sum_1^Nn^2=\frac{N(N+1)(2N+1)}6$ ($N=12$: 650); $\int\frac{dr}{1+r^2}=\tan^{-1}r$; $\tan^{-1}\frac1{\sqrt3},1,\sqrt3=\frac\pi6,\frac\pi4,\frac\pi3$.</li>
+<li><span class="warn-i">⚠</span> For a discrete or mixed $X$, $\lt$ and $\le$ differ at jump points. For a continuous $X$ they don't.</li>
+</ul>
+<div class="used"><a href="Unit2.html#pyqA">PYQs:</a> MS 2021 Q1a, Q1b · MS 2023 Q1b, Q3b · MS 2024 Q2b, Q3a · MS 2025 Q2a, Q2b, Q3a · ES 2021 Q2a · ES 2022 Q2b · ES 2025 Q2a, Q2c · ES June 2026 Q1a</div></div>
+
+<div class="fc"><h3 id="u2-exp">Expectation &amp; variance</h3>
+<div class="fl">
+$E[g(X)]=\sum g(x_k)p_k=\int g(x)f(x)\,dx$<br>
+$E[aX+b]=aE[X]+b$, $\ \Var[aX+b]=a^2\Var[X]$<br>
+$\Var[X]=E[X^2]-m^2$, $\ E[X^2]=\sigma^2+m^2$<br>
+Uniform$(a,b)$: mean $\frac{a+b}2$, var $\frac{(b-a)^2}{12}$<br>
+Discrete uniform on $n$ consecutive integers: var $\frac{n^2-1}{12}$<br>
+Standardise $Y=\frac{X-\mu}\sigma$: mean 0, var 1, $f_Y(y)=\sigma f_X(\sigma y+\mu)$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Mixed RV: $E[X]=\sum x\cdot(\text{jump at }x)+\int x\,f_{\text{cont}}(x)\,dx$.</li>
+<li>$E[2^U]=E[e^{U\ln2}]$: integrate $2^u$ against the PDF, piece by piece.</li>
+<li>Polynomial of $X$: $E[2X^2+3X-4]=2(\sigma^2+m^2)+3m-4$.</li>
+<li>Uniform with mean 0, variance 2 is $U(-\sqrt6,\sqrt6)$, so $E|X|^n=\frac{(\sqrt6)^n}{n+1}$.</li>
+<li>Random phase: $E[\cos(\omega t+\theta)]=0$, $E[\cos^2(\cdot)]=\frac12$ ⇒ $E[Y^2]=\frac{a^2}2$.</li>
+<li>Median: $F(x_0)=\frac12$. Exponential: median $\frac{\ln2}\lambda$, mode 0. Gaussian: mean = median = mode = $m$.</li>
+<li>"Student picked at random, X = size of their bus": weight by size, $E[X]=\sum x\cdot\frac{x}{120}$ (not the plain average).</li>
+</ul>
+<div class="used"><a href="Unit2.html#pyqB">PYQs:</a> ES June 2026 Q1c · ES Nov–Dec 2024 Q2a(ii) · MS 2025 Q3b · MS 2024 Q3b, Q5b · ES 2022 Q2a · ES 2025 Q2b · MS 2021 Q3b · MS 2023 Q3a · ES July 2024 Q1b</div></div>
+
+<div class="fc"><h3 id="u2-binpois">Bernoulli, binomial, Poisson</h3>
+<div class="fl">
+Bernoulli$(p)$: mean $p$, var $pq$<br>
+Binomial: $\binom nkp^kq^{n-k}$, mean $np$, var $npq$<br>
+Poisson$(\lambda)$: $\frac{\lambda^k}{k!}e^{-\lambda}$, mean = var = λ, $\sigma=\sqrt\lambda$<br>
+$E[X(X-1)]=\lambda^2$ ⇒ $E[X^2]=\lambda^2+\lambda$<br>
+Poisson ≈ Binomial with $\lambda=np$ ($n$ large, $p$ small)
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Binomial variance: write $X$ as a sum of $n$ independent Bernoullis, so variances add: $npq$.</li>
+<li>Poisson mean: $\sum k\frac{\lambda^k}{k!}e^{-\lambda}=\lambda\sum\frac{\lambda^{k-1}}{(k-1)!}e^{-\lambda}=\lambda$. For the variance, compute $E[X(X-1)]$ the same way.</li>
+<li>"At least 1" $=1-q^n$; "at most 1" $=q^n+npq^{n-1}$; "more than half of 4" = $k=3,4$.</li>
+<li>$p(i)=c\frac{\lambda^i}{i!}$ ⇒ $c=e^{-\lambda}$. Then $P(X\gt2)=1-e^{-\lambda}(1+\lambda+\frac{\lambda^2}2)$.</li>
+</ul>
+<div class="used"><a href="Unit2.html#pyqC">PYQs:</a> MS 2023 Q2b · MS 2021 Q2b · ES June 2026 Q2b, Q2c · ES 2021 Q2b · ES Nov–Dec 2024 Q1c(ii), Q2a(i), Q2b(i)</div></div>
+
+<div class="fc"><h3 id="u2-gauss">Gaussian &amp; the Q-function</h3>
+<div class="fl">
+$f=\frac{1}{\sqrt{2\pi}\sigma}e^{-(x-m)^2/2\sigma^2}$<br>
+$P(X\gt u)=Q\big(\frac{u-m}\sigma\big)$, $\ Q(-u)=1-Q(u)$, $\ Q(0)=\frac12$<br>
+$N(0,1)$: $P(|X|\gt a)=2Q(a)$<br>
+$Q(0.5)=0.3085$, $Q(1)=0.1587$, $Q(2)=0.0228$, $Q(2.5)=0.0062$, $Q(3)=0.00135$, $Q(4)\approx3.2\times10^{-5}$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Turn every event into "X in an interval". Example: $|2X+3|\gt2\iff X\gt-\frac12$ or $X\lt-\frac52$; $X^2\gt9\iff|X|\gt3$.</li>
+<li>Quantizer $Y=g(X)$: $P(Y=y_k)=P(X\in\text{the }k\text{th interval})$; a symmetric quantizer has $E[Y]=0$.</li>
+<li>Signal + noise $Y=\pm v+N$: the PDF is a <b>mixture</b>, $p\,N(v,\sigma^2)+(1-p)\,N(-v,\sigma^2)$.</li>
+<li>Continuous ⇒ $P(|X|\gt2)=P(|X|\ge2)$.</li>
+</ul>
+<div class="used"><a href="Unit2.html#pyqD">PYQs:</a> MS 2023 Q4a · ES 2022 Q2c · MS 2021 Q3a</div></div>
+
+<div class="fc"><h3 id="u2-mgf">MGF</h3>
+<div class="fl">
+$M_X(t)=E[e^{tX}]$, $\ M(0)=1$, $\ E[X^k]=M^{(k)}(0)$<br>
+Two-point PMF ($\frac13$ at 1, $\frac23$ at 2): $\frac13e^t+\frac23e^{2t}$<br>
+$U(0,1)$: $\frac{e^t-1}t$ · $N(0,1)$: $e^{t^2/2}$ · $N(m,\sigma^2)$: $e^{mt+\sigma^2t^2/2}$<br>
+Exp(λ): $\frac\lambda{\lambda-t}$ · Poisson: $e^{\lambda(e^t-1)}$ · Binomial: $(q+pe^t)^n$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>$(1-2t)^{-1/2}$: $M'=(1-2t)^{-3/2}$, $M''=3(1-2t)^{-5/2}$ ⇒ $E[X]=1$, $E[X^2]=3$.</li>
+<li>For $N(0,1)$, complete the square in the exponent: $tx-\frac{x^2}2=-\frac{(x-t)^2}2+\frac{t^2}2$.</li>
+</ul>
+<div class="used"><a href="Unit2.html#pyqE">PYQs:</a> ES July 2024 Q1a · ES Nov–Dec 2024 Q2c · MS 2021 Q5b</div></div>
+
+<div class="fc"><h3 id="u2-ineq">Markov &amp; Chebyshev</h3>
+<div class="fl">
+Markov ($X\ge0$): $P(X\ge a)\le\dfrac{E[X]}a$<br>
+Chebyshev: $P(|X-m|\ge\epsilon)\le\dfrac{\sigma^2}{\epsilon^2}$
+</div>
+<div class="kp-t">Proof skeletons</div>
+<ul>
+<li>Markov: $E[X]=\int_0^\infty xf\,dx$ $\ge\int_a^\infty xf\,dx$ $\ge a\int_a^\infty f\,dx=a\,P(X\ge a)$.</li>
+<li>Chebyshev: apply Markov to $Y=(X-m)^2\ge0$ with $a=\epsilon^2$.</li>
+</ul>
+<div class="used"><a href="Unit2.html#pyqF">PYQs:</a> ES July 2024 Q3c · ES June 2026 Q3a</div></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="u3" data-short="Unit 3 · Multiple Random Variables"><span class="num">3</span>Multiple Random Variables</h2>
+<div class="fgrid">
+
+<div class="fc"><h3 id="u3-pmf">Joint PMF tables</h3>
+<div class="fl">
+$P(X=x,Y=y)=P(X=x)\,P(Y=y\mid X=x)$<br>
+Marginals = row sums / column sums<br>
+Independent ⇔ <b>every</b> cell $=p_X(x)p_Y(y)$<br>
+$\Cov=E[XY]-E[X]E[Y]$, $\ \rho=\dfrac{\Cov}{\sigma_X\sigma_Y}$<br>
+Without replacement: $P(X=x,Y=y)=\dfrac{\binom2x\binom3y\binom4{3-x-y}}{\binom93}$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>One cell that breaks the product rule (e.g. a zero cell with non-zero margins) proves dependence.</li>
+<li><span class="warn-i">⚠</span> Uncorrelated ≠ independent. $Y=X^2$ with $X$ symmetric about 0 gives $\Cov=E[X^3]=0$, yet $Y$ is a function of $X$.</li>
+<li>Binary channel: joint = input prob × transition prob; output marginal by column sums.</li>
+</ul>
+<div class="used"><a href="Unit3.html#pyqA">PYQs:</a> MS 2021 Q2a · ES 2021 Q3a · ES June 2026 Q2a, Q3b · MS 2024 Q5a</div></div>
+
+<div class="fc"><h3 id="u3-cdf">Joint CDF</h3>
+<div class="fl">
+$F(x,y)=P(X\le x,Y\le y)$; $\ F_X(x)=F(x,\infty)$, $F_Y(y)=F(\infty,y)$<br>
+$F(-\infty,y)=F(x,-\infty)=0$, $F(\infty,\infty)=1$<br>
+Rectangle: $P(x_1\lt X\le x_2,\,y_1\lt Y\le y_2)=$<br>$\quad F(x_2,y_2)-F(x_1,y_2)-F(x_2,y_1)+F(x_1,y_1)$<br>
+$P(X\gt a,Y\gt b)=1-F_X(a)-F_Y(b)+F(a,b)$<br>
+$F(x,y)=F_X(x)F_Y(y)$ ⇔ independent
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Uniform on the unit square: $F=\min(x,1)\cdot\min(y,1)$ for $x,y\ge0$ (0 otherwise). Do it region by region.</li>
+<li>$Y=h(X)$, $h$ increasing: $\{Y\le\beta\}=\{X\le h^{-1}(\beta)\}$, so $F_{XY}(\alpha,\beta)=F_X\big(\min(\alpha,h^{-1}(\beta))\big)$.</li>
+<li>$P(|X|\gt\beta,|Y|\gt\alpha)$: four corner regions; easiest via the complement (a cross shape) and the rectangle rule.</li>
+<li>Regions: $X+Y\le10$ is the half-plane below a line; $\min(X,Y)\le5$ is everything except the quadrant $x\gt5,y\gt5$; $X^2+Y^2\le100$ is a disc.</li>
+<li>Properties asked as theory: joint CDF (limits, non-decreasing, marginals, rectangle ≥ 0); joint PDF ($\ge0$, integrates to 1, $f=\partial^2F/\partial x\partial y$); joint PMF ($\ge0$, sums to 1).</li>
+</ul>
+<div class="used"><a href="Unit3.html#pyqB">PYQs:</a> MS 2021 Q5a · ES 2022 Q3a, Q3b · MS 2025 Q4b · MS 2024 Q4b, Q1b</div></div>
+
+<div class="fc"><h3 id="u3-pdf">Joint PDF over regions</h3>
+<div class="fl">
+$\iint f=1$; $\ P((X,Y)\in C)=\iint_Cf$<br>
+$f_X(x)=\int f(x,y)\,dy$, $\ f_Y(y)=\int f(x,y)\,dx$<br>
+Uniform on a region: $f=\frac1{\text{area}}$, probability = area ratio<br>
+Uniform disc radius $R$: $f_X(x)=\dfrac{2\sqrt{R^2-x^2}}{\pi R^2}$, $|x|\le R$<br>
+Distance $D$: $P(D\le a)=\frac{a^2}{R^2}$, $f_D=\frac{2a}{R^2}$, $E[D]=\frac{2R}3$<br>
+Independent Exp($u$), Exp($g$): $P(Y\lt X)=\frac{g}{u+g}$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Independence test: $f$ <b>factors</b> into $g(x)h(y)$ <b>and</b> the support is a rectangle. $ke^{-(u x+g y)}$ on a quadrant ⇒ independent exponentials, $k=ug$; $\frac14e^{-|x|-|y|}$ ⇒ independent Laplace.</li>
+<li>Draw the region first, then choose the strip order. Curved boundaries (like $y=x^2$) set the inner limit.</li>
+<li>Use complements for small corner regions: $P(X+Y\gt0.5)=1-P(X+Y\le0.5)$.</li>
+<li>Expand squares before integrating: $(x+\frac y2)^2=x^2+xy+\frac{y^2}4$.</li>
+<li><span class="warn-i">⚠</span> On a triangle or other non-rectangular support, $X$ and $Y$ are dependent even if the formula looks like a product.</li>
+</ul>
+<div class="used"><a href="Unit3.html#pyqC">PYQs:</a> MS 2021 Q4a · ES Nov–Dec 2024 Q3a · MS 2023 Q5a · MS 2024 Q4a · MS 2025 Q5a · ES 2025 Q3a · ES June 2026 Q3c · ES July 2024 Q2c</div></div>
+
+<div class="fc"><h3 id="u3-cov">Covariance &amp; correlation</h3>
+<div class="fl">
+Correlation $R_{XY}=E[XY]$ · covariance $\Cov=E[XY]-m_Xm_Y$<br>
+$\rho=\frac{\Cov}{\sigma_X\sigma_Y}\in[-1,1]$; $\ |\rho|=1\iff Y=aX+b$<br>
+$\Var(X\pm Y)=\Var X+\Var Y\pm2\Cov$<br>
+Independent ⇒ $E[XY]=E[X]E[Y]$ ⇒ $\Cov=0$<br>
+Orthogonal: $E[XY]=0$ · uncorrelated: $\Cov=0$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Uniform on the triangle $x,y\gt0$, $x+y\le1$ ($f=2$): $E[X]=E[Y]=\frac13$, $E[XY]=\frac1{12}$, $\Cov=-\frac1{36}$.</li>
+<li>Symmetry shortcut: if $f$ is even in $x$ (depends on $x^2$ only), then $E[X]=E[XY]=0$ ⇒ uncorrelated, without integrating.</li>
+<li>Proof order for independent $X,Y$: first $E[XY]=E[X]E[Y]$ (factor the double integral), then $\Cov=0$, then variance of a sum.</li>
+<li>ρ meaning: sign = direction of the linear trend; $|\rho|$ = how tightly the points hug a line; ρ = 0 means no <em>linear</em> relation.</li>
+</ul>
+<div class="used"><a href="Unit3.html#pyqD">PYQs:</a> ES July 2024 Q2a, Q2b · MS 2025 Q5b · ES 2021 Q3c · ES June 2026 Q1b</div></div>
+
+<div class="fc"><h3 id="u3-gauss">Jointly Gaussian</h3>
+<div class="fl">
+$f=\dfrac{1}{2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}\,e^{-q/2}$, with $z_1=\frac{x-m_1}{\sigma_1}$, $z_2=\frac{y-m_2}{\sigma_2}$,<br>$q=\dfrac{z_1^2-2\rho z_1z_2+z_2^2}{1-\rho^2}$<br>
+$aX+bY\sim N(\mu,\sigma^2)$: $\mu=am_1+bm_2$,<br>$\qquad\sigma^2=a^2\sigma_1^2+b^2\sigma_2^2+2ab\Cov$<br>
+$\Cov(aX+bY,\,cX+dY)$<br>$\qquad=ac\,\sigma_1^2+bd\,\sigma_2^2+(ad+bc)\Cov(X,Y)$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Given $E[XY]$, convert first: $\Cov=E[XY]-m_Xm_Y$.</li>
+<li>Linear combinations of jointly Gaussian RVs are Gaussian, so only the mean and variance are needed for the PDF.</li>
+<li>For jointly Gaussian RVs, uncorrelated ⇔ independent.</li>
+</ul>
+<div class="used"><a href="Unit3.html#pyqE">PYQs:</a> MS 2023 Q5b · ES 2025 Q3b</div></div>
+
+<div class="fc"><h3 id="u3-gx" data-short="Functions of one RV, Y = g(X)">Functions of one RV, $Y=g(X)$</h3>
+<div class="fl">
+CDF method: $F_Y(y)=P(g(X)\le y)$, then $f_Y=F_Y'$<br>
+Monotone: $f_Y(y)=f_X(x)\Big|\dfrac{dx}{dy}\Big|$ at $x=g^{-1}(y)$<br>
+Several roots: $f_Y(y)=\sum_k\dfrac{f_X(x_k)}{|g'(x_k)|}$<br>
+$X^2$: $f_Y=\frac{1}{2\sqrt y}\big[f_X(\sqrt y)+f_X(-\sqrt y)\big]$, $y\gt0$<br>
+$\tan X$, $X\sim U(-\frac\pi2,\frac\pi2)$: Cauchy $\dfrac1{\pi(1+y^2)}$<br>
+$e^X$, $X\sim N(0,1)$: $E[Y^k]=e^{k^2/2}$; mean $\sqrt e$, var $e^2-e$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Find the <b>range of $Y$</b> first; a decreasing $g$ swaps the endpoints ($e^{-X/5}$, $X\sim U(-5,15)$: $f_Y=\frac1{4y}$ on $(e^{-3},e)$).</li>
+<li>Asymmetric support: $X\sim U(-1,2)$, $Y=X^2$: $\frac1{3\sqrt y}$ on $(0,1)$ (two roots), $\frac1{6\sqrt y}$ on $(1,4)$ (one root).</li>
+<li>Laplace $X$, $Y=X^2$: $F_Y(y)=P(|X|\le\sqrt y)=1-e^{-\sqrt y}$.</li>
+<li>Moments of $g(X)$ don't need $f_Y$: $E[g(X)]=\int g\,f_X$ (and $E[e^{kX}]=M_X(k)$).</li>
+<li>A jump in $g$ leaves a gap in the range of $Y$, where $F_Y$ is flat. A flat piece of $g$ puts an impulse in $f_Y$.</li>
+</ul>
+<div class="used"><a href="Unit3.html#pyqF">PYQs:</a> MS 2025 Q4a · MS 2021 Q4b · ES 2021 Q2c · ES Nov–Dec 2024 Q3b · ES July 2024 Q3b · ES 2022 Q3c</div></div>
+
+<div class="fc"><h3 id="u3-gxy">Functions of two RVs</h3>
+<div class="fl">
+$\min$: $P(W\gt w)=P(X\gt w,Y\gt w)$ ⇒ $F_W=F_X+F_Y-F_{XY}(w,w)$<br>
+min of indep. Exp(λ), Exp(μ): Exp(λ+μ)<br>
+max: $F_{\max}(z)=F_{XY}(z,z)$ ($=F_XF_Y$ if indep.)<br>
+$Z=X-Y$: $f_Z(z)=\int f_X(z+y)f_Y(y)\,dy$<br>
+$Z=XY$: $f_Z(z)=\int\frac1{|x|}f_X(x)f_Y(z/x)\,dx$<br>
+$XY$, iid $U(0,1)$: $f_Z=-\ln z$, $0\lt z\lt1$<br>
+$X-Y$, iid Exp(1): $\frac12e^{-|z|}$ (Laplace)
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Work with whichever event is a single region: for min use "both > w", for max "both ≤ z".</li>
+<li>Convolution limits: write down where the integrand is non-zero (e.g. $y\gt0$ and $z+y\gt0$). The answer usually splits on the sign of $z$.</li>
+<li>Check by the CDF method: the area under the hyperbola $xy=z$ in the unit square is $z-z\ln z$.</li>
+</ul>
+<div class="used"><a href="Unit3.html#pyqG">PYQs:</a> ES 2021 Q3b · ES Nov–Dec 2024 Q3c · ES 2025 Q3c</div></div>
+
+<div class="fc"><h3 id="u3-clt">Central limit theorem</h3>
+<div class="fl">
+$Z_n=\dfrac{S_n-n\mu}{\sigma\sqrt n}\to N(0,1)$<br>
+$S_n\approx N(n\mu,n\sigma^2)$, $\ M_n\approx N(\mu,\sigma^2/n)$
+</div>
+<div class="kp-t">Proof skeleton</div>
+<ul>
+<li>Standardise each term: $Y_i=\frac{X_i-\mu}\sigma$ (mean 0, var 1), so $Z_n=\frac1{\sqrt n}\sum Y_i$ and $M_{Z_n}(t)=[M_Y(t/\sqrt n)]^n$.</li>
+<li>Taylor: $M_Y(s)=1+\frac{s^2}2+o(s^2)$ ⇒ $\big[1+\frac{t^2}{2n}+o(\frac1n)\big]^n\to e^{t^2/2}$, the MGF of $N(0,1)$.</li>
+</ul>
+<div class="used"><a href="Unit3.html#pyqH">PYQs:</a> ES July 2024 Q3a · ES June 2026 Q4b</div></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="u4" data-short="Unit 4 · Random Processes"><span class="num">4</span>Random Processes</h2>
+<div class="fgrid">
+
+<div class="fc"><h3 id="u4-def">Definitions (theory questions)</h3>
+<div class="fl">
+SSS: all joint PDFs unchanged by a time shift<br>
+WSS: $m_X(t)=m$ constant and $R_X(t,t+\tau)=R_X(\tau)$<br>
+SSS ⇒ WSS (if second moments exist); WSS ⇒ SSS only for Gaussian processes<br>
+Ergodic: time averages = ensemble averages (in the mean: $\langle x\rangle=m_X$; in the ACF: $\mathcal R_x(\tau)=R_X(\tau)$)<br>
+Independent increments: increments over disjoint intervals independent<br>
+Stationary increments: distribution of $X(t+s)-X(t)$ depends only on $s$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Gaussian process: every finite set of samples is jointly Gaussian. Properties: fixed by $m_X(t)$ and $K_X(t_1,t_2)$; WSS ⇒ SSS; uncorrelated samples are independent; linear (LTI) operations keep it Gaussian.</li>
+<li>Proof that a WSS Gaussian process is SSS: the $N$th-order PDF uses only means and covariances; under WSS these are unchanged by a shift, so the PDF is too.</li>
+<li>$R(-\tau)=R(\tau)$: $R(-\tau)=E[X(t)X(t-\tau)]$; put $s=t-\tau$ to get $E[X(s+\tau)X(s)]=R(\tau)$ (WSS: the starting time doesn't matter).</li>
+<li>ACF properties: $R(0)=E[X^2]\ge0$ (power); even; $|R(\tau)|\le R(0)$; $R(\infty)=m^2$ if no periodic part; periodic $X$ ⇒ periodic $R$; $\mathcal F\{R\}=S_X\ge0$.</li>
+<li>Cross-correlation: $R_{XY}(-\tau)=R_{YX}(\tau)$; $|R_{XY}(\tau)|\le\sqrt{R_X(0)R_Y(0)}$ $\le\frac12[R_X(0)+R_Y(0)]$; orthogonal ⇔ $R_{XY}=0$.</li>
+<li>Examples to quote: Poisson and binomial counting (independent + stationary increments); random-phase cosine (ergodic); $X(t)=A$, a random constant (stationary, not ergodic).</li>
+</ul>
+<div class="used"><a href="Unit4.html#pyqA">PYQs:</a> ES Nov–Dec 2024 Q4a(ii) · ES June 2026 Q4a, Q4c · ES 2025 Q5b · ES July 2024 Q4b, Q5c · ES 2022 Q4b</div></div>
+
+<div class="fc"><h3 id="u4-wss">Mean, ACF &amp; the WSS test</h3>
+<div class="fl">
+$m_X(t)=E[X(t)]$, $\ R_X(t_1,t_2)=E[X(t_1)X(t_2)]$, $\ K=R-m(t_1)m(t_2)$<br>
+$\cos A\cos B=\frac12[\cos(A-B)+\cos(A+B)]$<br>
+$A\cos(\omega_0t+\theta)$, θ uniform over $2\pi$: $m=0$, $R=\frac{A^2}2\cos\omega_0\tau$<br>
+$A\cos\omega_0t+B\sin\omega_0t$ ($A,B$ uncorr., mean 0, var σ²): $R=\sigma^2\cos\omega_0\tau$<br>
+with $Y=B\cos\omega_0t-A\sin\omega_0t$: $R_{XY}(\tau)=-\sigma^2\sin\omega_0\tau$<br>
+WSS: $m^2=R(\infty)$, $\ \sigma^2=R(0)-R(\infty)$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>A phase uniform over a full period kills every term containing θ or 2θ: $E[\cos(\cdot+\theta)]=E[\cos(\cdot+2\theta)]=0$.</li>
+<li>Independent RVs: split the expectation, $E[g(A)h(\Omega)k(\Theta)]=E[g]E[h]E[k]$. Useful: $A\sim U[0,1]$ ⇒ $E[e^{-aA}]=\frac{1-e^{-a}}a$; $\Omega\sim U[0,2]$ ⇒ $E[\cos\Omega\tau]=\frac{\sin2\tau}{2\tau}$.</li>
+<li>Not WSS if $m(t)$ depends on $t$, or $R$ depends on $t_1+t_2$ (not just the gap). One counterexample is enough: $R(0,5)\ne R(1,6)$.</li>
+<li>First-order PDF with two RVs: condition on one ($B=b$ makes $Ae^{-bt}$ a scaled uniform), then average over $b$.</li>
+<li>$R(\tau)=25+\frac4{1+6\tau^2}$: $m^2=25$ ⇒ $m=\pm5$, $\sigma^2=29-25=4$.</li>
+</ul>
+<div class="used"><a href="Unit4.html#pyqB">PYQs:</a> ES 2021 Q4a, Q4b · ES Nov–Dec 2024 Q4b(i) · ES 2022 Q4a · ES 2025 Q4a · ES July 2024 Q4a</div></div>
+
+<div class="fc"><h3 id="u4-erg">Ergodicity</h3>
+<div class="fl">
+$\langle x\rangle=\lim\limits_{T\to\infty}\frac1{2T}\int_{-T}^Tx(t)\,dt$<br>
+$\mathcal R_x(\tau)=\lim\limits_{T\to\infty}\frac1{2T}\int_{-T}^Tx(t)x(t+\tau)\,dt$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Recipe: compute the ensemble $m_X$, $R_X$; fix one sample function (fixed θ); compute the time averages; compare.</li>
+<li>Random-phase cosine: $\langle x\rangle=0=m_X$ and $\mathcal R_x(\tau)=\frac{A^2}2\cos\omega\tau=R_X(\tau)$ for every θ ⇒ ergodic in mean and ACF.</li>
+<li>Sufficient condition for the mean: $K_X(\tau)\to0$ as $\tau\to\infty$.</li>
+</ul>
+<div class="used"><a href="Unit4.html#pyqC">PYQs:</a> ES July 2024 Q4c</div></div>
+
+<div class="fc"><h3 id="u4-gp">Gaussian-process numericals</h3>
+<div class="fl">
+$K_X(\tau)=R_X(\tau)-m_X^2$<br>
+$X(t_1),X(t_2)$: bivariate normal, $\ \rho=\dfrac{K(t_1,t_2)}{\sqrt{K(t_1,t_1)K(t_2,t_2)}}$<br>
+$E\big[(\textstyle\sum_iX(t_i))^2\big]=\sum_i\sum_jR_X(t_i-t_j)$<br>
+$\Var\big(\textstyle\sum X(t_i)\big)=\sum_i\sum_jK(t_i,t_j)$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>A sum of samples is Gaussian: find its mean and variance, standardise, use Q.</li>
+<li>$K=0$ at some gap ⇒ those two samples are <b>independent</b> (Gaussian), so the joint PDF is a product.</li>
+<li>Three samples at gaps 0, 1, 2: $E[(X_1+X_2+X_3)^2]=3R(0)+4R(1)+2R(2)$.</li>
+<li>The process need not be WSS: with $m(t)=3t$, use $m(3)=9$ and $\Var=C(3,3)$.</li>
+</ul>
+<div class="used"><a href="Unit4.html#pyqD">PYQs:</a> ES 2025 Q4b · ES 2021 Q5c</div></div>
+
+<div class="fc"><h3 id="u4-walk">Bernoulli process &amp; random walk</h3>
+<div class="fl">
+$D_n=2X_n-1$: mean $2p-1$, var $4pq$<br>
+Walk $W_n=D_1+\dots+D_n$:<br>$P(W_n=j)=\binom n{\frac{n+j}2}p^{\frac{n+j}2}q^{\frac{n-j}2}$<br>(only for $n+j$ even) · $E[W_n]=n(2p-1)$, $\ \Var=4npq$, $\ K(n,k)=4pq\min(n,k)$<br>
+$R(n,k)=4pq\min(n,k)+nk(2p-1)^2$<br>
+Second order ($n\lt k$):<br>$P(W_n{=}i,\,W_k{=}j)=P(W_n{=}i)\,P(W_{k-n}{=}j-i)$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Every second-order result uses the split $W_k=W_n+(W_k-W_n)$ with independent pieces.</li>
+<li>If $p$ is not given, say so and take $p=\frac12$ (mean 0, var 1).</li>
+</ul>
+<div class="used"><a href="Unit4.html#pyqE">PYQs:</a> ES 2021 Q4c · ES 2025 Q4c</div></div>
+
+<div class="fc"><h3 id="u4-pois">Poisson &amp; Wiener processes</h3>
+<div class="fl">
+$P[N(t)=k]=\frac{(\lambda t)^k}{k!}e^{-\lambda t}$; disjoint intervals independent; only lengths matter<br>
+$T_n$ (nth arrival) Erlang: $\frac{\lambda(\lambda t)^{n-1}}{(n-1)!}e^{-\lambda t}$, $E[T_n]=\frac n\lambda$<br>
+$P[T_n\gt t]=P[N(t)\le n-1]$<br>
+$N(s)\mid N(t)=j\ \sim\ $Bin$\big(j,\frac st\big)$, $s\lt t$<br>
+Wiener: $W(0)=0$, $W(t)\sim N(0,\alpha t)$, $R=K=\alpha\min(t_1,t_2)$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Exactly one arrival in each of 4 unit intervals: $(\lambda e^{-\lambda})^4$.</li>
+<li>"Admitted when the 3rd patient arrives": wait $=T_3$, mean $3/\lambda$. "Nobody admitted in the first hour" $=P[N(60)\le2]$.</li>
+<li>$P(X(t-d)=k\mid X(t)=j)$: rewrite with the disjoint pieces $[0,t-d]$ and $(t-d,t]$, then divide by $P(X(t)=j)$. Gives $\binom jk\big(\frac{t-d}t\big)^k\big(\frac dt\big)^{j-k}$.</li>
+<li>Wiener note: independent, stationary Gaussian increments; mean 0, var αt; not stationary (variance grows); limit of a random walk.</li>
+</ul>
+<div class="used"><a href="Unit4.html#pyqF">PYQs:</a> ES 2025 Q5a · ES Nov–Dec 2024 Q4a(i), Q4c · ES 2022 Q4c</div></div>
+
+<div class="fc"><h3 id="u4-ens">Ensembles (Random Process Assignment #1)</h3>
+<div class="fl">
+Random phase $a\cos(\omega_ct+\Phi)$: $m=0$, $R=\frac{a^2}2\cos\omega_c\tau$ ⇒ SSS, WSS, ergodic<br>
+Random frequency, $\Omega_c\sim U[\omega_c\pm\frac{\omega_1}2]$: $m_Y(t)=a\cos(\omega_ct+\phi)\dfrac{\sin(\omega_1t/2)}{\omega_1t/2}$ ⇒ not WSS<br>
+Random slope $At+b$, $A\sim U[-1,1]$: $m=b$, $\sigma^2=\frac{t^2}3$, $R=\frac{t_1t_2}3+b^2$ ⇒ not WSS
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Sketch = several sample functions on one set of axes, then comment on the mean, the spread and $R$ in words.</li>
+<li>Random frequency: all sample functions agree at $t=0$, then dephase; asymptotically WSS; not ergodic.</li>
+<li>Random slope: lines through $(0,b)$, spread grows with $|t|$, $\rho=\pm1$ between any two times.</li>
+</ul>
+<div class="used"><a href="Unit4.html#asg">Assignment:</a> Random Process Assignment #1, Q1–Q3</div></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="u5" data-short="Unit 5 · Markov Chains & Queues"><span class="num">5</span>Markov Chains &amp; Queues</h2>
+<div class="fgrid">
+
+<div class="fc"><h3 id="u5-markov">Is it Markov?</h3>
+<div class="fl">
+Markov: $P[X_{n+1}=j\mid X_n=i,\text{past}]$<br>$\qquad=P[X_{n+1}=j\mid X_n=i]$<br>
+iid ⇒ Markov, every row of $P$ = the PMF of $X$<br>
+$X_{n+1}=X_n+Z_{n+1}$ ($Z$ iid) ⇒ Markov; random walk $p_{i,i+1}=p$, $p_{i,i-1}=q$<br>
+Running average $Y_{n+1}=\frac{nY_n+X_{n+1}}{n+1}$: Markov, non-homogeneous, $P[Y_{n+1}=y\mid Y_n=x]=p_X((n+1)y-nx)$<br>
+Markov process: $f(x_1,..,x_n)=\dfrac{\prod_kf(x_{k-1},x_k)}{\prod_{k=2}^{n-1}f(x_k)}$ ⇒ second order is enough
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>To show Markov: write the next value as (present, fresh independent noise).</li>
+<li>To show <b>not</b> Markov (moving average $\frac13(X_n+X_{n-1}+X_{n-2})$): find two histories with the same present value that give different probabilities for the next value.</li>
+<li>Independent increments ⇒ Markov.</li>
+</ul>
+<div class="used"><a href="Unit5.html#pyqA">PYQs:</a> ES 2022 Q5b · ES July 2024 Q5b · <a href="Unit5.html#asgA">Assignment</a> Q1, Q2, Q5</div></div>
+
+<div class="fc"><h3 id="u5-dtmc">DTMC numericals</h3>
+<div class="fl">
+$p_{ij}=P[X_{n+1}=j\mid X_n=i]$ (row = now, column = next); rows sum to 1<br>
+Path: $P(X_0=i_0,X_1=i_1,\dots)=p_{i_0}(0)\,p_{i_0i_1}p_{i_1i_2}\cdots$<br>
+$p_{ij}(n)=(P^n)_{ij}$; $(P^2)_{ij}=$ row $i$ · column $j$<br>
+$\mathbf p(n)=\mathbf p(0)P^n$, $\ \mathbf p(n+1)=\mathbf p(n)P$<br>
+Two-state $P=\begin{bmatrix}1-a&a\\b&1-b\end{bmatrix}$, $r=1-a-b$:<br>
+$\pi=\big(\frac b{a+b},\frac a{a+b}\big)$, $\ p_{01}(n)=\frac a{a+b}(1-r^n)$, $\ p_{00}(n)=\frac b{a+b}+\frac a{a+b}r^n$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Put the path in <b>time order</b> first: $P(X_3=1,X_2=2,X_1=3)$ is the path $3\to2\to1$.</li>
+<li>A missing initial probability comes from $\sum=1$.</li>
+<li>Homogeneous: only the gap matters, so time 5 → time 8 is $p_{01}(3)$.</li>
+<li>"In the long run, how often" = stationary $\pi$: solve $\pi=\pi P$, $\sum\pi=1$ (for 2 states use the formula above).</li>
+<li>Columns also sum to 1 (doubly stochastic) ⇒ uniform π; a uniform start stays uniform.</li>
+<li><span class="warn-i">⚠</span> $p_{ij}$ is not $p_{ji}$. Read the diagram's arrows as rows.</li>
+</ul>
+<div class="used"><a href="Unit5.html#pyqB">PYQs:</a> ES 2022 Q5c · ES Nov–Dec 2024 Q5a · ES 2025 Q5c · ES June 2026 Q5a–c · <a href="Unit5.html#asgPS">Problem Set</a> Q3, Q4</div></div>
+
+<div class="fc"><h3 id="u5-class">Classifying states &amp; limits</h3>
+<div class="fl">
+$i\leftrightarrow j$: each reachable from the other ⇒ same class<br>
+Finite chain: closed class ⇒ recurrent; class with an exit ⇒ transient<br>
+Period $=\gcd\{n:p_{ii}(n)\gt0\}$; a self-loop ⇒ aperiodic<br>
+Recurrent ⇔ $\sum_np_{ii}(n)=\infty$<br>
+Irreducible, aperiodic, positive recurrent: $p_{ij}(n)\to\pi_j$, $\pi_j=1/E[T_j]$<br>
+Neighbour moves: cut equations $\pi_jp_{j,j+1}=\pi_{j+1}p_{j+1,j}$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>"Comment on the states": list the classes; say closed or not; recurrent or transient; the period; then π if asked.</li>
+<li>Transient states get $\pi=0$; π lives on the closed class(es).</li>
+<li>Infinite chain with no normalisable π (drift away, e.g. $p\gt\frac12$, $\pi_j\propto(\frac p{1-p})^j$) ⇒ $\lim p_{ij}(n)=0$ for all $i,j$.</li>
+</ul>
+<div class="used"><a href="Unit5.html#pyqB">PYQs:</a> ES 2022 Q5c(ii) · <a href="Unit5.html#asgA">Assignment</a> Q7 · <a href="Unit5.html#asgPS">Problem Set</a> Q1</div></div>
+
+<div class="fc"><h3 id="u5-absorb">Absorption (first-step analysis)</h3>
+<div class="fl">
+$a_i=P[\text{absorbed in }A\mid X_0=i]=\sum_jp_{ij}\,a_j$<br>
+$a=1$ in $A$, $a=0$ in the other closed classes<br>
+Mean steps to absorption: $m_i=1+\sum_jp_{ij}m_j$<br>
+Gambler's ruin (total $N$): fair $a_i=\frac iN$; else $a_i=\dfrac{1-(q/p)^i}{1-(q/p)^N}$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>One equation per transient state; solve by substitution.</li>
+<li>Check a figure's row sums before using it. If a label is impossible, state the value you assume.</li>
+</ul>
+<div class="used"><a href="Unit5.html#asgA">Assignment</a> Q6 · <a href="Unit5.html#asgPS">Problem Set</a> Q2</div></div>
+
+<div class="fc"><h3 id="u5-bd">Birth–death process</h3>
+<div class="fl">
+$n\to n+1$ at rate $\lambda_n$, $n\to n-1$ at rate $\mu_n$<br>
+$p_n'=-(\lambda_n+\mu_n)p_n+\lambda_{n-1}p_{n-1}+\mu_{n+1}p_{n+1}$, $\ p_0'=-\lambda_0p_0+\mu_1p_1$<br>
+Equilibrium: $(\lambda_n+\mu_n)p_n=\lambda_{n-1}p_{n-1}+\mu_{n+1}p_{n+1}$, $\ \lambda_0p_0=\mu_1p_1$<br>
+Cut: $\lambda_np_n=\mu_{n+1}p_{n+1}$<br>
+$p_n=p_0\prod_{k=0}^{n-1}\frac{\lambda_k}{\mu_{k+1}}$, $\ p_0=\Big[1+\sum_{n\ge1}\prod_{k=0}^{n-1}\frac{\lambda_k}{\mu_{k+1}}\Big]^{-1}$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Answer = definition (4 conditions: neighbour moves, rates $\lambda_n\Delta t$, $\mu_n\Delta t$, two jumps $o(\Delta t)$) + chain diagram + equations.</li>
+<li>"Rate out of $n$ = rate into $n$" is the one-line meaning of the equilibrium equations.</li>
+</ul>
+<div class="used"><a href="Unit5.html#pyqC">PYQs:</a> ES Nov–Dec 2024 Q4b(ii)</div></div>
+
+<div class="fc"><h3 id="u5-queue">M/M/1 and M/M/1/N</h3>
+<div class="fl">
+$\rho=\lambda/\mu$; a rate is 1/(mean time)<br>
+M/M/1 ($\rho\lt1$): $p_n=(1-\rho)\rho^n$<br>$P[N\ge k]=\rho^k$<br>
+$L=\frac\rho{1-\rho}=\frac\lambda{\mu-\lambda}$, $\ L_q=\frac{\rho^2}{1-\rho}$<br>
+$W=\frac1{\mu-\lambda}$, $\ W_q=\frac{\rho}{\mu-\lambda}$<br>
+Little: $L=\lambda W$, $L_q=\lambda W_q$, $W=W_q+\frac1\mu$<br>
+M/M/1/N: $p_n=\dfrac{(1-\rho)\rho^n}{1-\rho^{N+1}}$, $n=0..N$<br>($p_n=\frac1{N+1}$ if $\rho=1$)<br>
+$P_B=p_N$, $\ \lambda_a=\lambda(1-p_N)$, $\ W=L/\lambda_a$<br>$L=\dfrac\rho{1-\rho}-\dfrac{(N+1)\rho^{N+1}}{1-\rho^{N+1}}$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Derivation of $L$: $\sum_nn(1-\rho)\rho^n=(1-\rho)\frac{\rho}{(1-\rho)^2}$ (differentiate $\sum\rho^n=\frac1{1-\rho}$); $L_q=\sum(n-1)p_n=L-(1-p_0)=L-\rho$.</li>
+<li>Kendall A/B/s/K: M = Poisson arrivals / exponential service; 1 server; $N$ = system capacity (blocking when full).</li>
+<li>Put all rates in the same time unit (per minute).</li>
+<li>"Fewer than 5 in line 99% of the time" ⇒ $\rho^5\le0.01$.</li>
+<li>Two separate queues: compute each M/M/1 separately; the average per job is weighted by the arrival rates.</li>
+<li>"Waiting time" = $W_q$; "time in the shop/system" = $W$.</li>
+</ul>
+<div class="used"><a href="Unit5.html#pyqD">PYQs:</a> ES 2021 Q5a, Q5b · ES 2022 Q5a · ES July 2024 Q5a · <a href="Unit5.html#pyqE">ES Nov–Dec 2024</a> Q5b, Q5c</div></div>
+
+<div class="fc"><h3 id="u5-race">Poisson &amp; exponential races</h3>
+<div class="fl">
+$T_n$ Erlang via $F_{T_n}(t)=1-\sum_{k=0}^{n-1}\frac{(\lambda t)^k}{k!}e^{-\lambda t}$ (differentiate, the sum telescopes)<br>
+Given $N(t)=1$: $P[T_1\le\tau]=\frac\tau t$ (uniform); given $N(t)=n$: sorted iid uniforms<br>
+Total wait until a bus at $T$: $E[W]=\frac{\lambda T^2}2$; two buses at $s,T$: $\frac\lambda2[s^2+(T-s)^2]$<br>
+Competing clocks: $P[A\text{ first}]=\frac{\lambda_A}{\sum\lambda}$, $\ \min\sim\text{Exp}(\sum\lambda)$<br>
+$E[\max(X_1,X_2)]=\frac1{\lambda_1}+\frac1{\lambda_2}-\frac1{\lambda_1+\lambda_2}$<br>
+ON/OFF long-run fraction on $=\dfrac{E[U]}{E[U]+E[R]}$; $\ E[\min(X,h)]=\frac{1-e^{-\mu h}}\mu$
+</div>
+<div class="kp-t">Key points</div>
+<ul>
+<li>Memoryless: after any event, each exponential clock restarts fresh. This justifies step-by-step reasoning.</li>
+<li>Random number of terms: condition on $N(T)=n$, then average with $E[N(T)]=\lambda T$.</li>
+<li>Machine: breakdown before maintenance $=e^{-\mu h}$; $E[U]=\frac{e^{\mu h}-1}\mu$ from $E[U]=E[\min(X,h)]+P(X\le h)E[U]$.</li>
+<li>Car wash: $E=\frac1{\lambda_1}+E[\max]+\frac1{\lambda_2}=\frac2{\lambda_1}+\frac2{\lambda_2}-\frac1{\lambda_1+\lambda_2}$.</li>
+</ul>
+<div class="used"><a href="Unit5.html#asgA">Assignment</a> Q3, Q4 · <a href="Unit5.html#asgPS">Problem Set</a> Q5–Q8</div></div>
+</div>
+
+<p class="muted small" style="margin-top:40px">Built from the "Past-paper questions" and "Assignment" sections at the end of each unit page. Each card covers what those solutions actually use; the full derivations are in the unit pages.</p>
+</main>
+</body>
+</html>

@@ -39,6 +39,7 @@
     <li>an <b>M/M/1 numerical</b> (watch-repair shop, drive-in bank, computer centre).</li>
   </ul>
   <p>All of them are solved in §17. Read §1–§8 carefully first, though: the queueing part (§10–§13) is just a special Markov chain, and it only makes sense after the chain machinery.</p>
+  <p><b>Update (Nov 2026):</b> the birth–death notes your professor sent (Leon-Garcia §8.3–8.4) are now worked into §2, §7, §8, §9 and §10 (marked <span class="tag-new">Class notes 2026</span>), and the professor's Assignment and Problem Set are fully solved in <a href="#asg">§18</a>.</p>
   <p>Colour code:
   <span class="box def" style="display:inline-block;margin:0;padding:0 8px">Definition</span>
   <span class="box thm" style="display:inline-block;margin:0;padding:0 8px">Theorem / proof</span>
@@ -57,6 +58,7 @@
   <li><b>Long-run behaviour</b> (§7–§8). Which states are visited forever and which are eventually abandoned (classification of states); the <b>stationary distribution</b> π with $\pi P=\pi$; when $\mathbf p(n)\to\pi$; and <b>ergodicity</b>: π is also the long-run <em>fraction of time</em> spent in each state.</li>
   <li><b>Continuous time</b> (§9–§10). Chains that can jump at any instant: exponential holding times, transition <b>rates</b>, the generator matrix $Q$, the balance equations $\pi Q=0$. The Poisson process and the <b>birth–death process</b> are the key examples.</li>
   <li><b>Queues</b> (§11–§13). A queue is a birth–death process: arrivals are births, service completions are deaths. This gives the M/M/1 and M/M/1/N formulas for the mean number in the system and the mean waiting time.</li>
+  <li><b>Professor's Assignment &amp; Problem Set</b> (§18). All 15 questions, fully solved, each pointing back to the theory it uses.</li>
 </ol>
 <figure class="diagram map-wrap"><div id="fig-map5"></div><figcaption>How the ideas in Unit 5 depend on each other</figcaption></figure>
 
@@ -301,6 +303,19 @@ P[X_0=0,X_1=0,X_2=1,X_3=1]&=p_0(0)\cdot p_{00}\cdot p_{01}\cdot p_{11}\\
 
 <div class="box warn"><span class="bt">Common slip</span>
 <p>When a question gives the path in "reverse" order, e.g. $P(X_3=1,\ X_2=2,\ X_1=3)$, the path in time order is $3\to2\to1$. Re-order by <b>time</b> before multiplying: $P(X_1=3)\,p_{32}\,p_{21}$. (This exact trap appears in ES 2022 Q5c.)</p></div>
+
+<h3 id="markovcont">Continuous values, continuous time: the second-order distribution is enough <span class="tag-new">Class notes 2026</span></h3>
+<p>Everything above used PMFs of a chain at steps $0,1,2,\dots$. The same argument works for <b>any</b> Markov process, with continuous time $t$ and continuous values, if PMFs are replaced by PDFs. It answers a standard question: <em>"Show that for a Markov process $X(t)$ the second-order distribution is sufficient to characterise $X(t)$"</em> (your assignment, <a href="#asg2">§18</a>).</p>
+<p>Take any times $t_1\lt t_2\lt\dots\lt t_n$ and write $f(x_1,\dots,x_n)$ for the joint PDF of $X(t_1),\dots,X(t_n)$. The chain rule for densities (multiplication rule, one variable at a time) gives</p>
+$$f(x_1,\dots,x_n)=f(x_1)\,f(x_2\mid x_1)\,f(x_3\mid x_2,x_1)\cdots f(x_n\mid x_{n-1},\dots,x_1).$$
+<p>The Markov property removes all but the latest condition from every factor:</p>
+$$f(x_k\mid x_{k-1},\dots,x_1)=f(x_k\mid x_{k-1}),$$
+<p>and each one-step conditional density is a ratio of a <b>second</b>-order PDF to a first-order PDF:</p>
+$$f(x_k\mid x_{k-1})=\frac{f(x_{k-1},x_k;\ t_{k-1},t_k)}{f(x_{k-1};\ t_{k-1})}.$$
+<div class="box key"><span class="bt">Every joint PDF of a Markov process from second-order PDFs</span>
+$$f(x_1,\dots,x_n;\ t_1,\dots,t_n)=\frac{\displaystyle\prod_{k=2}^{n}f(x_{k-1},x_k;\ t_{k-1},t_k)}{\displaystyle\prod_{k=2}^{n-1}f(x_k;\ t_k)}$$
+<p>The first-order PDFs in the denominator are themselves marginals of the second-order ones, $f(x;t)=\int f(x,y;t,s)\,dy$. So the family of second-order PDFs fixes the PDFs of every order, i.e. the whole process. Example with $n=3$: $f(x_1,x_2,x_3)=\dfrac{f(x_1,x_2)\,f(x_2,x_3)}{f(x_2)}$.</p></div>
+<p class="small">For a general (non-Markov) process this fails: two processes can share all second-order PDFs and still differ at order 3. The other famous exception is the <b>Gaussian</b> process, which is fixed by its mean and covariance (<a href="Unit4.html#gaussian">Unit 4 §6</a>).</p>
 
 <!-- ============================================================ -->
 <h2 id="tpm"><span class="num">3</span>Transition probability matrix &amp; state-transition diagram</h2>
@@ -602,6 +617,77 @@ $$d(j)=\gcd\{\,n\ge1:\ p_{jj}(n)\gt0\,\},$$
 <p><b>(c)</b> 0⇄1⇄2. Irreducible, positive recurrent. Every move changes the "parity" (0 and 2 are even, 1 is odd, and each step goes even↔odd), so returns take an even number of steps: <b>period 2</b>. Same for the random walk.</p>
 <p><b>(d)</b> $\{0,1\}$ communicate, but arrows leave to 2 and to 4 and never come back: an <b>open class ⇒ transient</b>. $\{2,3\}$ communicate and no arrow leaves: <b>closed ⇒ positive recurrent</b>; 3 has a self-loop ⇒ <b>aperiodic</b>. $\{4\}$: $p_{44}=1$, <b>absorbing</b>. The chain is <b>reducible</b>; where it ends up (class {2,3} or state 4) depends on luck and on the start.</p></details></div>
 
+<h3 id="lgclass">Four example chains from the professor's notes (Leon-Garcia §8.4) <span class="tag-new">Class notes 2026</span></h3>
+<p>The birth–death notes your professor sent (Leon-Garcia, <i>Probability and Random Processes for Electrical Engineering</i>, §8.3–8.4) use four chains to illustrate every idea in this section and the next. Learn them; the later examples refer back to them as (a)–(d).</p>
+<div class="plots-row">
+<figure class="diagram"><div id="fig-lga"></div><figcaption>(a) a chain with three classes</figcaption></figure>
+<figure class="diagram"><div id="fig-lgb"></div><figcaption>(b) an irreducible periodic chain</figcaption></figure>
+</div>
+<figure class="diagram"><div data-dup="fig-binom"></div><figcaption>(c) binomial counting process</figcaption></figure>
+<figure class="diagram"><div data-dup="fig-walk"></div><figcaption>(d) random walk</figcaption></figure>
+
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-e">Easy</span> Leon-Garcia Examples 8.20–8.23: find the classes</span>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a) Three classes: $\{0\},\ \{1,2\},\ \{3\}$.</b> From 0 the chain can reach 2 and 3, but no arrow leads back into 0, so 0 communicates only with itself. 1 and 2 reach each other ($1\to2$ with probability $\frac1{10}$, $2\to1$ with $\frac15$) and nothing leaves them: a closed class. 3 has $p_{33}=1$: absorbing.</p>
+<p><b>(b) One class: $\{0,1,2,3\}$, so irreducible.</b> Follow the arrows $0\to1\to2\to3\to0$: a cycle through every state.</p>
+<p><b>(c) Binomial counting: every state is its own class, $\{0\},\{1\},\{2\},\dots$</b> The count can only stay or go up, so from $j$ you can never get back to $j-1$.</p>
+<p><b>(d) Random walk with $0\lt p\lt1$: one class $\{0,\pm1,\pm2,\dots\}$, irreducible.</b> You can step right or left, so every integer reaches every other.</p></details></div>
+
+<h3 id="returns">Recurrence by counting returns <span class="tag-new">Class notes 2026</span></h3>
+<p>Start the chain in state $i$ and let $f_i=P[\text{ever return to }i]$ (Schaum calls it $f_{ii}$). Each time the chain comes back to $i$ it starts afresh (Markov property), so each further return again happens with probability $f_i$. Therefore:</p>
+<ul>
+<li>If $f_i=1$ (<b>recurrent</b>), the chain returns, and returns again, and so on: <b>infinitely many</b> returns.</li>
+<li>If $f_i\lt1$ (<b>transient</b>), "no further return" is a failure in a Bernoulli trial with success probability $f_i$. The number of returns is geometric, $P[k\text{ returns}]=f_i^{\,k}(1-f_i)$, with finite mean $\frac{f_i}{1-f_i}$.</li>
+</ul>
+<p><b>The expected number of returns is a sum of $n$-step probabilities.</b> Let $I_i(X_n)=1$ if $X_n=i$ and 0 otherwise. The number of returns is $\sum_{n\ge1}I_i(X_n)$, and the mean of an indicator is a probability:</p>
+$$\begin{aligned}
+E\Big[\sum_{n=1}^{\infty}I_i(X_n)\ \Big|\ X_0=i\Big]&=\sum_{n=1}^{\infty}E\big[I_i(X_n)\mid X_0=i\big] &&\why{linearity}\\
+&=\sum_{n=1}^{\infty}P[X_n=i\mid X_0=i]\\
+&=\sum_{n=1}^{\infty}p_{ii}(n).
+\end{aligned}$$
+<p>Infinitely many returns (recurrent) ⇔ this mean is infinite. Finitely many (transient) ⇔ it is finite. This gives a test that needs only $p_{ii}(n)$:</p>
+<div class="box thm"><span class="bt">Recurrence test (Leon-Garcia 8.40–8.41)</span>
+$$\text{state } i \text{ is recurrent}\iff\sum_{n=1}^{\infty}p_{ii}(n)=\infty,\qquad\text{transient}\iff\sum_{n=1}^{\infty}p_{ii}(n)\lt\infty .$$</div>
+
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-m">Medium</span> Leon-Garcia Examples 8.24–8.26: apply the test</span>
+<p>(i) In chain (a), is state 0 recurrent? State 1? (ii) Show that every state of the binomial counting process is transient. (iii) For which $p$ is the random walk recurrent?</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>(i) State 0 of chain (a).</b> Once the chain leaves 0 it can never come back, so being in 0 at step $n$ means it took the self-loop $n$ times in a row: $p_{00}(n)=(\frac12)^n$. Then</p>
+$$\sum_{n=1}^{\infty}p_{00}(n)=\frac12+\Big(\frac12\Big)^2+\Big(\frac12\Big)^3+\dots=1\lt\infty\quad\Rightarrow\quad\text{0 is transient.}$$
+<p><b>State 1 of chain (a).</b> Started in 1, the chain stays in the closed class $\{1,2\}$, which is the two-state chain of <a href="#twostate">§6</a> with $a=p_{12}=\frac1{10}$, $b=p_{21}=\frac15$, $r=1-a-b=\frac7{10}$. From §6, $p_{11}(n)=\frac{b}{a+b}+\frac{a}{a+b}r^n$:</p>
+$$\begin{aligned}
+p_{11}(n)&=\frac{1/5}{3/10}+\frac{1/10}{3/10}\Big(\frac7{10}\Big)^n=\frac23+\frac13\Big(\frac7{10}\Big)^n,\\
+\sum_{n=1}^{\infty}p_{11}(n)&\ge\sum_{n=1}^{\infty}\frac23=\infty\quad\Rightarrow\quad\text{1 is recurrent (and so is 2, same class).}
+\end{aligned}$$
+<p><b>(ii) Binomial counting process.</b> To be at $i$ again after $n$ steps, every step must be a "stay": $p_{ii}(n)=(1-p)^n$. For $p\gt0$:</p>
+$$\sum_{n=1}^{\infty}(1-p)^n=\frac{1-p}{1-(1-p)}=\frac{1-p}{p}\lt\infty\quad\Rightarrow\quad\text{every state is transient.}$$
+<p>Sensible: the count keeps growing and leaves each value for good.</p>
+<p><b>(iii) Random walk.</b> A return to 0 needs as many steps right as left, so it can happen only at even times $2n$, with exactly $n$ rights among the $2n$ steps (binomial):</p>
+$$p_{00}(2n)=\binom{2n}{n}p^n(1-p)^n,\qquad p_{00}(2n+1)=0 .$$
+<p>Stirling's formula $n!\approx\sqrt{2\pi n}\,(n/e)^n$ gives the size of the binomial coefficient:</p>
+$$\begin{aligned}
+\binom{2n}{n}=\frac{(2n)!}{(n!)^2}&\approx\frac{\sqrt{4\pi n}\,(2n/e)^{2n}}{2\pi n\,(n/e)^{2n}}\\
+&=\frac{4^n}{\sqrt{\pi n}},
+\end{aligned}$$
+<p>so</p>
+$$p_{00}(2n)\approx\frac{\big(4p(1-p)\big)^n}{\sqrt{\pi n}} .$$
+<p>Now $4p(1-p)=1-(2p-1)^2\le1$, with equality only at $p=\frac12$:</p>
+<ul>
+<li>$p=\frac12$: the terms are $\frac1{\sqrt{\pi n}}$, and $\sum\frac1{\sqrt n}=\infty$ (like the harmonic series, only bigger) ⇒ <b>recurrent</b>.</li>
+<li>$p\ne\frac12$: $4p(1-p)\lt1$, the terms shrink geometrically, the sum is finite ⇒ <b>transient</b>. A drift to one side carries the walk away for good.</li>
+</ul>
+<div data-plot="rwReturns"></div></details></div>
+
+<p><b>Class property again.</b> Recurrence is shared by a whole class: if $i$ is recurrent and $i\leftrightarrow j$, the chain keeps returning to $i$, and on each visit it has the same positive chance of going on to $j$, so it visits $j$ infinitely often too. A finite chain cannot have all states transient (it must be <em>somewhere</em> infinitely often), so a <b>finite irreducible chain has all states recurrent</b>.</p>
+
+<h3 id="lgperiod">Periods of chains (a)–(d) <span class="tag-new">Class notes 2026</span></h3>
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-e">Easy</span> Leon-Garcia Examples 8.27–8.29: periods</span>
+<p>Find the period of the states in chains (a), (b) and (d) of <a href="#lgclass">§7</a>.</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a)</b> Every state has a self-loop, so $p_{ii}(n)\gt0$ for $n=1,2,3,\dots$ ⇒ all three classes have <b>period 1</b> (aperiodic).</p>
+<p><b>(b)</b> State 0 can come back in 2 steps ($0\to1\to0$) or 4 steps ($0\to1\to2\to3\to0$), and then at any even time by combining these loops: return times $2,4,6,\dots$ States 2 and 3 can return at times $4,6,8,\dots$ ($2\to3\to0\to1\to2$, and so on). In every case the gcd is 2 ⇒ <b>period 2</b>, the same for the whole class as it must be.</p>
+<p><b>(d)</b> The random walk needs as many left as right steps to come back, so returns happen only at even times ⇒ <b>period 2</b>.</p></details></div>
+
 <!-- ============================================================ -->
 <h2 id="stationary"><span class="num">8</span>Stationary &amp; limiting distributions, ergodicity <span class="tag-beyond">Beyond class notes</span></h2>
 
@@ -708,8 +794,114 @@ m_2&=1+q\,m_2+p\,m_1\\
 \end{aligned}$$
 <p>Sensible: each bulb lasts a geometric number of days with mean $1/p$, and there are two of them. The same "condition on the first step" idea gives absorption probabilities (e.g. gambler's ruin, Schaum 5.38).</p></details></div>
 
+<h3 id="meanrec">Mean recurrence time; positive and null recurrence (professor's notes) <span class="tag-new">Class notes 2026</span></h3>
+<p>Why is π the long-run fraction of time, and why is $\pi_i=1/E[T_i]$? Leon-Garcia's argument (8.42–8.43) needs nothing but the law of large numbers.</p>
+<p>Start in a recurrent state $i$ at time 0. Let $T_i(1),T_i(2),\dots$ be the times between successive returns to $i$. Each return is a fresh start (Markov property), so these are <b>iid</b> copies of the return time $T_i$. After the $k$th return the chain has spent $k$ of its $T_i(1)+\dots+T_i(k)$ steps in state $i$:</p>
+$$\begin{aligned}
+\text{fraction of time in } i&=\frac{k}{T_i(1)+T_i(2)+\dots+T_i(k)}\\
+&=\frac{1}{\big[T_i(1)+\dots+T_i(k)\big]/k}\\
+&\xrightarrow[k\to\infty]{}\ \frac{1}{E[T_i]} &&\why{law of large numbers (Unit 3)}
+\end{aligned}$$
+<div class="box def"><span class="bt">Positive recurrent, null recurrent, ergodic (Leon-Garcia)</span>
+<p>$\pi_i=\dfrac{1}{E[T_i]}$ is the long-term proportion of time spent in state $i$ ($E[T_i]$ is the <b>mean recurrence time</b>).</p>
+<ul>
+<li>$E[T_i]\lt\infty$: <b>positive recurrent</b>, and $\pi_i\gt0$.</li>
+<li>$E[T_i]=\infty$ (returns are certain but take "infinitely long on average"): <b>null recurrent</b>, and $\pi_i=0$.</li>
+<li>Positive and null recurrence are class properties. Positive recurrent + aperiodic states are called <b>ergodic</b>; an <b>ergodic chain</b> is irreducible, aperiodic and positive recurrent.</li>
+</ul></div>
+<figure class="diagram"><div id="fig-lgtree"></div><figcaption>Classification of states and their long-run behaviour (Leon-Garcia Fig. 8.6). πⱼ is the long-run fraction of time in state j</figcaption></figure>
+
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-e">Easy</span> Leon-Garcia Examples 8.30–8.31: mean recurrence times</span>
+<p>(i) In chain (b) of <a href="#lgclass">§7</a>, find $E[T_0]$ and the long-run fraction of time in state 0. (ii) What happens for the symmetric random walk?</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>(i)</b> From 0 the chain goes to 1 for sure. From 1, with probability $\frac12$ it goes straight back to 0 (return time 2); with probability $\frac12$ it goes round $1\to2\to3\to0$ (return time 4):</p>
+$$\begin{aligned}
+E[T_0]&=\tfrac12(2)+\tfrac12(4)=3,\\
+\pi_0&=\frac1{E[T_0]}=\frac13 .
+\end{aligned}$$
+<p>State 0 is positive recurrent, and the chain spends one third of its time there.</p>
+<p><b>(ii)</b> For $p=\frac12$ the walk is recurrent (§7), but the mean return time is infinite (Feller, 1968). So every state is <b>null recurrent</b>, $\pi_j=0$ for all $j$, and there is no stationary PMF: the walk wanders further and further, coming back to each state more and more rarely.</p></details></div>
+
+<p><b>Why π solves $\pi=\pi P$.</b> $\pi_i$ is the fraction of time in $i$. Of the steps spent in $i$, a fraction $p_{ij}$ are followed by a step to $j$. So $\pi_ip_{ij}$ is the fraction of time steps on which "$i$ then $j$" happens. Summing over every possible previous state $i$ gives the fraction of time in $j$:</p>
+$$\pi_j=\sum_i\pi_i\,p_{ij},\qquad\sum_j\pi_j=1\qquad(\text{Leon-Garcia 8.44}).$$
+
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-m">Medium</span> Leon-Garcia Example 8.32: π for the periodic chain (b)</span>
+<details class="sol"><summary>Solution</summary>
+<p>Column by column ($\pi_j$ = flow into $j$):</p>
+$$\begin{aligned}
+\pi_0&=\tfrac12\pi_1+\pi_3 &&\why{into 0: from 1 (½) and from 3 (1)}\\
+\pi_1&=\pi_0 &&\why{into 1: only from 0}\\
+\pi_2&=\tfrac12\pi_1 &&\why{into 2: only from 1}\\
+\pi_3&=\pi_2 &&\why{into 3: only from 2}
+\end{aligned}$$
+<p>So $\pi_1=\pi_0$ and $\pi_2=\pi_3=\frac12\pi_0$. Normalise:</p>
+$$\begin{aligned}
+\pi_0\big(1+1+\tfrac12+\tfrac12\big)&=1\\
+\pi_0=\pi_1=\tfrac13,\qquad\pi_2=\pi_3&=\tfrac16 .
+\end{aligned}$$
+<p>$\pi_0=\frac13$ agrees with the mean recurrence time $E[T_0]=3$ of Example 8.30.</p></details></div>
+
+<div class="box thm"><span class="bt">Limit theorems (Leon-Garcia Theorems 1 and 2)</span>
+<p><b>Theorem 1.</b> For an irreducible, aperiodic, positive recurrent chain,</p>
+$$\lim_{n\to\infty}p_{ij}(n)=\pi_j\qquad\text{for all }i,j,$$
+<p>where π is the unique non-negative solution of $\pi_j=\sum_i\pi_ip_{ij}$, $\sum_j\pi_j=1$. The limit does not depend on the starting state.</p>
+<p><b>Theorem 2.</b> For an irreducible, positive recurrent chain with <b>period $d$</b>,</p>
+$$\lim_{n\to\infty}p_{jj}(nd)=d\,\pi_j .$$
+<p>Returns to $j$ can only happen at multiples of $d$, so at those allowed times the probability of being in $j$ is $d$ times its average share $\pi_j$. At the other times it is 0.</p></div>
+
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-m">Medium</span> Leon-Garcia Example 8.33: where is chain (b) at a large time?</span>
+<p>Chain (b) starts in state 0. Where is it at a large even time? At a large odd time?</p>
+<details class="sol"><summary>Solution</summary>
+<p>Period $d=2$. States 0 and 2 can be occupied only at even times; states 1 and 3 only at odd times (each step swaps the two groups). By Theorem 2, at large <b>even</b> times:</p>
+$$P[X_n=0]\to2\pi_0=\tfrac23,\qquad P[X_n=2]\to2\pi_2=\tfrac13 .$$
+<p>At large <b>odd</b> times: $P[X_n=1]\to2\pi_1=\frac23$, $P[X_n=3]\to2\pi_3=\frac13$. (Check: from 0 the next step is 1 for sure, and from 2 it is 3, so $P[\text{1 at odd time}]=P[\text{0 at the even time before}]=\frac23$ ✓.) $\mathbf p(n)$ never settles down, but its time average does: $\frac12(\frac23,0,\frac13,0)+\frac12(0,\frac23,0,\frac13)=\pi$.</p></details></div>
+
+<div class="box key"><span class="bt">Infinite chains: is there a limiting distribution?</span>
+<ol>
+<li>Check the chain is irreducible and aperiodic.</li>
+<li>Try to solve $\pi=\pi P$, $\sum\pi_j=1$. For a chain that moves only between neighbours ($j\to j\pm1$), use the <b>cut equations</b>: in equilibrium the flow up across the gap between $j$ and $j+1$ equals the flow down, $\pi_j\,p_{j,j+1}=\pi_{j+1}\,p_{j+1,j}$ (same reason as for birth–death processes, <a href="#bdss">§10</a>).</li>
+<li>If a solution with $\sum\pi_j=1$ exists, the chain is positive recurrent and $p_{ij}(n)\to\pi_j$ (Theorem 1).</li>
+<li>If the series diverges (no normalisable solution), the states are transient or null recurrent, and <b>$p_{ij}(n)\to0$ for every $i,j$</b>: no limiting distribution. The chain drifts off to infinity (transient) or wanders ever more widely (null recurrent).</li>
+</ol>
+<p>See <a href="#ps1">§18, problem set Q1</a> for a full example.</p></div>
+
+<div class="box tip" id="onoff"><span class="bt">The same law-of-large-numbers argument for ON/OFF systems</span>
+<p>A machine alternates between working periods $U_1,U_2,\dots$ (iid) and repair periods $R_1,R_2,\dots$ (iid). After $k$ complete cycles it has been working for $U_1+\dots+U_k$ out of a total time $(U_1+R_1)+\dots+(U_k+R_k)$. Divide top and bottom by $k$ and let $k\to\infty$:</p>
+$$\text{long-run fraction of time working}=\frac{(U_1+\dots+U_k)/k}{\big[(U_1+R_1)+\dots+(U_k+R_k)\big]/k}\ \longrightarrow\ \frac{E[U]}{E[U]+E[R]} .$$
+<p>This is exactly how $\pi_i=1/E[T_i]$ was obtained (there each "cycle" contains one step in state $i$). It needs no exponential assumptions at all, only that the cycles are iid (used in <a href="#ps7">§18, problem set Q7</a>).</p></div>
+
+<h3 id="absorb">Absorption probabilities: first-step analysis <span class="tag-new">Class notes 2026</span></h3>
+<p>In a reducible chain with transient states and one or more closed classes, the chain eventually leaves the transient states and is trapped in one of the closed classes. Which class traps it is random. "Find the probability that gambler A finally wins" and "find the probability that the chain gets absorbed in $R_1$" are both this question (<a href="#asg6">§18</a>).</p>
+<div class="box key"><span class="bt">Recipe: probability of absorption in a set $A$</span>
+<p>Let $a_i=P[\text{the chain is eventually absorbed in }A\mid X_0=i]$.</p>
+<ol>
+<li><b>Boundary values:</b> $a_i=1$ for states $i$ in $A$; $a_i=0$ for states in the <em>other</em> closed classes.</li>
+<li><b>First-step equations</b> for every transient state $i$: condition on where the first step goes. After the step the chain starts afresh from the new state (Markov property):
+$$a_i=\sum_jp_{ij}\,a_j .$$</li>
+<li>Solve the linear equations for the unknown $a_i$'s.</li>
+</ol>
+<p>The mean time to absorption, $m_i$, works the same way with "+1" for the step taken: $m_i=1+\sum_jp_{ij}m_j$, with $m_i=0$ in the closed classes (the bulb example above).</p></div>
+
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-m">Medium</span> Gambler's ruin, in general (Schaum 5.38)</span>
+<p>A gambler has $i$ rupees and plays against an opponent who has $N-i$. Each game she wins 1 rupee with probability $p$ and loses 1 with probability $q=1-p$. Play stops when either is broke. Find $a_i=P[\text{she ends with all }N]$.</p>
+<details class="sol"><summary>Solution</summary>
+<p>States $0,1,\dots,N$; 0 and $N$ absorbing; $a_0=0$, $a_N=1$. First step from $0\lt i\lt N$:</p>
+$$\begin{aligned}
+a_i&=p\,a_{i+1}+q\,a_{i-1}\\
+(p+q)\,a_i&=p\,a_{i+1}+q\,a_{i-1} &&\why{$p+q=1$}\\
+p\,(a_{i+1}-a_i)&=q\,(a_i-a_{i-1}) &&\why{rearrange}\\
+a_{i+1}-a_i&=\frac qp\,(a_i-a_{i-1}) .
+\end{aligned}$$
+<p>So the gaps $d_i=a_{i+1}-a_i$ form a geometric sequence: $d_i=(q/p)^i\,d_0$, and $d_0=a_1-a_0=a_1$. Add the gaps up:</p>
+$$a_i=d_0+d_1+\dots+d_{i-1}=a_1\big[1+r+\dots+r^{i-1}\big],\qquad r=\frac qp .$$
+<p><b>Fair game</b> ($p=q=\frac12$, $r=1$): $a_i=i\,a_1$, and $a_N=1$ gives $a_1=\frac1N$, so</p>
+$$a_i=\frac iN .$$
+<p><b>Unfair game</b> ($r\ne1$): $a_i=a_1\frac{1-r^i}{1-r}$, and $a_N=1$ gives</p>
+$$a_i=\frac{1-(q/p)^i}{1-(q/p)^N} .$$
+<p><b>Meaning:</b> in a fair game your chance of taking everything is your share of the total money. Against an infinitely rich opponent ($N\to\infty$) you are ruined for sure if $p\le\frac12$, but if $p\gt\frac12$ you survive for ever with probability $1-\frac qp$.</p></details></div>
+
 <!-- ============================================================ -->
-<h2 id="ctmc"><span class="num">9</span>Continuous-time Markov chains <span class="tag-beyond">Beyond class notes</span></h2>
+<h2 id="ctmc"><span class="num">9</span>Continuous-time Markov chains <span class="tag-new">Class notes 2026</span></h2>
 
 <div class="box why"><span class="bt">From steps to clocks</span>
 <p>Customers don't arrive at a bank on the tick of a clock; they arrive at any instant. The number of customers $N(t)$ is a process in <b>continuous time</b> that jumps up or down at random instants. If its future depends only on its present value, it is a <b>continuous-time Markov chain</b> (CTMC). Instead of "probability of moving per step" we now speak of "<b>rate</b> of moving per unit time", and the matrix $P$ is replaced by a <b>rate matrix</b> $Q$. The Poisson process (Unit 4) and every queue in §11–§13 are CTMCs.</p></div>
@@ -718,6 +910,33 @@ m_2&=1+q\,m_2+p\,m_1\\
 <p>$\{X(t),\ t\ge0\}$ with a discrete state space is a (homogeneous) CTMC if for all $s,t\ge0$</p>
 $$P\big[X(t+s)=j\mid X(s)=i,\ X(u)\text{ for }u\lt s\big]=P\big[X(t+s)=j\mid X(s)=i\big]=p_{ij}(t),$$
 <p>a function of the elapsed time $t$ only. The matrix $P(t)=[p_{ij}(t)]$ satisfies $P(0)=I$ and the Chapman–Kolmogorov equation $P(t+s)=P(t)P(s)$ (same proof as §4, splitting at the intermediate time).</p></div>
+
+<h3 id="ptmat">The transition-probability matrix $P(t)$: two examples (professor's notes) <span class="tag-new">Class notes 2026</span></h3>
+<p>In continuous time there is no "one step". Instead there is a whole family of matrices $P(t)=[p_{ij}(t)]$, one for every elapsed time $t$, with $P(0)=I$ (in zero time nothing changes) and every row summing to 1. Leon-Garcia's two standard examples:</p>
+
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-e">Easy</span> Leon-Garcia Example 8.12: $P(t)$ for the Poisson process</span>
+<details class="sol"><summary>Solution</summary>
+<p>To go from $i$ to $j$ in time $t$ we need exactly $j-i$ arrivals in an interval of length $t$. By independent, stationary increments that is a Poisson($\alpha t$) count, regardless of $i$:</p>
+$$p_{ij}(t)=P[N(s+t)-N(s)=j-i]=\begin{cases}\dfrac{(\alpha t)^{j-i}}{(j-i)!}e^{-\alpha t}, & j\ge i,\\[2mm] 0, & j\lt i .\end{cases}$$
+<p>As a matrix (rows $i=0,1,2,\dots$; each row is the previous one moved one place right):</p>
+$$P(t)=\begin{bmatrix}e^{-\alpha t}&\alpha t\,e^{-\alpha t}&\frac{(\alpha t)^2}{2!}e^{-\alpha t}&\cdots\\0&e^{-\alpha t}&\alpha t\,e^{-\alpha t}&\cdots\\0&0&e^{-\alpha t}&\cdots\\\vdots&&&\ddots\end{bmatrix}.$$
+<p>At $t=0$ this is $I$ ✓.</p></details></div>
+
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-m">Medium</span> Leon-Garcia Example 8.13: $P(t)$ for the random telegraph signal</span>
+<p>$X(t)=\pm1$ flips sign at the arrival instants of a Poisson process of rate α. Find $P(t)$.</p>
+<details class="sol"><summary>Solution</summary>
+<p>The value is unchanged after time $t$ iff an <b>even</b> number of flips occurred. With $N\sim$ Poisson($\alpha t$):</p>
+$$\begin{aligned}
+P[\text{even}]&=e^{-\alpha t}\Big(1+\frac{(\alpha t)^2}{2!}+\frac{(\alpha t)^4}{4!}+\dots\Big)\\
+&=e^{-\alpha t}\cosh(\alpha t) &&\why{the even terms of $e^{x}$ make $\cosh x$}\\
+&=e^{-\alpha t}\cdot\frac{e^{\alpha t}+e^{-\alpha t}}{2}\\
+&=\frac12\big(1+e^{-2\alpha t}\big),\\
+P[\text{odd}]&=1-P[\text{even}]=\frac12\big(1-e^{-2\alpha t}\big).
+\end{aligned}$$
+<p>So, with states ordered $(-1,+1)$:</p>
+$$P(t)=\frac12\begin{bmatrix}1+e^{-2\alpha t}&1-e^{-2\alpha t}\\1-e^{-2\alpha t}&1+e^{-2\alpha t}\end{bmatrix}.$$
+<p><b>Checks.</b> $P(0)=I$ ✓. As $t\to\infty$ every entry → ½: the signal forgets where it started. This is the two-state CTMC below with $\alpha=\beta$, and it matches the telegraph-signal autocorrelation $e^{-2\alpha|\tau|}$ of <a href="Unit4.html#ex12-4">Unit 4 Example 12.4</a>: $E[X(t)X(t+\tau)]=P[\text{even}]-P[\text{odd}]=e^{-2\alpha\tau}$.</p></details></div>
+
 
 <h3 id="holding">How a CTMC moves: exponential holding times and rates</h3>
 <p><b>Claim:</b> the time a CTMC stays in a state before jumping (the <b>holding time</b>) must be <b>exponential</b>.</p>
@@ -768,6 +987,39 @@ $$P[X(t)=0]=\frac{\beta}{\alpha+\beta}+\Big(p_0(0)-\frac{\beta}{\alpha+\beta}\Bi
 <div data-plot="ctmc2"></div>
 <p>Compare with the discrete two-state chain (§6): there the gap shrank like $(1-a-b)^n$; here it shrinks like $e^{-(\alpha+\beta)t}$. Same picture, continuous clock.</p></details></div>
 
+<h3 id="lgrates">Occupancy times, embedded chain, transition rates: Leon-Garcia's notation <span class="tag-new">Class notes 2026</span></h3>
+<p>The professor's notes build the CTMC in the same three steps as above, with different letters. Translation table:</p>
+<table>
+<tr><th>idea</th><th>these notes</th><th>Leon-Garcia</th></tr>
+<tr><td>time spent in $i$ per visit (state occupancy / holding time)</td><td>$T_i\sim$ Exp($\nu_i$)</td><td>$T_i\sim$ Exp($\nu_i$), mean $1/\nu_i$</td></tr>
+<tr><td>where it jumps next (embedded chain)</td><td>$\tilde p_{ij}$</td><td>$\tilde q_{ij}$ ($\tilde q_{ii}=0$)</td></tr>
+<tr><td>rate of $i\to j$</td><td>$q_{ij}=\nu_i\tilde p_{ij}$</td><td>$\gamma_{ij}=\nu_i\tilde q_{ij}$</td></tr>
+<tr><td>diagonal</td><td>$q_{ii}=-\nu_i$</td><td>$\gamma_{ii}=-\nu_i$</td></tr>
+<tr><td>generator</td><td>$Q$</td><td>$\Gamma=[\gamma_{ij}]$</td></tr>
+</table>
+<p><b>Why the occupancy time is exponential, in Leon-Garcia's words.</b> If $X(t)$ has been in $i$ for $s$ seconds, the probability it stays at least $t$ more is $P[T_i\gt t+s\mid T_i\gt s]$. The Markov property says this cannot depend on $s$ (the past), so it equals $P[T_i\gt t]$: memoryless, hence exponential.</p>
+<p><b>Rates from small intervals.</b> In a short time δ the chain leaves $i$ with probability $\nu_i\delta+o(\delta)$ (exponential clock), and if it leaves it goes to $j$ with probability $\tilde q_{ij}$. Two jumps in δ have probability $o(\delta)$. So</p>
+$$\begin{aligned}
+p_{ii}(\delta)&=P[T_i\gt\delta]+o(\delta)=e^{-\nu_i\delta}+o(\delta)=1-\nu_i\delta+o(\delta),\\
+p_{ij}(\delta)&=\big(1-p_{ii}(\delta)\big)\tilde q_{ij}+o(\delta)=\nu_i\tilde q_{ij}\,\delta+o(\delta)=\gamma_{ij}\,\delta+o(\delta).
+\end{aligned}$$
+<p>Equivalently, $\gamma_{ij}=p'_{ij}(0)$ and $\gamma_{ii}=p'_{ii}(0)=-\nu_i$: the rates are the slopes of $P(t)$ at $t=0$, i.e. $\Gamma=P'(0)$. Check with Example 8.13: $p'_{-1,+1}(0)=\frac12\cdot2\alpha=\alpha$ ✓.</p>
+<p><b>Chapman–Kolmogorov ⇒ the state-probability equations.</b> Split the interval $(0,t+\delta)$ at $t$:</p>
+$$\begin{aligned}
+p_j(t+\delta)&=\sum_ip_i(t)\,p_{ij}(\delta) &&\why{total probability over $X(t)$}\\
+p_j(t+\delta)-p_j(t)&=\sum_ip_i(t)\big(p_{ij}(\delta)-\delta_{ij}\big) &&\why{$\delta_{ij}=1$ if $i=j$, else 0}\\
+\frac{p_j(t+\delta)-p_j(t)}{\delta}&=\sum_ip_i(t)\frac{p_{ij}(\delta)-\delta_{ij}}{\delta}\ \xrightarrow{\delta\to0}\ \sum_ip_i(t)\,\gamma_{ij} .
+\end{aligned}$$
+<div class="box key"><span class="bt">Leon-Garcia (8.27)–(8.31) in one place</span>
+$$p_j'(t)=\sum_i\gamma_{ij}\,p_i(t)\qquad(\text{the forward equations above, with }\gamma_{jj}=-\nu_j).$$
+<p><b>Steady state:</b> $0=\sum_i\gamma_{ij}p_i$, i.e. $\nu_jp_j=\sum_{i\ne j}\gamma_{ij}p_i$ (<b>global balance</b>: rate out of $j$ = rate into $j$), plus $\sum_jp_j=1$.</p>
+<p><b>Stationarity.</b> If $X(0)$ is drawn from the steady-state PMF $\{p_j\}$, then $p_j'(t)=0$, so $P[X(t)=j]=p_j$ for every $t$: the process is (strict-sense) stationary.</p>
+<p><b>Limits.</b> For an irreducible CTMC whose global balance equations have a solution, $p_j(t)\to p_j$ from any start, and $p_j$ is the long-run fraction of time in $j$. Unlike DTMCs there is no periodicity problem: random exponential holding times destroy any cycle.</p></div>
+<p><b>Link to the embedded chain.</b> If the jump chain $\tilde q_{ij}$ has stationary PMF $\tilde\pi$, a long run of $K$ jumps visits $j$ about $K\tilde\pi_j$ times, each lasting $1/\nu_j$ on average. So the fraction of <em>time</em> in $j$ is</p>
+$$p_j=\frac{\tilde\pi_j/\nu_j}{\sum_k\tilde\pi_k/\nu_k},$$
+<p>visits weighted by mean stay. A state visited often but left quickly can still have a small $p_j$.</p>
+<p class="small">Leon-Garcia's two-state queue example (idle ↔ busy with rates α and β; his Examples 8.14, 8.15 and 8.17) is exactly the two-state CTMC solved above: $p_0(t)\to\frac{\beta}{\alpha+\beta}$.</p>
+
 <h3 id="poisctmc">The Poisson process as a Markov chain</h3>
 <p>The Poisson counting process $N(t)$ (Unit 4, §12) has independent increments, so it is Markov. It only ever jumps up by 1, at rate λ, from every state: a <b>pure-birth</b> CTMC.</p>
 <figure class="diagram"><div id="fig-pois"></div><figcaption>Poisson process: a pure-birth chain with constant rate λ</figcaption></figure>
@@ -800,7 +1052,7 @@ p_n(t)&=\frac{(\lambda t)^n}{n!}e^{-\lambda t}. &&\why{Poisson(λt) ✓}
 </table>
 
 <!-- ============================================================ -->
-<h2 id="bd"><span class="num">10</span>Birth–death processes <span class="tag-beyond">Beyond class notes</span></h2>
+<h2 id="bd"><span class="num">10</span>Birth–death processes <span class="tag-new">Class notes 2026</span></h2>
 
 <div class="box why"><span class="bt">What it models</span>
 <p>Many systems change by <b>one unit at a time</b>: a customer arrives (+1) or one leaves (−1); a cell divides or dies; a call starts or ends. A CTMC that only moves to neighbouring states is a <b>birth–death process</b>. Its steady state can be found in closed form, and that solution <em>is</em> queueing theory.</p></div>
@@ -862,6 +1114,22 @@ p_n&=\frac{\lambda_0\lambda_1\cdots\lambda_{n-1}}{\mu_1\mu_2\cdots\mu_n}\,p_0 .
 <div class="box key"><span class="bt">Birth–death steady-state solution</span>
 $$p_n=p_0\prod_{k=0}^{n-1}\frac{\lambda_k}{\mu_{k+1}},\qquad p_0=\Bigg[1+\sum_{n=1}^{\infty}\prod_{k=0}^{n-1}\frac{\lambda_k}{\mu_{k+1}}\Bigg]^{-1}$$
 <p>(the second from $\sum_np_n=1$). A steady state exists only if the sum in the bracket is <b>finite</b>.</p></div>
+
+<div class="box tip" id="lgbd"><span class="bt">The same result as in Leon-Garcia (Examples 8.18–8.19) <span class="tag-new">Class notes 2026</span></span>
+<p><b>M/M/1 by the "constant" argument (Example 8.18).</b> For the M/M/1 queue ($\lambda_j=\lambda$, $\mu_j=\mu$) the global balance equations are</p>
+$$\begin{aligned}
+\lambda p_0&=\mu p_1,\\
+(\lambda+\mu)p_j&=\lambda p_{j-1}+\mu p_{j+1},\qquad j\ge1 .
+\end{aligned}$$
+<p>Rearrange the second as $\lambda p_j-\mu p_{j+1}=\lambda p_{j-1}-\mu p_j$. The left side is the right side with $j$ shifted by one, so $\lambda p_j-\mu p_{j+1}$ is the <b>same constant</b> for every $j$. The first equation says it is 0 at $j=0$, so it is 0 always:</p>
+$$\begin{aligned}
+p_{j+1}&=\rho\,p_j,\qquad\rho=\frac\lambda\mu,\\
+p_j&=\rho^jp_0,\qquad p_0=1-\rho\quad(\rho\lt1) .
+\end{aligned}$$
+<p>(This is the $g_n$ argument above under another name.)</p>
+<p><b>General birth–death (Example 8.19).</b> Leon-Garcia writes $r_j=\dfrac{\lambda_{j-1}}{\mu_j}$ and $R_j=r_1r_2\cdots r_j$ (with $R_0=1$). Then $p_j=r_jp_{j-1}=R_jp_0$ and</p>
+$$p_j=\frac{R_j}{\sum_{i=0}^{\infty}R_i},\qquad\text{which exists iff }\sum_iR_i\lt\infty .$$
+<p>Same formula as the box above, with $R_j=\prod_{k=0}^{j-1}\lambda_k/\mu_{k+1}$. If $\sum R_i=\infty$ the chain has no steady state: all states are transient or null recurrent, and $p_j(t)\to0$ (compare the classification tree in <a href="#meanrec">§8</a>).</p></div>
 
 <div class="ex"><span class="bt"><span class="tag-lvl lvl-m">Medium</span> Discouraged arrivals</span>
 <p>Customers arrive at rate λ, but a customer who sees $n$ people already present joins only with probability $\frac1{n+1}$, so $\lambda_n=\frac{\lambda}{n+1}$. Service is at rate μ ($\mu_n=\mu$, $n\ge1$). Find the steady-state distribution and $L$, the mean number present.</p>
@@ -1113,7 +1381,7 @@ W_q&=\frac{0.5143}{2.537}=0.2027\ \text{hr}=12.2\ \text{min}.
 <li><b>Thinking Markov means independent</b>, or that a homogeneous chain is a stationary process.</li>
 </ol></div>
 
-<h3 id="selfcheck" data-toc="skip">Self-check (answers in §19)</h3>
+<h3 id="selfcheck" data-toc="skip">Self-check (answers in §20)</h3>
 <ol>
 <li>State the Markov property in one sentence.</li>
 <li>Can a matrix with rows $[0.5,0.6]$ and $[0.3,0.7]$ be a transition matrix?</li>
@@ -1131,7 +1399,7 @@ W_q&=\frac{0.5143}{2.537}=0.2027\ \text{hr}=12.2\ \text{min}.
 
 <!-- ============================================================ -->
 <h2 id="practice"><span class="num">16</span>Practice problems</h2>
-<p class="small muted">Answers in §19. Levels go easy → exam.</p>
+<p class="small muted">Answers in §20. Levels go easy → exam.</p>
 <ol>
 <li><span class="tag-lvl lvl-e">Easy</span> A fair die is rolled repeatedly; $X_n$ = the largest number seen in the first $n$ rolls. Show that $X_n$ is a Markov chain and write its transition matrix.</li>
 <li><span class="tag-lvl lvl-m">Medium</span> $X_n$ iid Bernoulli(½); $Z_n=X_n-X_{n-1}$. Is $Z_n$ Markov? (Hint: compare $P[Z_n=1\mid Z_{n-1}=0]$ with $P[Z_n=1\mid Z_{n-1}=0,Z_{n-2}=1]$.)</li>
@@ -1629,24 +1897,402 @@ $$\begin{aligned}
 <p><b>Interpretation.</b> The internal computer is 90% busy, so its jobs wait three times as long although its traffic is only 20% higher. Schaum's part (b) shows that if <em>both</em> computers serve <em>both</em> job types (one M/M/2 queue with λ = 33/hr) the average wait drops to about 6.4 min: pooling servers greatly reduces waiting. That is why banks use a single line for several tellers.</p></details></div>
 
 <!-- ============================================================ -->
-<h2 id="sheet"><span class="num">18</span>Formula sheet: Unit 5</h2>
+<h2 id="asg"><span class="num">18</span>Assignment &amp; problem set (professor), fully solved <span class="tag-new">Class notes 2026</span></h2>
+
+<div class="box why"><span class="bt">How this section is organised</span>
+<p>Your professor handed out two sheets: an <b>Assignment</b> (Q1–Q7, Markov chains and the Poisson process) and a <b>Problem Set</b> (Q1–Q8, DTMCs, then Poisson/exponential "race" problems). Every question is solved below in full. Each solution says which part of the notes it uses, so you can read the theory first if a step is unclear. (The separate "Random Process Assignment #1" on ensembles is solved in <a href="Unit4.html#asg">Unit 4 §18</a>.)</p>
+<table>
+<tr><th>Question</th><th>Topic</th><th>Theory used</th></tr>
+<tr><td>A1</td><td>random walk is Markov</td><td><a href="#markov">§1</a></td></tr>
+<tr><td>A2</td><td>second-order PDFs suffice</td><td><a href="#markovcont">§2</a></td></tr>
+<tr><td>A3, A4</td><td>Erlang PDF; one arrival is uniform</td><td><a href="Unit4.html#erlangproof">Unit 4 §12</a></td></tr>
+<tr><td>A5</td><td>running average</td><td><a href="#markov">§1</a></td></tr>
+<tr><td>A6</td><td>gambler's ruin</td><td><a href="#absorb">§8 absorption</a></td></tr>
+<tr><td>A7, PS2</td><td>classification, absorption</td><td><a href="#classify">§7</a>, <a href="#absorb">§8</a></td></tr>
+<tr><td>PS1</td><td>infinite chain, no limit</td><td><a href="#meanrec">§8</a></td></tr>
+<tr><td>PS3, PS4</td><td>path probabilities, $P^2$, $\mathbf p(1)$</td><td><a href="#jointpmf">§2</a>–<a href="#statepmf">§5</a></td></tr>
+<tr><td>PS5</td><td>total waiting time</td><td><a href="Unit4.html#orderstats">Unit 4 §12</a></td></tr>
+<tr><td>PS6–PS8</td><td>competing exponentials</td><td><a href="#warmup">W5</a>, <a href="#onoff">§8 ON/OFF</a></td></tr>
+</table></div>
+
+<h3 id="asgA">Assignment</h3>
+
+<div class="ex" id="asg1"><span class="bt">Assignment Q1: the simple random walk</span>
+<p>Show that a simple random walk is a Markov chain. Find its one-step transition probabilities.</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>Set-up.</b> Let $Z_1,Z_2,\dots$ be iid steps with $P[Z_k=+1]=p$, $P[Z_k=-1]=q=1-p$, and $X_0=0$ (any fixed start works). The walk is the running sum</p>
+$$X_n=Z_1+Z_2+\dots+Z_n,\qquad\text{so}\qquad X_{n+1}=X_n+Z_{n+1}.$$
+<p><b>Markov property.</b> Take any history $X_0=i_0,\dots,X_{n-1}=i_{n-1},X_n=i$:</p>
+$$\begin{aligned}
+&P[X_{n+1}=j\mid X_n=i,\ X_{n-1}=i_{n-1},\dots,X_0=i_0]\\
+&=P[i+Z_{n+1}=j\mid X_n=i,\dots,X_0=i_0] &&\why{$X_{n+1}=X_n+Z_{n+1}$}\\
+&=P[Z_{n+1}=j-i\mid X_n=i,\dots,X_0=i_0]\\
+&=P[Z_{n+1}=j-i] &&\why{$X_0,\dots,X_n$ depend only on $Z_1,\dots,Z_n$, independent of $Z_{n+1}$}
+\end{aligned}$$
+<p>The answer depends only on the present value $i$ (and $j$), not on $i_0,\dots,i_{n-1}$. The same calculation without the past gives $P[X_{n+1}=j\mid X_n=i]=P[Z_{n+1}=j-i]$ too, so the two are equal: <b>the walk is a Markov chain</b>. It is homogeneous because the $Z$'s have the same PMF at every step.</p>
+<p><b>Transition probabilities.</b> $Z_{n+1}=j-i$ must be $+1$ or $-1$:</p>
+$$p_{ij}=P[Z=j-i]=\begin{cases}p, & j=i+1,\\ 1-p, & j=i-1,\\ 0, & \text{otherwise.}\end{cases}$$
+<figure class="diagram"><div data-dup="fig-walk"></div><figcaption>State diagram of the simple random walk (state space: all integers)</figcaption></figure>
+<p><b>General lesson:</b> any sum of iid steps $X_{n+1}=X_n+Z_{n+1}$ is Markov by the same three lines. Assignment Q5 and the binomial counting process are other instances.</p></details></div>
+
+<div class="ex" id="asg2"><span class="bt">Assignment Q2: second-order distribution suffices</span>
+<p>Show that for a continuous-time Markov process $X(t)$, the second-order distribution is sufficient to characterise $X(t)$.</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>What must be shown.</b> A random process is characterised by all its $n$th-order joint distributions, for every $n$ and every choice of times (<a href="Unit4.html#describe">Unit 4 §2</a>). So we must write the $n$th-order PDF using only second-order (and hence first-order) PDFs.</p>
+<p>Fix $n$ and times $t_1\lt t_2\lt\dots\lt t_n$. Write $x_k$ for the value at $t_k$.</p>
+<p><b>Step 1: chain rule.</b> Using $f(a,b)=f(a)f(b\mid a)$ repeatedly:</p>
+$$f(x_1,\dots,x_n)=f(x_1)\,f(x_2\mid x_1)\,f(x_3\mid x_2,x_1)\cdots f(x_n\mid x_{n-1},\dots,x_1).$$
+<p><b>Step 2: Markov property.</b> Given the value at the latest past time, earlier values carry no extra information:</p>
+$$f(x_k\mid x_{k-1},x_{k-2},\dots,x_1)=f(x_k\mid x_{k-1})\qquad(k=2,\dots,n).$$
+<p>So $f(x_1,\dots,x_n)=f(x_1)\prod_{k=2}^nf(x_k\mid x_{k-1})$.</p>
+<p><b>Step 3: write conditionals as second-order over first-order.</b></p>
+$$f(x_k\mid x_{k-1})=\frac{f(x_{k-1},x_k;\ t_{k-1},t_k)}{f(x_{k-1};\ t_{k-1})}.$$
+<p>Substitute. The first-order factors cancel except for the "inner" ones:</p>
+$$\begin{aligned}
+f(x_1,\dots,x_n)&=f(x_1)\cdot\frac{f(x_1,x_2)}{f(x_1)}\cdot\frac{f(x_2,x_3)}{f(x_2)}\cdots\frac{f(x_{n-1},x_n)}{f(x_{n-1})}\\
+&=\frac{f(x_1,x_2)\,f(x_2,x_3)\cdots f(x_{n-1},x_n)}{f(x_2)\,f(x_3)\cdots f(x_{n-1})} .
+\end{aligned}$$
+<p><b>Step 4: first-order PDFs come from second-order ones.</b> $f(x;t)=\int_{-\infty}^{\infty}f(x,y;\ t,s)\,dy$ for any $s$ (a marginal).</p>
+<p><b>Conclusion.</b> Every joint PDF of every order is a product and ratio of second-order PDFs. So knowing $f(x_1,x_2;t_1,t_2)$ for all pairs of times determines the process completely. (For a discrete-valued process replace PDFs by PMFs; for a chain this is the statement that $\mathbf p(0)$ and $P$ fix everything, <a href="#jointpmf">§2</a>.) ∎</p></details></div>
+
+<div class="ex" id="asg3"><span class="bt">Assignment Q3: PDF of the $n$th arrival time</span>
+<p>Let $T_n$ denote the time of the $n$th event of a Poisson process $X(t)$ with rate λ. Compute the PDF of $T_n$.</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>Key idea.</b> "The $n$th event has happened by time $t$" is the same event as "at least $n$ events in $(0,t]$": $\{T_n\le t\}=\{X(t)\ge n\}$. So the CDF of $T_n$ comes from the Poisson PMF.</p>
+<p><b>CDF.</b> For $t\ge0$:</p>
+$$\begin{aligned}
+F_{T_n}(t)&=P[X(t)\ge n]\\
+&=1-\sum_{k=0}^{n-1}P[X(t)=k]\\
+&=1-\sum_{k=0}^{n-1}\frac{(\lambda t)^k}{k!}e^{-\lambda t} .
+\end{aligned}$$
+<p><b>Differentiate.</b> For each term (product rule; the $k=0$ term has only the second part):</p>
+$$\frac{d}{dt}\Big[\frac{(\lambda t)^k}{k!}e^{-\lambda t}\Big]=\lambda\frac{(\lambda t)^{k-1}}{(k-1)!}e^{-\lambda t}-\lambda\frac{(\lambda t)^k}{k!}e^{-\lambda t}.$$
+<p>So</p>
+$$\begin{aligned}
+f_{T_n}(t)&=-\frac{d}{dt}\sum_{k=0}^{n-1}\frac{(\lambda t)^k}{k!}e^{-\lambda t}\\
+&=\lambda e^{-\lambda t}\sum_{k=0}^{n-1}\Big[\frac{(\lambda t)^k}{k!}-\frac{(\lambda t)^{k-1}}{(k-1)!}\Big] &&\why{the $k-1$ term is absent for $k=0$}\\
+&=\lambda e^{-\lambda t}\Big[\Big(1\Big)+\Big(\lambda t-1\Big)+\Big(\tfrac{(\lambda t)^2}{2!}-\lambda t\Big)+\dots+\Big(\tfrac{(\lambda t)^{n-1}}{(n-1)!}-\tfrac{(\lambda t)^{n-2}}{(n-2)!}\Big)\Big]\\
+&=\lambda e^{-\lambda t}\,\frac{(\lambda t)^{n-1}}{(n-1)!} &&\why{telescoping: only the last positive term survives}
+\end{aligned}$$
+$$\boxed{f_{T_n}(t)=\frac{\lambda^n\,t^{\,n-1}}{(n-1)!}\,e^{-\lambda t},\qquad t\ge0}$$
+<p>This is the <b>Erlang</b> (gamma with integer shape $n$) PDF. <b>Check:</b> $n=1$ gives $\lambda e^{-\lambda t}$, the exponential first-arrival time ✓.</p>
+<p><b>Alternative view.</b> $T_n=\tau_1+\dots+\tau_n$ with iid Exp(λ) gaps, so $E[T_n]=n/\lambda$ and $\Var[T_n]=n/\lambda^2$. (The convolution route for $n=2$ is in <a href="Unit4.html#erlang">Unit 4 §12</a>; the derivation above is the general-$n$ version, also given <a href="Unit4.html#erlangproof">there</a>.)</p></details></div>
+
+<div class="ex" id="asg4"><span class="bt">Assignment Q4: one arrival in $(0,t)$ is uniformly placed</span>
+<p>Let $T_n$ be the time of the $n$th event of a Poisson process $X(t)$ of rate λ. Suppose that one event has occurred in $(0,t)$. Show that the conditional distribution of the arrival time $T_1$ is uniform over $(0,t)$. Hint: compute $P[T_1\le\tau\mid X(t)=1]$.</p>
+<details class="sol"><summary>Solution</summary>
+<p>Take $0\le\tau\le t$. By the definition of conditional probability:</p>
+$$P[T_1\le\tau\mid X(t)=1]=\frac{P[T_1\le\tau,\ X(t)=1]}{P[X(t)=1]} .$$
+<p><b>Rewrite the numerator in terms of counts.</b> "The first arrival is by τ, and exactly one arrival in $(0,t]$" means "exactly one arrival in $(0,\tau]$ and none in $(\tau,t]$":</p>
+$$\begin{aligned}
+P[T_1\le\tau,\ X(t)=1]&=P\big[X(\tau)=1,\ X(t)-X(\tau)=0\big]\\
+&=P[X(\tau)=1]\cdot P[X(t)-X(\tau)=0] &&\why{independent increments (disjoint intervals)}\\
+&=\lambda\tau\,e^{-\lambda\tau}\cdot e^{-\lambda(t-\tau)} &&\why{Poisson(λτ) and Poisson(λ(t−τ))}\\
+&=\lambda\tau\,e^{-\lambda t} .
+\end{aligned}$$
+<p><b>Denominator:</b> $P[X(t)=1]=\lambda t\,e^{-\lambda t}$. Divide:</p>
+$$P[T_1\le\tau\mid X(t)=1]=\frac{\lambda\tau\,e^{-\lambda t}}{\lambda t\,e^{-\lambda t}}=\frac{\tau}{t},\qquad0\le\tau\le t .$$
+<p>A CDF that rises linearly from 0 to 1 on $[0,t]$ is the CDF of $U(0,t)$: the conditional PDF is $\frac1t$ on $(0,t)$. ∎</p>
+<p><b>Meaning.</b> λ cancels: knowing there was one arrival, every instant in the window is equally likely. Poisson arrivals are "completely random" in time. The $n$-arrival version (sorted uniforms) is in <a href="Unit4.html#orderstats">Unit 4 §12</a>.</p></details></div>
+
+<div class="ex" id="asg5"><span class="bt">Assignment Q5: is the running average Markov?</span>
+<p>Let $X_n$ be an iid random process (integer valued). Define $Y_n=\frac1n\sum_{k=1}^nX_k$. Is $Y_n$ a Markov process? If yes, compute the state transition probability.</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>Find a one-step recursion.</b> Multiply by $n$: $nY_n=X_1+\dots+X_n$. Then</p>
+$$\begin{aligned}
+(n+1)Y_{n+1}&=X_1+\dots+X_n+X_{n+1}\\
+&=nY_n+X_{n+1}\\
+Y_{n+1}&=\frac{n\,Y_n+X_{n+1}}{n+1} .
+\end{aligned}$$
+<p><b>Markov property.</b> $Y_1,\dots,Y_n$ are functions of $X_1,\dots,X_n$ only, and $X_{n+1}$ is independent of those. Given the whole past,</p>
+$$\begin{aligned}
+&P[Y_{n+1}=y\mid Y_n=x,\ Y_{n-1}=x_{n-1},\dots,Y_1=x_1]\\
+&=P\Big[\frac{nx+X_{n+1}}{n+1}=y\ \Big|\ Y_n=x,\dots,Y_1=x_1\Big] &&\why{recursion}\\
+&=P\big[X_{n+1}=(n+1)y-nx\ \big|\ Y_n=x,\dots,Y_1=x_1\big]\\
+&=P\big[X_{n+1}=(n+1)y-nx\big] &&\why{$X_{n+1}$ independent of $X_1..X_n$}
+\end{aligned}$$
+<p>This depends only on the present value $x$ (and on $n$). <b>Yes, $Y_n$ is a Markov process.</b></p>
+<p><b>Transition probability.</b> With $p_X(k)=P[X=k]$:</p>
+$$\boxed{P[Y_{n+1}=y\mid Y_n=x]=p_X\big((n+1)y-nx\big)}$$
+<p>which is non-zero only when $(n+1)y-nx$ is an integer value that $X$ can take. The possible values of $Y_n$ are fractions $k/n$.</p>
+<p><b>Comments.</b></p>
+<ul>
+<li>The chain is <b>not homogeneous</b>: the transition probability depends on the time $n$. A move from $x$ to $y$ needs $X_{n+1}=(n+1)y-nx$, which changes with $n$. Intuitively, a new sample moves the average less and less as $n$ grows (by $\frac{X_{n+1}-Y_n}{n+1}$).</li>
+<li><b>Example:</b> $X_k\sim$ Bernoulli($p$). From $Y_n=x$ the next value is either $\frac{nx}{n+1}$ (if $X_{n+1}=0$, probability $1-p$) or $\frac{nx+1}{n+1}$ (probability $p$).</li>
+<li>Equivalently $S_n=nY_n$ is the sum process, which is Markov and homogeneous (Q1's argument). $Y_n$ is a one-to-one function of $S_n$ at each fixed $n$, so it inherits the Markov property.</li>
+</ul></details></div>
+
+<div class="ex" id="asg6"><span class="bt">Assignment Q6: two gamblers</span>
+<p>Two gamblers play a game. A fair coin is flipped; if there is a head, gambler A pays gambler B Rs 1, and vice versa. The game continues till one is broke. Suppose initially A has Rs 1 and B has Rs 2. Let $X_n$ denote the number of rupees held by A after $n$ trials. (a) Show that $X_n$ is a Markov chain. (b) Compute the one-step transition probabilities. (c) Sketch the state transition diagram. (d) Find the probability that A finally wins.</p>
+<details class="sol"><summary>Solution</summary>
+<p>Total money is Rs 3, so A holds $X_n\in\{0,1,2,3\}$, with $X_0=1$. A is broke at 0; B is broke at 3 (A wins).</p>
+<p><b>(a) Markov.</b> Let $Z_{n+1}=+1$ if flip $n+1$ is a tail (B pays A) and $-1$ if a head; the $Z$'s are iid, each ±1 with probability ½. While nobody is broke, $X_{n+1}=X_n+Z_{n+1}$. Once $X_n\in\{0,3\}$ the game has stopped, so $X_{n+1}=X_n$. In both cases $X_{n+1}$ is a function of $X_n$ and the fresh flip $Z_{n+1}$, which is independent of the past. So by the argument of Q1,</p>
+$$P[X_{n+1}=j\mid X_n=i,\ X_{n-1},\dots,X_0]=P[X_{n+1}=j\mid X_n=i]:$$
+<p>a (homogeneous) Markov chain.</p>
+<p><b>(b) Transition probabilities.</b></p>
+$$\begin{aligned}
+p_{00}&=1,\quad p_{33}=1 &&\why{game over: absorbing}\\
+p_{10}&=p_{12}=\tfrac12,\quad p_{21}=p_{23}=\tfrac12,
+\end{aligned}$$
+$$P=\begin{bmatrix}1&0&0&0\\\tfrac12&0&\tfrac12&0\\0&\tfrac12&0&\tfrac12\\0&0&0&1\end{bmatrix}\qquad(\text{rows/columns }0,1,2,3).$$
+<p><b>(c) Diagram.</b></p>
+<figure class="diagram"><div id="fig-asg6"></div><figcaption>Gambler's ruin with Rs 3 in total. 0 = A broke, 3 = B broke; both absorbing. States 1, 2 transient</figcaption></figure>
+<p><b>(d) P[A finally wins].</b> Let $a_i=P[\text{absorbed at 3}\mid X_0=i]$ (<a href="#absorb">§8</a>). Boundary values $a_0=0$, $a_3=1$. First step from 1 and from 2:</p>
+$$\begin{aligned}
+a_1&=\tfrac12a_0+\tfrac12a_2=\tfrac12a_2,\\
+a_2&=\tfrac12a_1+\tfrac12a_3=\tfrac12a_1+\tfrac12 .
+\end{aligned}$$
+<p>Substitute the first into the second:</p>
+$$\begin{aligned}
+a_2&=\tfrac14a_2+\tfrac12\\
+\tfrac34a_2&=\tfrac12\ \Rightarrow\ a_2=\tfrac23,\\
+a_1&=\tfrac12\cdot\tfrac23=\tfrac13 .
+\end{aligned}$$
+$$\boxed{P[\text{A finally wins}]=\tfrac13}$$
+<p><b>Checks.</b> By symmetry B wins with probability $\frac23$, and $\frac13+\frac23=1$: the game ends for sure. Matches the fair-game formula $a_i=i/N=1/3$ (your share of the money). <b>Path view:</b> A wins by $1\to2\to3$ (probability ¼), or after any number of $1\to2\to1$ loops first: $\frac14\big(1+\frac14+\frac1{16}+\dots\big)=\frac14\cdot\frac43=\frac13$ ✓.</p>
+<p><b>Expected length of the game</b> (bonus, same method with "+1"): $m_1=1+\frac12m_2$, $m_2=1+\frac12m_1$ ⇒ $m_1=m_2=2$ flips.</p></details></div>
+
+<div class="ex" id="asg7"><span class="bt">Assignment Q7: sketch and classify</span>
+<p>Sketch the state transition diagram of the Markov chain with the following one-step transition probability matrix, and comment on the states.</p>
+$$P=\begin{bmatrix}\tfrac12&\tfrac12&0&0\\1&0&0&0\\\tfrac12&0&\tfrac14&\tfrac14\\0&\tfrac14&\tfrac14&\tfrac12\end{bmatrix}\qquad(\text{states }1,2,3,4)$$
+<details class="sol"><summary>Solution</summary>
+<p><b>Check it is a valid TPM:</b> each row sums to 1 ($\frac12+\frac12$, $1$, $\frac12+\frac14+\frac14$, $\frac14+\frac14+\frac12$) ✓.</p>
+<p><b>Diagram.</b> Draw an arrow $i\to j$ for every non-zero $p_{ij}$:</p>
+<figure class="diagram"><div id="fig-asg7"></div><figcaption>Green: closed recurrent class {1, 2}. Red: transient class {3, 4}; arrows leave it but never return</figcaption></figure>
+<p><b>Communicating classes</b> (<a href="#comm">§7</a>):</p>
+<ul>
+<li>$1\to2$ and $2\to1$, so $1\leftrightarrow2$. From 1 and 2 no arrow goes to 3 or 4: <b>$\{1,2\}$ is a closed class</b>.</li>
+<li>$3\to4$ and $4\to3$, so $3\leftrightarrow4$. But $3\to1$ and $4\to2$ lead out, and nothing comes back: <b>$\{3,4\}$ is a class that is not closed</b>.</li>
+</ul>
+<p><b>Recurrent or transient.</b></p>
+<ul>
+<li>$\{1,2\}$ is a finite closed class ⇒ <b>recurrent</b> (positive recurrent).</li>
+<li>$\{3,4\}$ is not closed ⇒ <b>transient</b>. With the return-count test (<a href="#returns">§7</a>): from 3 or 4, each step stays inside $\{3,4\}$ with probability at most $\frac34$ (row sums of the 3–4 block are $\frac12$ and $\frac34$). So $p_{33}(n)\le P[\text{stay }n\text{ steps}]\le(\frac34)^n$ and $\sum_np_{33}(n)\le\sum(\frac34)^n=3\lt\infty$ ⇒ transient ✓.</li>
+</ul>
+<p><b>Periods.</b> $p_{11}=\frac12\gt0$ ⇒ state 1 aperiodic, hence its whole class $\{1,2\}$ (state 2 returns in 2 steps via 1, or 3 steps via $2\to1\to1\to2$; gcd(2,3) = 1). $p_{33},p_{44}\gt0$ ⇒ $\{3,4\}$ aperiodic too.</p>
+<p><b>Long-run behaviour.</b> Wherever it starts, the chain eventually enters $\{1,2\}$ and stays there. Inside, solve $\pi=\pi P$ restricted to $\{1,2\}$:</p>
+$$\begin{aligned}
+\pi_1&=\tfrac12\pi_1+\pi_2 &&\why{column 1}\\
+\pi_2&=\tfrac12\pi_1\ \Rightarrow\ \pi_1+\tfrac12\pi_1=1 \\
+\pi&=\big(\tfrac23,\ \tfrac13,\ 0,\ 0\big).
+\end{aligned}$$
+<p>This is the <b>unique</b> stationary distribution (one closed class), and since that class is aperiodic, $\lim_{n\to\infty}p_{ij}(n)=\pi_j$ for every starting state $i$: every row of $P^n$ tends to $(\frac23,\frac13,0,0)$. The transient states get probability 0 in the limit.</p>
+<p><b>Bonus: how long until the chain leaves $\{3,4\}$?</b> With $m_i$ = mean steps to reach $\{1,2\}$ (<a href="#absorb">§8</a>):</p>
+$$\begin{aligned}
+m_3&=1+\tfrac14m_3+\tfrac14m_4,\\
+m_4&=1+\tfrac14m_3+\tfrac12m_4\ \Rightarrow\ m_4=2+\tfrac12m_3,\\
+\tfrac34m_3&=1+\tfrac14\big(2+\tfrac12m_3\big)\ \Rightarrow\ \tfrac58m_3=\tfrac32\ \Rightarrow\ m_3=2.4,\quad m_4=3.2 .
+\end{aligned}$$
+<p><b>Summary of the comments:</b> states 1, 2: positive recurrent, aperiodic (ergodic), $\pi=(\frac23,\frac13)$. States 3, 4: transient, aperiodic, probability → 0. The chain is reducible (two classes).</p></details></div>
+
+<h3 id="asgPS">Problem set</h3>
+
+<div class="ex" id="ps1"><span class="bt">Problem Set Q1: infinite chain with drift to the right</span>
+<p>Consider the Markov chain shown in Fig. 1. Assume that $\frac12\lt p\lt1$. Does this chain have a limiting distribution? For all $i,j\in\{0,1,2,\dots\}$, find $\lim_{n\to\infty}P[X_n=j\mid X_0=i]$.</p>
+<figure class="diagram"><div id="fig-ps1"></div><figcaption>Fig. 1: from every state, step right with probability p, left with 1−p; at 0, "left" means stay</figcaption></figure>
+<details class="sol"><summary>Solution</summary>
+<p><b>Structure.</b> Every state reaches every other (steps of ±1), so the chain is <b>irreducible</b>. State 0 has a self-loop, so it is <b>aperiodic</b>, and so is the whole class. So by Theorem 1 (<a href="#meanrec">§8</a>), a limiting distribution exists iff $\pi=\pi P$ has a solution that sums to 1.</p>
+<p><b>Solve with cut equations</b> (the chain only moves between neighbours). Across the gap between $j$ and $j+1$, flow up = flow down:</p>
+$$\begin{aligned}
+\pi_j\,p&=\pi_{j+1}\,(1-p)\\
+\pi_{j+1}&=r\,\pi_j,\qquad r=\frac{p}{1-p}\\
+\pi_j&=r^j\,\pi_0,\qquad j=0,1,2,\dots
+\end{aligned}$$
+<p>(Check the equation for state 0: $\pi_0=(1-p)\pi_0+(1-p)\pi_1$ ⇔ $p\pi_0=(1-p)\pi_1$, the first cut ✓.)</p>
+<p><b>Normalise.</b> For $\frac12\lt p\lt1$ we have $p\gt1-p$, so $r\gt1$:</p>
+$$\sum_{j=0}^{\infty}\pi_j=\pi_0\big(1+r+r^2+\dots\big)=\begin{cases}\infty,&\pi_0\gt0,\\0,&\pi_0=0.\end{cases}$$
+<p>Neither can equal 1. <b>No stationary distribution exists, so there is no limiting distribution.</b></p>
+<p><b>The limit.</b> By the classification tree, an irreducible chain with no stationary distribution has all states transient or null recurrent, and then</p>
+$$\boxed{\lim_{n\to\infty}P[X_n=j\mid X_0=i]=0\quad\text{for all }i,j .}$$
+<p><b>Why, intuitively, and which case it is.</b> Each step has mean $p-(1-p)=2p-1\gt0$: the chain drifts to the right at speed $2p-1$ per step (law of large numbers), so it eventually passes any fixed $j$ and leaves it behind. The states are in fact <b>transient</b>: from state 1, the probability of ever hitting 0 is the ruin probability against an infinitely rich opponent, $\frac{1-p}{p}\lt1$ (<a href="#absorb">§8</a>, gambler's ruin with $N\to\infty$). So $f_0=(1-p)+p\cdot\frac{1-p}{p}=2(1-p)\lt1$: transient.</p>
+<p><b>Contrast.</b> For $0\lt p\lt\frac12$, $r\lt1$ and the geometric series converges: $\pi_j=(1-r)r^j$, a proper limiting distribution (the chain is pushed back towards 0, like an M/M/1 queue with $\rho=r$). At $p=\frac12$, $\pi_j=\pi_0$ for all $j$, again not normalisable: null recurrent, limit 0.</p></details></div>
+
+<div class="ex" id="ps2"><span class="bt">Problem Set Q2: probability of absorption in $R_1$</span>
+<p>Consider the Markov chain in Fig. 2. There are two recurrent classes, $R_1=\{1,2\}$ and $R_2=\{5,6,7\}$. Assuming that $X_0=3$, find the probability that the chain gets absorbed in $R_1$.</p>
+<figure class="diagram"><div id="fig-ps2"></div><figcaption>Fig. 2 (redrawn). Transient states 3, 4 can fall into R₁ = {1, 2} or R₂ = {5, 6, 7}. The 4 → 3 arrow is shown as ¼, the value forced by the row sum</figcaption></figure>
+<details class="sol"><summary>Solution</summary>
+<p><b>Reading the figure.</b> From 3: to 1 with ½, to 4 with ½. From 4: to 2 with ¼, to 5 with ½, and back to 3. Row 4 must sum to 1, so $p_{43}=1-\frac14-\frac12=\frac14$. (The sheet labels that arrow ½, but then row 4 would sum to $\frac54$, which is impossible. ¼ is the only value that makes $P$ valid.) Only the transitions out of 3 and 4 matter: the probabilities inside $R_1$ and $R_2$ don't affect where the chain is absorbed.</p>
+<p><b>Set up</b> (<a href="#absorb">§8</a>). Let $a_i=P[\text{absorbed in }R_1\mid X_0=i]$. Boundary values: $a_1=a_2=1$ (already in $R_1$), $a_5=a_6=a_7=0$ (trapped in $R_2$). First step from the transient states:</p>
+$$\begin{aligned}
+a_3&=\tfrac12a_1+\tfrac12a_4=\tfrac12+\tfrac12a_4,\\
+a_4&=\tfrac14a_2+\tfrac14a_3+\tfrac12a_5=\tfrac14+\tfrac14a_3 .
+\end{aligned}$$
+<p><b>Solve.</b> Substitute $a_4$ into the first equation:</p>
+$$\begin{aligned}
+a_3&=\tfrac12+\tfrac12\big(\tfrac14+\tfrac14a_3\big)\\
+&=\tfrac12+\tfrac18+\tfrac18a_3\\
+\tfrac78a_3&=\tfrac58\\
+a_3&=\tfrac57 .
+\end{aligned}$$
+$$\boxed{P[\text{absorbed in }R_1\mid X_0=3]=\tfrac57\approx0.714}$$
+<p>Also $a_4=\frac14+\frac14\cdot\frac57=\frac{12}{28}=\frac37$, and $P[\text{absorbed in }R_2\mid X_0=3]=\frac27$.</p>
+<p><b>Sense check.</b> Starting at 3, half the time the chain jumps straight into $R_1$. The other half it goes to 4, from where it reaches $R_1$ with probability $\frac37$. Total: $\frac12+\frac12\cdot\frac37=\frac{7+3}{14}=\frac57$ ✓.</p>
+<p class="small">If you instead read $p_{43}=\frac12$ and drop the arrow to 2 (row: ½ to 3, ½ to 5), the same method gives $a_4=\frac12a_3$, $a_3=\frac12+\frac14a_3$, so $a_3=\frac23$. Say which reading you use in an exam.</p></details></div>
+
+<div class="ex" id="ps3"><span class="bt">Problem Set Q3: a path probability</span>
+<p>Consider the Markov chain with 3 states $\{1,2,3\}$ and transition matrix</p>
+$$P=\begin{bmatrix}\tfrac12&\tfrac14&\tfrac14\\\tfrac13&0&\tfrac23\\\tfrac12&\tfrac12&0\end{bmatrix}.$$
+<p>(a) Draw the state transition diagram. (b) If $P(X_1=1)=P(X_1=2)=\frac14$, find $P(X_1=3,X_2=2,X_3=1)$.</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a)</b> One arrow for each non-zero entry (state 2 has no self-loop, state 3 has none either):</p>
+<figure class="diagram"><div data-dup="fig-es22"></div><figcaption>Problem Set Q3: the chain of P</figcaption></figure>
+<p><b>(b)</b> First find the missing initial probability:</p>
+$$P(X_1=3)=1-\tfrac14-\tfrac14=\tfrac12 .$$
+<p>A path probability is "start × product of transitions" (<a href="#jointpmf">§2</a>):</p>
+$$\begin{aligned}
+P(X_1=3,X_2=2,X_3=1)&=P(X_1=3)\,P(X_2=2\mid X_1=3)\,P(X_3=1\mid X_2=2,X_1=3)\\
+&=P(X_1=3)\cdot p_{32}\cdot p_{21} &&\why{Markov: drop $X_1=3$ in the last factor}\\
+&=\tfrac12\cdot\tfrac12\cdot\tfrac13\\
+&=\tfrac1{12}\approx0.083 .
+\end{aligned}$$
+<p>Read $p_{32}$ from row 3, column 2 (½) and $p_{21}$ from row 2, column 1 (⅓). Swapping row and column is the most common slip.</p></details></div>
+
+<div class="ex" id="ps4"><span class="bt">Problem Set Q4: the bug on a triangle</span>
+<p>A state transition diagram for the path of a certain bug is shown in Fig. 3. Let $X_t$ be the bug's state at time $t=0,1,\dots$ (a) Find the transition matrix $P$. (b) Find $P(X_2=3\mid X_0=1)$. (c) Suppose the bug is equally likely to start at any vertex of the diagram at time 0. Find the probability distribution of $X_1$.</p>
+<figure class="diagram"><div id="fig-ps4"></div><figcaption>Fig. 3 (redrawn): the bug's moves</figcaption></figure>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a)</b> Row $i$ lists the arrows leaving $i$:</p>
+$$P=\begin{bmatrix}0.6&0.2&0.2\\0.4&0&0.6\\0&0.8&0.2\end{bmatrix}\qquad(\text{rows/cols }1,2,3).$$
+<p>Rows sum to 1 ✓ (1: 0.6 + 0.2 + 0.2; 2: 0.4 + 0.6; 3: 0.8 + 0.2).</p>
+<p><b>(b)</b> Two-step probability = (row 1 of $P$)·(column 3 of $P$), i.e. sum over the middle state $k$ (Chapman–Kolmogorov, <a href="#nstep">§4</a>):</p>
+$$\begin{aligned}
+P(X_2=3\mid X_0=1)&=\sum_kp_{1k}\,p_{k3}\\
+&=p_{11}p_{13}+p_{12}p_{23}+p_{13}p_{33}\\
+&=0.6(0.2)+0.2(0.6)+0.2(0.2)\\
+&=0.12+0.12+0.04=0.28 .
+\end{aligned}$$
+<p>The three terms are the three routes $1\to1\to3$, $1\to2\to3$, $1\to3\to3$.</p>
+<p><b>(c)</b> $\mathbf p(0)=(\frac13,\frac13,\frac13)$ and $\mathbf p(1)=\mathbf p(0)P$ (<a href="#statepmf">§5</a>):</p>
+$$\begin{aligned}
+P(X_1=1)&=\tfrac13(0.6+0.4+0)=\tfrac13,\\
+P(X_1=2)&=\tfrac13(0.2+0+0.8)=\tfrac13,\\
+P(X_1=3)&=\tfrac13(0.2+0.6+0.2)=\tfrac13 .
+\end{aligned}$$
+<p>So $X_1$ is again uniform: $(\frac13,\frac13,\frac13)$.</p>
+<p><b>Why.</b> Each <b>column</b> of $P$ also sums to 1 (a <b>doubly stochastic</b> matrix). Then $\frac13(1,1,1)P=\frac13(\text{column sums})=\frac13(1,1,1)$: the uniform PMF is stationary. So the bug stays uniformly spread at every time, and since the chain is irreducible and aperiodic, $p_{ij}(n)\to\frac13$ from any start.</p></details></div>
+
+<div class="ex" id="ps5"><span class="bt">Problem Set Q5: total waiting time at a bus stop</span>
+<p>Assume that passengers arrive at a bus station as a Poisson process with rate λ. (1) The only bus departs after a deterministic time $T$. Let $W$ be the combined waiting time of all passengers. Compute $E(W)$. (2) If two buses depart, one at time $T$ and the other at time $s\lt T$, compute $E(W)$.</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>(1)</b> A passenger who arrives at time $t$ waits $T-t$. With $N(T)$ passengers arriving at times $S_1,\dots,S_{N(T)}$:</p>
+$$W=\sum_{i=1}^{N(T)}(T-S_i).$$
+<p>Both the number of terms and the times are random, so condition on $N(T)=n$. Given $n$ arrivals in $(0,T]$, the unordered arrival times are $n$ iid $U(0,T)$ points (<a href="Unit4.html#orderstats">Unit 4 §12</a>; $W$ doesn't care about order):</p>
+$$\begin{aligned}
+E[W\mid N(T)=n]&=n\,E[T-U]\qquad(U\sim U(0,T))\\
+&=n\Big(T-\frac T2\Big)=\frac{nT}{2} .
+\end{aligned}$$
+<p>Now average over $N(T)\sim$ Poisson(λT), whose mean is λT (law of total expectation):</p>
+$$\begin{aligned}
+E[W]&=E\big[E[W\mid N(T)]\big]=E\Big[\frac{N(T)\,T}{2}\Big]\\
+&=\frac T2\,E[N(T)]=\frac T2\cdot\lambda T\\
+&=\boxed{\frac{\lambda T^2}{2}}
+\end{aligned}$$
+<p><b>Check by a second method.</b> In a small interval $(t,t+dt)$ about $\lambda\,dt$ passengers arrive, each waiting $T-t$. Add up:</p>
+$$E[W]=\int_0^T(T-t)\,\lambda\,dt=\lambda\Big[Tt-\frac{t^2}{2}\Big]_0^T=\frac{\lambda T^2}{2}\ \checkmark$$
+<p>(Picture: the expected number waiting at time $t$ is λt, a line from 0 to λT; the total waiting is the area of that triangle, $\frac12\cdot T\cdot\lambda T$.)</p>
+<p><b>(2)</b> Passengers arriving in $(0,s]$ catch the bus at $s$; those arriving in $(s,T]$ catch the bus at $T$. The two groups are counts on disjoint intervals, so each is a Poisson process "on its own interval" (independent increments), and part (1) applies to each with lengths $s$ and $T-s$:</p>
+$$\begin{aligned}
+E[W]&=\int_0^s(s-t)\lambda\,dt+\int_s^T(T-t)\lambda\,dt\\
+&=\frac{\lambda s^2}{2}+\frac{\lambda(T-s)^2}{2}=\boxed{\frac{\lambda}{2}\big[s^2+(T-s)^2\big]}
+\end{aligned}$$
+<p><b>Comment.</b> The extra bus always helps: $s^2+(T-s)^2\lt T^2$ for $0\lt s\lt T$ (the difference is $2s(T-s)\gt0$). The best time for it is where $\frac{d}{ds}[s^2+(T-s)^2]=2s-2(T-s)=0$, i.e. $s=\frac T2$, which halves the expected total waiting to $\frac{\lambda T^2}{4}$.</p></details></div>
+
+<div class="ex" id="ps6"><span class="bt">Problem Set Q6: hitchhikers</span>
+<p>Two people A and B are hitchhiking. Cars that would pick up a hitchhiker arrive as a Poisson process with rate $\lambda_C$. A is first in line for a ride. After an exponential($\lambda_A$) time A quits, and after an exponential($\lambda_B$) time B quits. Compute the probability that A is picked up before A quits.</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>Two competing clocks.</b> Let $C$ = time until the first car, $Q_A$ = time until A quits. The first car of a Poisson process comes after an Exp($\lambda_C$) time, and the two are independent. A is picked up before quitting iff $C\lt Q_A$:</p>
+$$\begin{aligned}
+P[C\lt Q_A]&=\int_0^{\infty}P[Q_A\gt c]\,f_C(c)\,dc &&\why{condition on $C=c$}\\
+&=\int_0^{\infty}e^{-\lambda_Ac}\,\lambda_Ce^{-\lambda_Cc}\,dc\\
+&=\lambda_C\int_0^{\infty}e^{-(\lambda_A+\lambda_C)c}\,dc\\
+&=\boxed{\frac{\lambda_C}{\lambda_C+\lambda_A}}
+\end{aligned}$$
+<p>"The probability that a given exponential clock rings first is its rate over the total rate" (W5). B is irrelevant to A: A is first in line, so the first car takes A.</p>
+<p><b>Bonus: probability that B gets a ride.</b> B needs to still be waiting when A leaves the line (whether A leaves by a car or by quitting), and then to get a car before quitting.</p>
+<ul>
+<li>A leaves the line at rate $\lambda_C+\lambda_A$ (whichever happens first: car or quitting); B quits at rate $\lambda_B$. So $P[\text{B still there when A leaves}]=\frac{\lambda_C+\lambda_A}{\lambda_C+\lambda_A+\lambda_B}$.</li>
+<li>At that moment, by memorylessness, B's remaining patience is again Exp($\lambda_B$) and the time to the next car is again Exp($\lambda_C$) (even if a car just took A). So $P[\text{car before B quits}]=\frac{\lambda_C}{\lambda_C+\lambda_B}$.</li>
+</ul>
+$$P[\text{B gets a ride}]=\frac{\lambda_C+\lambda_A}{\lambda_C+\lambda_A+\lambda_B}\cdot\frac{\lambda_C}{\lambda_C+\lambda_B}.$$</details></div>
+
+<div class="ex" id="ps7"><span class="bt">Problem Set Q7: maintenance or breakdown</span>
+<p>A machine needs frequent maintenance to stay on. Maintenance times occur as a Poisson process with rate μ. If the machine gets no maintenance for a time interval $h$, it breaks down. It then needs to be repaired, which takes an exponential(λ) time, before it can be used again. (a) Find the probability that the machine will break down before receiving its first maintenance. (b) Find the proportion of time the machine is on.</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a)</b> Start the clock when the machine is switched on. Let $X\sim$ Exp(μ) be the time of the first maintenance. The machine breaks down before it iff no maintenance arrives during the first $h$ time units:</p>
+$$P[\text{breakdown before first maintenance}]=P[X\gt h]=P[N(h)=0]=\boxed{e^{-\mu h}}$$
+<p><b>(b) Plan.</b> The machine alternates: an ON period $U$ (from start-up until breakdown), then an OFF period $R\sim$ Exp(λ) (repair), then a fresh ON period, and so on. Each ON period starts afresh (memoryless maintenance process), so the cycles are iid. By the long-run-fraction argument (<a href="#onoff">§8</a>):</p>
+$$\text{fraction of time on}=\frac{E[U]}{E[U]+E[R]},\qquad E[R]=\frac1\lambda .$$
+<p><b>Find $E[U]$ by first-step analysis.</b> Condition on the first maintenance time $X$:</p>
+<ul>
+<li>If $X\gt h$: breakdown at time $h$, so $U=h$.</li>
+<li>If $X\le h$: maintenance at time $X$ resets the clock, and the machine starts over. Then $U=X+U'$, where $U'$ has the same distribution as $U$.</li>
+</ul>
+<p>So $U=\min(X,h)+U'\cdot\mathbb 1[X\le h]$, with $U'$ independent of $X$. Take expectations:</p>
+$$E[U]=E[\min(X,h)]+P[X\le h]\,E[U] .$$
+<p>The first term, using $E[Y]=\int_0^\infty P[Y\gt t]\,dt$ for $Y\ge0$:</p>
+$$\begin{aligned}
+E[\min(X,h)]&=\int_0^hP[X\gt t]\,dt &&\why{$\min(X,h)\gt t$ needs $t\lt h$}\\
+&=\int_0^he^{-\mu t}\,dt=\frac{1-e^{-\mu h}}{\mu} .
+\end{aligned}$$
+<p>Solve for $E[U]$:</p>
+$$\begin{aligned}
+E[U]\big(1-P[X\le h]\big)&=\frac{1-e^{-\mu h}}{\mu}\\
+E[U]\,e^{-\mu h}&=\frac{1-e^{-\mu h}}{\mu} &&\why{$1-P[X\le h]=e^{-\mu h}$}\\
+E[U]&=\frac{e^{\mu h}-1}{\mu} .
+\end{aligned}$$
+<p><b>Answer.</b></p>
+$$\boxed{\text{proportion of time on}=\frac{\dfrac{e^{\mu h}-1}{\mu}}{\dfrac{e^{\mu h}-1}{\mu}+\dfrac1\lambda}=\frac{\lambda\,(e^{\mu h}-1)}{\lambda\,(e^{\mu h}-1)+\mu}}$$
+<p><b>Checks.</b></p>
+<ul>
+<li>$\mu\to0$ (no maintenance): $E[U]=\frac{e^{\mu h}-1}{\mu}\to h$ ✓ (it simply breaks down at $h$), and the fraction is $\frac{h}{h+1/\lambda}$.</li>
+<li>$\mu h$ large (maintenance very frequent): $E[U]\approx e^{\mu h}/\mu$ is huge; a breakdown needs a gap of length $h$, which has probability $e^{-\mu h}$ per gap. The fraction → 1 ✓.</li>
+<li>Number of maintenances in an ON period is geometric: each gap is "short" ($\le h$) with probability $1-e^{-\mu h}$. The mean number of gaps per ON period is $1/e^{-\mu h}=e^{\mu h}$, which is where the $e^{\mu h}$ comes from.</li>
+</ul></details></div>
+
+<div class="ex" id="ps8"><span class="bt">Problem Set Q8: two-station car wash</span>
+<p>A car wash has two stations, 1 and 2, with exponential($\lambda_1$) and exponential($\lambda_2$) service times. A car enters at station 1. Upon completing its service at 1, the car proceeds to station 2 provided station 2 is not occupied; it exits the wash after servicing at 2 is completed. When a person arrives at the wash, there is a single car at station 1. Compute the expected time of the person before his/her exit from station 2.</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>Follow the person through the wash.</b> Call the car already there "car 1". The time splits into four stages:</p>
+<ol>
+<li><b>Wait for car 1 to finish at station 1.</b> By memorylessness the <em>remaining</em> service of car 1 is Exp($\lambda_1$), whatever it has already received. Mean $\frac1{\lambda_1}$. Then car 1 moves to station 2 (empty) and the person enters station 1.</li>
+<li><b>Person at station 1 while car 1 is at station 2.</b> Two services start together: the person's $S_1\sim$ Exp($\lambda_1$) and car 1's $S_2\sim$ Exp($\lambda_2$), independent. The person can move to station 2 only when <b>both</b> are done (finished at 1 and station 2 free). This stage lasts $\max(S_1,S_2)$.</li>
+<li><b>Person at station 2:</b> a fresh Exp($\lambda_2$) service, mean $\frac1{\lambda_2}$.</li>
+</ol>
+<p><b>Mean of the maximum.</b> Use $\max(a,b)=a+b-\min(a,b)$ and the competing-clocks fact $\min(S_1,S_2)\sim$ Exp($\lambda_1+\lambda_2$) (W5):</p>
+$$\begin{aligned}
+E[\max(S_1,S_2)]&=E[S_1]+E[S_2]-E[\min(S_1,S_2)]\\
+&=\frac1{\lambda_1}+\frac1{\lambda_2}-\frac1{\lambda_1+\lambda_2} .
+\end{aligned}$$
+<p><b>Total</b> (linearity of expectation):</p>
+$$\begin{aligned}
+E[\text{time in system}]&=\frac1{\lambda_1}+\Big(\frac1{\lambda_1}+\frac1{\lambda_2}-\frac1{\lambda_1+\lambda_2}\Big)+\frac1{\lambda_2}\\
+&=\boxed{\frac2{\lambda_1}+\frac2{\lambda_2}-\frac1{\lambda_1+\lambda_2}}
+\end{aligned}$$
+<p><b>Another way to see stage 2</b> (first-step thinking). Wait for the first of the two to finish: mean $\frac1{\lambda_1+\lambda_2}$. With probability $\frac{\lambda_1}{\lambda_1+\lambda_2}$ the person finished first and must still wait for car 1's remaining Exp($\lambda_2$) time; otherwise car 1 left first and the person still needs their remaining Exp($\lambda_1$) time:</p>
+$$E[\max]=\frac1{\lambda_1+\lambda_2}+\frac{\lambda_1}{\lambda_1+\lambda_2}\cdot\frac1{\lambda_2}+\frac{\lambda_2}{\lambda_1+\lambda_2}\cdot\frac1{\lambda_1},$$
+<p>which simplifies to the same expression. <b>Numbers:</b> $\lambda_1=\lambda_2=1$ per minute gives $2+2-\frac12=3.5$ minutes. Without car 1 it would be just $\frac1{\lambda_1}+\frac1{\lambda_2}=2$.</p></details></div>
+
+<!-- ============================================================ -->
+<h2 id="sheet"><span class="num">19</span>Formula sheet: Unit 5</h2>
 <div class="sheet">
   <div><h4>Markov property</h4>$P[X_{n+1}=j\mid X_n=i,\text{past}]=P[X_{n+1}=j\mid X_n=i]$<br>independent increments ⇒ Markov<br>iid ⇒ Markov (all rows of $P$ equal)<br>moving averages: not Markov</div>
   <div><h4>Joint PMF</h4>$P[X_0=k_0,\dots,X_n=k_n]=p_{k_0}(0)\,p_{k_0k_1}\cdots p_{k_{n-1}k_n}$<br>order the path by time<br>homogeneous: $p_{ij}$ indep. of $n$</div>
   <div><h4>Transition matrix</h4>$p_{ij}=P[X_{n+1}=j\mid X_n=i]$, row = now<br>$p_{ij}\ge0$, each row sums to 1<br>diagram: out-arrows sum to 1</div>
   <div><h4>n steps</h4>Chapman–Kolmogorov: $p_{ij}(n+m)=\sum_kp_{ik}(n)p_{kj}(m)$<br>$P(n)=P^n$; $(P^2)_{ij}$ = row $i$ · col $j$<br>$\mathbf p(n)=\mathbf p(n-1)P=\mathbf p(0)P^n$</div>
   <div><h4>Two-state chain</h4>$P=\begin{bmatrix}1-a&a\\b&1-b\end{bmatrix}$, $r=1-a-b$<br>$P[X_n=1]=\frac a{a+b}+r^n\big(P[X_0=1]-\frac a{a+b}\big)$<br>$p_{01}(n)=\frac a{a+b}(1-r^n)$, $p_{10}(n)=\frac b{a+b}(1-r^n)$<br>$\pi=\big[\frac b{a+b},\frac a{a+b}\big]$</div>
-  <div><h4>Classification</h4>$i\leftrightarrow j$: reach each other; classes<br>irreducible: one class; absorbing: $p_{ii}=1$<br>recurrent: return prob. 1; transient: &lt; 1<br>finite: closed class ⇔ recurrent; open ⇒ transient<br>period $=\gcd\{n:p_{jj}(n)\gt0\}$; self-loop ⇒ aperiodic<br>ergodic = positive recurrent + aperiodic</div>
-  <div><h4>Stationary / limit</h4>$\pi P=\pi$, $\sum\pi_j=1$; $\pi_j=\sum_i\pi_ip_{ij}$ (column $j$)<br>finite irreducible aperiodic: $P^n\to$ rows π<br>$\pi_j=1/E[\text{return time}]$<br>ergodic thm: time fraction in $j\to\pi_j$<br>flow out of $j$ = flow in</div>
-  <div><h4>CTMC</h4>holding time Exp($\nu_i$); rates $q_{ij}$<br>$Q$: $q_{ii}=-\nu_i$, rows sum to 0<br>$\mathbf p'(t)=\mathbf p(t)Q$; steady: $\pi Q=0$<br>2-state ($\alpha$, $\beta$): $p_0(t)=\frac\beta{\alpha+\beta}+(p_0(0)-\frac\beta{\alpha+\beta})e^{-(\alpha+\beta)t}$<br>Poisson = pure birth, $p_n'=-\lambda p_n+\lambda p_{n-1}$</div>
-  <div><h4>Birth–death</h4>$n\to n+1$ rate $\lambda_n$; $n\to n-1$ rate $\mu_n$<br>$p_n'=-(\lambda_n+\mu_n)p_n+\lambda_{n-1}p_{n-1}+\mu_{n+1}p_{n+1}$<br>equil.: $(\lambda_n+\mu_n)p_n=\lambda_{n-1}p_{n-1}+\mu_{n+1}p_{n+1}$, $\lambda_0p_0=\mu_1p_1$<br>cut: $\lambda_np_n=\mu_{n+1}p_{n+1}$<br>$p_n=p_0\prod_{k=0}^{n-1}\frac{\lambda_k}{\mu_{k+1}}$</div>
+  <div><h4>Classification</h4>$i\leftrightarrow j$: reach each other; classes<br>irreducible: one class; absorbing: $p_{ii}=1$<br>recurrent: return prob. 1; transient: &lt; 1<br>finite: closed class ⇔ recurrent; open ⇒ transient<br>period $=\gcd\{n:p_{jj}(n)\gt0\}$; self-loop ⇒ aperiodic<br>ergodic = positive recurrent + aperiodic<br>test: recurrent ⇔ $\sum_np_{ii}(n)=\infty$<br>walk: recurrent iff $p=\frac12$; binomial counting: transient</div>
+  <div><h4>Stationary / limit</h4>$\pi P=\pi$, $\sum\pi_j=1$; $\pi_j=\sum_i\pi_ip_{ij}$ (column $j$)<br>finite irreducible aperiodic: $P^n\to$ rows π<br>$\pi_j=1/E[\text{return time}]$<br>ergodic thm: time fraction in $j\to\pi_j$<br>flow out of $j$ = flow in<br>positive rec.: $E[T_j]\lt\infty$, $\pi_j\gt0$; null: $\pi_j=0$<br>period $d$: $p_{jj}(nd)\to d\pi_j$<br>no normalisable π ⇒ $p_{ij}(n)\to0$</div>
+  <div><h4>Absorption (first step)</h4>$a_i=\sum_jp_{ij}a_j$; $a=1$ in target, 0 in other closed classes<br>mean time: $m_i=1+\sum_jp_{ij}m_j$<br>gambler: $a_i=\frac iN$ (fair), $\frac{1-(q/p)^i}{1-(q/p)^N}$<br>ON/OFF: fraction on $=\frac{E[U]}{E[U]+E[R]}$</div>
+  <div><h4>CTMC</h4>holding time Exp($\nu_i$); rates $q_{ij}$<br>$Q$: $q_{ii}=-\nu_i$, rows sum to 0<br>$\mathbf p'(t)=\mathbf p(t)Q$; steady: $\pi Q=0$<br>2-state ($\alpha$, $\beta$): $p_0(t)=\frac\beta{\alpha+\beta}+(p_0(0)-\frac\beta{\alpha+\beta})e^{-(\alpha+\beta)t}$<br>Poisson = pure birth, $p_n'=-\lambda p_n+\lambda p_{n-1}$<br>$P(0)=I$; $\gamma_{ij}=p'_{ij}(0)=\nu_i\tilde q_{ij}$ (Leon-Garcia)<br>telegraph: $p_{\text{same}}(t)=\frac12(1+e^{-2\alpha t})$</div>
+  <div><h4>Birth–death</h4>$n\to n+1$ rate $\lambda_n$; $n\to n-1$ rate $\mu_n$<br>$p_n'=-(\lambda_n+\mu_n)p_n+\lambda_{n-1}p_{n-1}+\mu_{n+1}p_{n+1}$<br>equil.: $(\lambda_n+\mu_n)p_n=\lambda_{n-1}p_{n-1}+\mu_{n+1}p_{n+1}$, $\lambda_0p_0=\mu_1p_1$<br>cut: $\lambda_np_n=\mu_{n+1}p_{n+1}$<br>$p_n=p_0\prod_{k=0}^{n-1}\frac{\lambda_k}{\mu_{k+1}}$<br>Leon-Garcia: $r_j=\frac{\lambda_{j-1}}{\mu_j}$, $R_j=r_1\cdots r_j$, $p_j=\frac{R_j}{\sum R_i}$</div>
+  <div><h4>Poisson &amp; exponential races</h4>$T_n$: Erlang $\frac{\lambda^nt^{n-1}}{(n-1)!}e^{-\lambda t}$<br>given $N(t)=1$: $T_1\sim U(0,t)$<br>$P[\text{clock }A\text{ first}]=\frac{\lambda_A}{\sum\lambda}$; min ~ Exp($\sum\lambda$)<br>$E[\max]=\frac1{\lambda_1}+\frac1{\lambda_2}-\frac1{\lambda_1+\lambda_2}$<br>total wait to $T$: $\frac{\lambda T^2}2$</div>
   <div><h4>Queue basics</h4>A/B/s/K; M = Poisson / exponential<br>$\rho=\lambda/\mu$; mean service time $1/\mu$<br>Little: $L=\lambda_aW$, $L_q=\lambda_aW_q$<br>$W=W_q+1/\mu$</div>
   <div><h4>M/M/1 (ρ &lt; 1)</h4>$p_n=(1-\rho)\rho^n$; $P[N\ge k]=\rho^k$<br>$L=\frac\rho{1-\rho}=\frac\lambda{\mu-\lambda}$, $L_q=\frac{\rho^2}{1-\rho}$<br>$W=\frac1{\mu-\lambda}$, $W_q=\frac\rho{\mu-\lambda}$<br>$P[T\gt t]=e^{-(\mu-\lambda)t}$</div>
   <div><h4>M/M/1/N (any ρ)</h4>$p_n=\frac{(1-\rho)\rho^n}{1-\rho^{N+1}}$, $n\le N$ ($\frac1{N+1}$ if ρ = 1)<br>$P_B=p_N$, $\lambda_a=\lambda(1-p_N)=\mu(1-p_0)$<br>$L=\frac\rho{1-\rho}-\frac{(N+1)\rho^{N+1}}{1-\rho^{N+1}}$ ($\frac N2$ if ρ = 1)<br>$L_q=L-(1-p_0)$, $W=L/\lambda_a$, $W_q=L_q/\lambda_a$</div>
 </div>
 
 <!-- ============================================================ -->
-<h2 id="answers"><span class="num">19</span>Answer key</h2>
+<h2 id="answers"><span class="num">20</span>Answer key</h2>
 <h4>Self-check</h4>
 <ol class="answer-key">
   <li>Given the present state, the future is (conditionally) independent of the past.</li>
@@ -1681,7 +2327,7 @@ $$\begin{aligned}
   <li>Column 0: $\pi_0=(1-a)\pi_0+b\pi_1$ ⇒ $a\pi_0=b\pi_1$; with $\pi_0+\pi_1=1$: $\pi_0=\frac b{a+b}$, $\pi_1=\frac a{a+b}$.</li>
 </ol>
 
-<p class="muted small" style="margin-top:40px">Sources: lecturer's handwritten notes (pp. 121–134: Markov property, binomial counting and moving-average examples, joint PMF, notation, transition matrix, speech-packet, random-walk and bulb examples, Chapman–Kolmogorov, state probabilities) and end-semester papers 2021–2026. Sections marked "Beyond class notes" (classification of states, stationary/limiting distributions and ergodicity, continuous-time chains, birth–death processes, queueing) cover syllabus topics the handwritten notes don't reach; they follow standard textbook treatments (Schaum's Outline, Hsu, Ch. 5 and 9; Leon-Garcia).</p>
+<p class="muted small" style="margin-top:40px">Sources: lecturer's handwritten notes (pp. 121–134: Markov property, binomial counting and moving-average examples, joint PMF, notation, transition matrix, speech-packet, random-walk and bulb examples, Chapman–Kolmogorov, state probabilities) and end-semester papers 2021–2026. Material marked "Class notes 2026" comes from the birth–death notes sent by the current professor (Leon-Garcia, <i>Probability and Random Processes for Electrical Engineering</i>, §8.3–8.4, pp. 468–485) and from the professor's Assignment and Problem Set (solved in §18). Sections marked "Beyond class notes" (classification of states, stationary/limiting distributions and ergodicity, continuous-time chains, birth–death processes, queueing) cover syllabus topics the handwritten notes don't reach; they follow standard textbook treatments (Schaum's Outline, Hsu, Ch. 5 and 9; Leon-Garcia).</p>
 </main>
 </body>
 </html>

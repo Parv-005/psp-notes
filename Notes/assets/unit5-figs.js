@@ -48,6 +48,23 @@
   }
   const T = (x, y, t, o) => lbl(x, y, t, o);
 
+  /* ---------- Leon-Garcia Fig 8.6: classification tree ---------- */
+  function lgTree() {
+    const W = 620, H = 270, bw = 170, bh = 44;
+    const B = { root: [310, 28, 'State j', ''], tr: [130, 100, 'Transient', 'πⱼ = 0', 'warn'], re: [440, 100, 'Recurrent', '', 'key'],
+      pos: [330, 172, 'Positive recurrent', 'πⱼ > 0', 'key'], nul: [530, 172, 'Null recurrent', 'πⱼ = 0', 'warn'],
+      ap: [230, 244, 'Aperiodic', 'lim pⱼⱼ(n) = πⱼ', 'def'], per: [430, 244, 'Periodic (period d)', 'lim pⱼⱼ(nd) = d·πⱼ', 'def'] };
+    const E = [['root', 'tr'], ['root', 're'], ['re', 'pos'], ['re', 'nul'], ['pos', 'ap'], ['pos', 'per']];
+    let s = '';
+    E.forEach(([a, b]) => { const [x1, y1] = B[a], [x2, y2] = B[b]; s += `<line x1="${x1}" y1="${y1 + bh / 2}" x2="${x2}" y2="${y2 - bh / 2}" stroke="var(--fg)" stroke-width="1.2" opacity=".7"/>`; });
+    Object.values(B).forEach(([x, y, t1, t2, k]) => {
+      s += `<rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="8" fill="${k ? `var(--${k}-bg)` : 'var(--bg2)'}" stroke="var(--fg)" stroke-width="1"/>`;
+      if (t2) { s += lbl(x, y - 9, t1, { size: 13 }); s += lbl(x, y + 10, t2, { size: 12.5, color: 'var(--g1)' }); }
+      else s += lbl(x, y, t1, { size: 13.5 });
+    });
+    return svg(W, H, s);
+  }
+
   /* ---------- concept map ---------- */
   function conceptMap() {
     const B = [
@@ -220,6 +237,20 @@
     caption: 'λ = 2/min. The tail probability ρ⁵ drops below 1% only once μ ≥ 5.024 per minute'
   };
 
+  /* ---------- Leon-Garcia recurrence test: expected returns of the random walk ---------- */
+  PLOTS.rwReturns = (() => {
+    const run = p => { const out = [[0, 0]]; let c = 1, S = 0; for (let k = 1; k <= 60; k++) { c *= (2 * k) * (2 * k - 1) / (k * k) * p * (1 - p); S += c; out.push([k, S]); } return out; };
+    return {
+      w: 520, h: 250, x: [0, 60], y: [0, 10], xlabel: 'n (number of 2-step pairs)', ylabel: 'Σ p₀₀(2k), k ≤ n', xticks: [10, 20, 30, 40, 50, 60], yticks: [1.5, 4, 8],
+      items: [{ pts: run(0.5), color: 'c1', width: 2 }, { pts: run(0.6), color: 'c2', width: 2 }, { pts: run(0.7), color: 'c3', width: 2 },
+        { hline: 4, dash: true }, { hline: 1.5, dash: true },
+        { text: 'p = ½: grows like 2√(n/π) → ∞ (recurrent)', at: [59, 9.3], anchor: 'end', size: 12, color: 'c1' },
+        { text: 'p = 0.6: → 4 (transient)', at: [59, 4.5], anchor: 'end', size: 12, color: 'c2' },
+        { text: 'p = 0.7: → 1.5 (transient)', at: [59, 2.0], anchor: 'end', size: 12, color: 'c3' }],
+      caption: 'Expected number of returns to 0 of the random walk, Σ p₀₀(2k). Exact limit 1/√(1−4p(1−p)) − 1, finite unless p = ½'
+    };
+  })();
+
   document.addEventListener('DOMContentLoaded', () => {
     const put = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
     put('fig-map5', conceptMap());
@@ -264,6 +295,34 @@
       loops: [['a', '1/4', 135], ['c', '1/2', 270]] }));
     put('fig-cls3', chain({ w: 420, h: 150, nodes: { a: [70, 85, '0'], b: [210, 85, '1'], c: [350, 85, '2'] },
       edges: [['a', 'b', '1', 12], ['b', 'a', '½', 12], ['b', 'c', '½', 12], ['c', 'b', '1', 12]] }));
+
+    // ---- Leon-Garcia §8.4 chains, assignment & problem set ----
+    put('fig-lga', chain({ w: 400, h: 290, nodes: { z: [200, 95, '0'], a: [70, 205, '1'], b: [210, 205, '2'], c: [340, 205, '3', 'var(--key-bg)'] },
+      edges: [['z', 'b', '¼', 0, -12], ['z', 'c', '¼', 0, 12], ['a', 'b', '1/10', 12], ['b', 'a', '1/5', 12]],
+      loops: [['z', '½', 90], ['a', '9/10', 180], ['b', '4/5', 270], ['c', '1', 0]] }));
+    put('fig-lgb', chain({ w: 460, h: 180, nodes: { a: [60, 125, '0'], b: [170, 125, '1'], c: [280, 125, '2'], d: [390, 125, '3'] },
+      edges: [['a', 'b', '1', -12], ['b', 'a', '½', -12], ['b', 'c', '½', 0, 12], ['c', 'd', '1', 0, 12], ['d', 'a', '1', -48]] }));
+    put('fig-lgtree', lgTree());
+    put('fig-asg6', chain({ w: 560, h: 140, nodes: { a: [100, 70, '0', 'var(--warn-bg)'], b: [220, 70, '1'], c: [340, 70, '2'], d: [460, 70, '3', 'var(--key-bg)'] },
+      edges: [['b', 'a', '½', 12], ['b', 'c', '½', 12], ['c', 'b', '½', 12], ['c', 'd', '½', 12]],
+      loops: [['a', '1', 180], ['d', '1', 0]],
+      extra: [T(100, 122, 'A broke', { size: 12, color: 'var(--g2)' }), T(460, 122, 'A wins', { size: 12, color: 'var(--g3)' })] }));
+    put('fig-asg7', chain({ w: 440, h: 280, nodes: { a: [100, 70, '1', 'var(--key-bg)'], b: [100, 200, '2', 'var(--key-bg)'], c: [300, 70, '3', 'var(--warn-bg)'], d: [300, 200, '4', 'var(--warn-bg)'] },
+      edges: [['a', 'b', '½', 12], ['b', 'a', '1', 12], ['c', 'd', '¼', 12], ['d', 'c', '¼', 12], ['c', 'a', '½', 0, 12], ['d', 'b', '¼', 0, -12]],
+      loops: [['a', '½', 180], ['c', '¼', 0], ['d', '½', 0]],
+      extra: [T(100, 258, 'closed, recurrent', { size: 12, color: 'var(--g3)' }), T(300, 258, 'transient', { size: 12, color: 'var(--g2)' })] }));
+    put('fig-ps1', chain({ w: 680, h: 130, nodes: { a: [110, 65, '0'], b: [230, 65, '1'], c: [350, 65, '2'], d: [470, 65, '3'], e: [590, 65, '4'] },
+      edges: [['a', 'b', 'p', 12], ['b', 'c', 'p', 12], ['c', 'd', 'p', 12], ['d', 'e', 'p', 12], ['b', 'a', '1−p', 12], ['c', 'b', '1−p', 12], ['d', 'c', '1−p', 12], ['e', 'd', '1−p', 12]],
+      loops: [['a', '1−p', 180]], extra: [T(650, 65, '⋯', { size: 22 })] }));
+    put('fig-ps2', chain({ w: 620, h: 290, nodes: { a: [80, 75, '1', 'var(--key-bg)'], b: [80, 210, '2', 'var(--key-bg)'], c: [240, 75, '3', 'var(--warn-bg)'], d: [240, 210, '4', 'var(--warn-bg)'],
+        e: [400, 210, '5', 'var(--key-bg)'], f: [540, 75, '6', 'var(--key-bg)'], g: [540, 210, '7', 'var(--key-bg)'] },
+      edges: [['a', 'b', '', 12], ['b', 'a', '', 12], ['c', 'a', '½', 0, 12], ['c', 'd', '½', 12], ['d', 'c', '¼', 12], ['d', 'b', '¼', 0, -12], ['d', 'e', '½', 0, -12],
+        ['e', 'f', '', 0], ['f', 'g', '', 12], ['g', 'f', '', 12], ['g', 'e', '', 0]],
+      loops: [['a', '', 135]],
+      extra: [T(80, 265, 'R₁', { size: 14, color: 'var(--g3)' }), T(240, 265, 'transient', { size: 12, color: 'var(--g2)' }), T(470, 265, 'R₂', { size: 14, color: 'var(--g3)' })] }));
+    put('fig-ps4', chain({ w: 470, h: 290, nodes: { a: [100, 200, '1'], b: [235, 70, '2'], c: [370, 200, '3'] },
+      edges: [['a', 'b', '0.2', 12], ['b', 'a', '0.4', 12], ['b', 'c', '0.6', 12], ['c', 'b', '0.8', 12], ['a', 'c', '0.2', 0, -12]],
+      loops: [['a', '0.6', 225], ['c', '0.2', 315]] }));
     // copies of figures used twice (PYQ section)
     document.querySelectorAll('[data-dup]').forEach(e => { const src = document.getElementById(e.dataset.dup); if (src) e.innerHTML = src.innerHTML; });
   });

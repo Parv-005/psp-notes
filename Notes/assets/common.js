@@ -58,6 +58,10 @@
       if (file.toLowerCase() === here) { a.classList.add('current'); a.setAttribute('aria-current', 'page'); }
       row.appendChild(a);
     });
+    const f = document.createElement('a');
+    f.href = 'Formulas.html'; f.textContent = 'Σ'; f.title = 'Formulas & key points for the PYQs (all units)';
+    if (here === 'formulas.html') { f.classList.add('current'); f.setAttribute('aria-current', 'page'); }
+    row.appendChild(f);
     nav.appendChild(row);
     toc.insertBefore(nav, toc.firstChild);
   }

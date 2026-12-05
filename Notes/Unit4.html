@@ -543,7 +543,7 @@ $$\text{SSS}\ \Rightarrow\ \text{stationary of order }k\ (\text{every }k)\ \Righ
 <li>To show "not SSS" it is enough to show the first-order PDF depends on $t$, or that the process is not WSS.</li>
 </ol></div>
 
-<div class="ex"><span class="bt"><span class="tag-lvl lvl-e">Easy</span>Example 4.1 (lecturer): $X(t)=At+b$</span>
+<div class="ex" id="ex4-1"><span class="bt"><span class="tag-lvl lvl-e">Easy</span>Example 4.1 (lecturer): $X(t)=At+b$</span>
 <p>$A$ is a zero-mean RV with PDF $f_A$; $b$ is a constant. Is $X(t)$ SSS? WSS?</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>What to notice.</b> The only random thing is $A$, and it multiplies $t$. Every sample function is a straight line through the point $(0,b)$ with a random slope, so the lines fan out as $|t|$ grows. Expect "not stationary". The mean will turn out constant, which is a trap: you must go on to the ACF.</p>
@@ -578,7 +578,7 @@ R_{XX}(t,u)&=E\big[\cos(\omega_0t+\phi)\cos(\omega_0u+\phi)\big]\\
 \end{aligned}$$
 <p>Constant mean, ACF a function of $t-u$ only ⇒ <b>WSS</b>. In fact this process is also SSS (shifting time by $T$ just changes the phase to $\phi+\omega_0T$, which is still uniform mod 2π), but proving SSS needs that extra argument.</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-lvl lvl-h">Exam</span>Example 4.2b: first- and second-order PDFs of $\cos(\omega_0t+\Phi)$ (current lecturer) <span class="tag-new">Class notes 2026</span></span>
+<div class="ex" id="ex4-2b"><span class="bt"><span class="tag-lvl lvl-h">Exam</span>Example 4.2b: first- and second-order PDFs of $\cos(\omega_0t+\Phi)$ (current lecturer) <span class="tag-new">Class notes 2026</span></span>
 <p>$X(t)=\cos(\omega_0t+\Phi)$, $\Phi\sim U[0,2\pi]$. (a) Find the first-order PDF and show the process is first-order stationary. (b) Describe the joint distribution of $X_1=\cos(\omega_0t_1+\Phi)$ and $X_2=\cos(\omega_0t_2+\Phi)$. (In class this was left as "look it up"; here is the full answer.)</p>
 <details class="sol"><summary>Solution</summary>
 <p><b>(a)</b> Fix $t$. Then $\Theta=\omega_0t+\Phi$ (taken mod 2π) is still uniform over a full period, so $X(t)=\cos\Theta$ with Θ ~ U[0, 2π]. This is the lecturer's $V=\cos(a+W)$ with $W\sim U[0,2\pi]$. Use the <a href="Unit3.html#roots">Unit 3 §9 "several roots"</a> formula for $Y=g(\Theta)$ with several roots. For $|\alpha|\lt1$, $\cos\theta=\alpha$ has two roots in $[0,2\pi)$, $\theta_1=\arccos\alpha$ and $\theta_2=2\pi-\arccos\alpha$, and at each $|g'(\theta)|=|\sin\theta|=\sqrt{1-\alpha^2}$:</p>
@@ -1064,7 +1064,7 @@ $$\Var[\overline X_T]=\frac1{2T}\int_{-2T}^{2T}\Big(1-\frac{|\tau|}{2T}\Big)K_X(
 <p>Time average of the sample function $x(t)=a$: $\langle x\rangle=\frac1{2T}\int_{-T}^Ta\,dt=a$. That equals the ensemble mean 0 only if $a=0$, which happens with probability 0 (for a continuous $A$). So the process is <b>not ergodic in the mean</b>. The condition above fails because $K_X(\tau)=1$ never decays: a value now tells you the value forever.</p>
 <div class="plots-row"><div data-plot="ergConst"></div><div data-plot="ergRun"></div></div></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-lvl lvl-m">Medium</span>Example 7.2: random-phase sinusoid is ergodic in mean and ACF</span>
+<div class="ex" id="ex7-2"><span class="bt"><span class="tag-lvl lvl-m">Medium</span>Example 7.2: random-phase sinusoid is ergodic in mean and ACF</span>
 <p>$X(t)=A\cos(\omega_0t+\Theta)$, $A,\omega_0$ constants, $\Theta\sim U[0,2\pi]$. (This exact question is ES July 2024 Q4c; the full exam answer is in <a href="#pyqC">§17C</a>.)</p>
 <details class="sol"><summary>Solution</summary>
 <p>Ensemble: $m_X=0$, $R_X(\tau)=\frac{A^2}{2}\cos\omega_0\tau$ (Example 4.2 scaled by $A^2$). Time averages of a sample function with phase θ:</p>
@@ -1444,7 +1444,7 @@ K_S[n,k]&=\underbrace{\sum_{q=1}^{k}E\big[(X_q-p)^2\big]}_{k\text{ diagonal cell
 
 <h5>Method 2: split $S$ into "up to the earlier time" plus "the extra tosses"</h5>
 
-<p>This method uses independent increments and avoids the double sum. Now let the <em>earlier</em> time be $n$ and the later time be $k$ ($n<k$; the roles of $n,k$ are swapped compared with Method 1, which does not matter). Write the later sum as the earlier sum plus the extra tosses, each centred:</p>
+<p>This method uses independent increments and avoids the double sum. Now let the <em>earlier</em> time be $n$ and the later time be $k$ ($n\lt k$; the roles of $n,k$ are swapped compared with Method 1, which does not matter). Write the later sum as the earlier sum plus the extra tosses, each centred:</p>
 $$\begin{aligned}
 a&=S_n-np &&\why{the earlier count, centred (uses tosses $1,\dots,n$)}\\
 b&=S_k-S_n-p(k-n) &&\why{the extra tosses $n+1,\dots,k$, centred (there are $k-n$ of them)}\\
@@ -1630,6 +1630,30 @@ f_{T_2}(\alpha)&=\int_0^{\alpha}\lambda e^{-\lambda s}\cdot\lambda e^{-\lambda(\
 &=\lambda^2e^{-\lambda\alpha}\int_0^{\alpha}ds\\
 &=\lambda^2\alpha\,e^{-\lambda\alpha}\ ✓
 \end{aligned}$$
+<div class="box key" id="erlangproof"><span class="bt">General $n$: the Erlang PDF without any convolution <span class="tag-new">Class notes 2026</span></span>
+<p>The convolution check above only does $n=2$. For a general $n$ the quickest route goes through the CDF and the event identity $\{T_n\le t\}\iff\{N(t)\ge n\}$ ("the $n$th arrival has come by time $t$" ⇔ "at least $n$ arrivals by $t$"). This is the full answer to "find the PDF of the time of the $n$th event" (asked in your assignment, <a href="Unit5.html#asg3">Unit 5 §18</a>).</p>
+<p><b>Step 1: CDF.</b> For $t\ge0$:</p>
+$$\begin{aligned}
+F_{T_n}(t)&=P[T_n\le t]\\
+&=P[N(t)\ge n] &&\why{same event}\\
+&=1-P[N(t)\le n-1] &&\why{complement}\\
+&=1-\sum_{k=0}^{n-1}\frac{(\lambda t)^k}{k!}e^{-\lambda t} &&\why{$N(t)\sim$ Poisson(λt)}
+\end{aligned}$$
+<p><b>Step 2: differentiate one term.</b> By the product rule, for $k\ge1$:</p>
+$$\begin{aligned}
+\frac{d}{dt}\Big[\frac{(\lambda t)^k}{k!}e^{-\lambda t}\Big]&=\frac{k\lambda(\lambda t)^{k-1}}{k!}e^{-\lambda t}-\lambda\frac{(\lambda t)^k}{k!}e^{-\lambda t}\\
+&=\lambda e^{-\lambda t}\Big[\frac{(\lambda t)^{k-1}}{(k-1)!}-\frac{(\lambda t)^k}{k!}\Big] &&\why{$k/k!=1/(k-1)!$}
+\end{aligned}$$
+<p>and for $k=0$ the term is $e^{-\lambda t}$ with derivative $-\lambda e^{-\lambda t}$ (the same formula if we read $\frac{(\lambda t)^{-1}}{(-1)!}$ as 0).</p>
+<p><b>Step 3: the sum telescopes.</b> Write $a_k=\frac{(\lambda t)^k}{k!}$, with $a_{-1}=0$. The PDF is minus the derivative of the sum:</p>
+$$\begin{aligned}
+f_{T_n}(t)&=-\sum_{k=0}^{n-1}\lambda e^{-\lambda t}\big[a_{k-1}-a_k\big]\\
+&=\lambda e^{-\lambda t}\sum_{k=0}^{n-1}\big[a_k-a_{k-1}\big]\\
+&=\lambda e^{-\lambda t}\big[(a_0-a_{-1})+(a_1-a_0)+\dots+(a_{n-1}-a_{n-2})\big]\\
+&=\lambda e^{-\lambda t}\,a_{n-1} &&\why{everything else cancels in pairs}\\
+&=\frac{\lambda(\lambda t)^{n-1}}{(n-1)!}\,e^{-\lambda t},\qquad t\ge0 .
+\end{aligned}$$
+<p><b>Mean and variance</b> (sum of $n$ iid Exp(λ) inter-arrival times): $E[T_n]=n/\lambda$, $\Var[T_n]=n/\lambda^2$.</p></div>
 <div data-plot="erlangPdfs"></div>
 
 <h3 id="poispmf">First-order PMF: deriving the Poisson law (lecturer)</h3>
@@ -1699,7 +1723,7 @@ P[N(10)=3,\ N(60)-N(45)=2]&=P[N(10)=3]\cdot P[N(60)-N(45)=2] &&\why{indep. incre
 \end{aligned}$$
 <p>(The lecturer says leaving it in the unevaluated form is fine in exams.)</p></details></div>
 
-<div class="ex"><span class="bt"><span class="tag-lvl lvl-m">Medium</span>Example 12.2 (lecturer): one arrival is uniformly placed</span>
+<div class="ex" id="ex12-2"><span class="bt"><span class="tag-lvl lvl-m">Medium</span>Example 12.2 (lecturer): one arrival is uniformly placed</span>
 <p>Given that exactly one arrival occurred in $[0,t]$, let $X$ be its arrival time. Find the distribution of $X$.</p>
 <details class="sol"><summary>Solution</summary>
 <p>$X=T_1$ conditioned on $N(t)=1$. For $0\le x\le t$, "the arrival is by time $x$" means one arrival in $[0,x]$ and none in $(x,t]$:</p>
@@ -1713,6 +1737,20 @@ P[X\le x]&=P[N(x)=1\mid N(t)=1]\\
 \end{aligned}$$
 <p>This is the CDF of $U[0,t]$. <b>Meaning:</b> if you know one arrival happened, it is equally likely to be anywhere in the window. More generally, given $N(t)=n$, the $n$ arrival times are distributed like $n$ independent $U[0,t]$ points (sorted).</p>
 <div data-plot="condUnif"></div></details></div>
+
+<div class="box thm" id="orderstats"><span class="bt">Given $N(t)=n$, the arrival times are $n$ sorted uniforms <span class="tag-new">Class notes 2026</span></span>
+<p>Example 12.2 is the case $n=1$. The general statement: given that exactly $n$ arrivals happened in $(0,t]$, the arrival times $T_1\lt\dots\lt T_n$ have the same joint distribution as $n$ independent $U(0,t)$ points <b>put in increasing order</b>.</p>
+<p><b>Proof.</b> Fix $0\lt s_1\lt s_2\lt\dots\lt s_n\lt t$ and a tiny width $h$. "One arrival in each little window $(s_i,s_i+h]$ and none anywhere else in $(0,t]$" has probability</p>
+$$\begin{aligned}
+&\underbrace{(\lambda h\,e^{-\lambda h})^n}_{\text{one arrival in each window}}\cdot\underbrace{e^{-\lambda(t-nh)}}_{\text{none in the rest}} &&\why{independent increments}\\
+&=(\lambda h)^n\,e^{-\lambda t} .
+\end{aligned}$$
+<p>Divide by $P[N(t)=n]=\frac{(\lambda t)^n}{n!}e^{-\lambda t}$ to condition:</p>
+$$P\big[T_i\in(s_i,s_i+h]\ \forall i\ \big|\ N(t)=n\big]=\frac{(\lambda h)^ne^{-\lambda t}}{(\lambda t)^ne^{-\lambda t}/n!}=\frac{n!}{t^n}\,h^n .$$
+<p>So the conditional joint PDF is $\dfrac{n!}{t^n}$ on $0\lt s_1\lt\dots\lt s_n\lt t$: <b>flat</b>. Now $n$ iid $U(0,t)$ points have joint PDF $\frac1{t^n}$, and $n!$ different orderings of them give the same sorted list, so the sorted list has PDF $\frac{n!}{t^n}$ on the same region. Same distribution. ∎</p>
+<p><b>How it is used.</b> Any sum over the arrivals that does not care about their order can be computed as if the arrival times were iid uniforms:</p>
+$$E\Big[\sum_{i=1}^{N(t)}g(T_i)\ \Big|\ N(t)=n\Big]=n\,E[g(U)]=\frac{n}{t}\int_0^tg(s)\,ds,\qquad U\sim U(0,t).$$
+<p>Example: the total waiting time of passengers who arrive before a bus leaves at $t$ is $\sum(t-T_i)$, so its conditional mean is $n\cdot\frac t2$ (<a href="Unit5.html#ps5">Unit 5 §18, problem set Q5</a>).</p></div>
 
 <div class="ex"><span class="bt"><span class="tag-lvl lvl-m">Medium</span>Example 12.3: waiting for the k-th arrival</span>
 <p>Calls arrive at rate λ = 2 per minute. (a) Expected time until the 5th call? (b) Probability the 5th call comes after 3 minutes?</p>
@@ -1763,7 +1801,7 @@ $$P[N(t)=n]=\frac{\big((\lambda_1+\lambda_2)t\big)^n\,e^{-(\lambda_1+\lambda_2)t
 <div class="box tip"><span class="bt">Merging and splitting <span class="tag-beyond">Beyond class notes</span></span>
 <p><b>Merging:</b> two independent Poisson processes with rates $\lambda_1,\lambda_2$ add up to a Poisson process with rate $\lambda_1+\lambda_2$. <b>Splitting (thinning):</b> if each arrival is independently kept with probability $p$, the kept arrivals form a Poisson process of rate $\lambda p$, and the discarded ones an independent Poisson process of rate $\lambda(1-p)$. Both are used in queueing problems (<a href="Unit5.html#queue">Unit 5 §11</a>).</p></div>
 
-<div class="ex"><span class="bt"><span class="tag-lvl lvl-h">Exam</span>Example 12.4: random telegraph signal, a WSS process built from a Poisson process <span class="tag-beyond">Beyond class notes</span></span>
+<div class="ex" id="ex12-4"><span class="bt"><span class="tag-lvl lvl-h">Exam</span>Example 12.4: random telegraph signal, a WSS process built from a Poisson process <span class="tag-beyond">Beyond class notes</span></span>
 <p>$X(t)=A\,(-1)^{N(t)}$, where $N(t)$ is Poisson with rate λ and $A=\pm1$ with probability ½ each, independent of $N$. The signal flips sign at every arrival. Find $m_X$ and $R_X$.</p>
 <details class="sol"><summary>Solution</summary>
 <p>Mean: $E[A]\,E[(-1)^{N(t)}]=0$. For $\tau\gt0$, $X(t)X(t+\tau)=A^2(-1)^{N(t)+N(t+\tau)}=(-1)^{N(t+\tau)-N(t)}$ (since $A^2=1$ and $(-1)^{2N(t)}=1$). The increment is Poisson(λτ):</p>
@@ -1909,7 +1947,7 @@ P[|Y(t)|\lt a]&=P[-a\lt Y(t)\lt a]\\
 <li>WSS-not-SSS illustration with $U[-1,1]$, $N(0,t_2^2)$, $U[-t_3,t_3]$: the variances differ, so it isn't WSS either; a correct example needs equal means <em>and</em> variances (<a href="#stationary">§4</a>).</li>
 </ul></div>
 
-<div class="box tip"><span class="bt">Self-check (answers in <a href="#answers">§19</a>)</span>
+<div class="box tip"><span class="bt">Self-check (answers in <a href="#answers">§20</a>)</span>
 <ol>
 <li>In $X(t,\xi)$, what do you get if you fix $t$ and let ξ vary? If you fix ξ?</li>
 <li>A process has constant mean and $R(t_1,t_2)=3+t_1t_2$. Is it WSS?</li>
@@ -1927,7 +1965,7 @@ P[|Y(t)|\lt a]&=P[-a\lt Y(t)\lt a]\\
 
 <!-- ============================================================ -->
 <h2 id="practice"><span class="num">16</span>Practice problems</h2>
-<p class="muted small">Answers are in <a href="#answers">§19</a>. Problems marked ★ are exam level.</p>
+<p class="muted small">Answers are in <a href="#answers">§20</a>. Problems marked ★ are exam level.</p>
 <ol>
 <li>$X(t)=A+Bt$, where $A,B$ are independent, zero-mean, with variances $\sigma_A^2,\sigma_B^2$. Find $m_X(t)$ and $R_X(t_1,t_2)$. Is $X(t)$ WSS?</li>
 <li>$X(t)=\cos(t+\Theta)$ with $\Theta\sim U(0,\pi)$. Find the mean. Is $X(t)$ WSS?</li>
@@ -2497,7 +2535,114 @@ R_X(t_1,t_2)&=E\big[X(t_1)\{X(t_1)+(X(t_2)-X(t_1))\}\big]\\
 <p><b>Remarks.</b> It is a Gaussian process (any samples are jointly Gaussian, e.g. $(X(t_1),X(t_2))\sim N(0,0,\alpha t_1,\alpha t_2,\sqrt{t_1/t_2})$), Markov, and <b>not stationary</b> (neither WSS nor SSS: the variance $\alpha t$ and $R=\alpha\min(t_1,t_2)$ depend on absolute time). It is also the integral of white Gaussian noise.</p></details></div>
 
 <!-- ============================================================ -->
-<h2 id="sheet"><span class="num">18</span>Formula sheet: Unit 4</h2>
+<!-- ============================================================ -->
+<h2 id="asg"><span class="num">18</span>Random Process Assignment #1 (professor), fully solved <span class="tag-new">Class notes 2026</span></h2>
+
+<div class="box why"><span class="bt">What these three questions are really asking</span>
+<p>Each question gives a process in which <b>one random variable</b> controls a whole waveform: a random <b>phase</b> (Q1), a random <b>frequency</b> (Q2), a random <b>slope</b> (Q3). "Sketch the ensemble" means: pick a few values of that random variable, draw the sample function each one produces, on the same axes (§2). "Comment on the behaviour" means: describe what the picture shows and back it up with the moment functions. Is the mean constant? Does the spread change with $t$? Does $R$ depend only on the gap? Is the process stationary, WSS, ergodic?</p>
+<p>A good answer has three parts: (1) the sketch, (2) $m(t)$, the variance and $R(t_1,t_2)$, (3) a short verdict in words.</p></div>
+
+<div class="ex" id="asg4-1"><span class="bt">Assignment #1, Q1: random phase</span>
+<p>Sketch the ensemble (sample functions) of the random process $X(t)=a\cos(\omega_ct+\Phi)$, where $a,\omega_c$ are constants and $\Phi\sim U[0,2\pi]$. Comment on its behaviour.</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>The ensemble.</b> Each outcome fixes a value $\phi$ of the phase, and then $x(t)=a\cos(\omega_ct+\phi)$ is an ordinary cosine: amplitude $a$, period $2\pi/\omega_c$, shifted left by $\phi/\omega_c$. So every sample function has the <b>same shape</b>; they differ only in <b>where the peaks are</b>.</p>
+<div data-plot="asgEnsX"></div>
+<p><b>Mean.</b> Average over the phase (PDF $\frac1{2\pi}$ on $[0,2\pi]$):</p>
+$$\begin{aligned}
+m_X(t)&=E[a\cos(\omega_ct+\Phi)]\\
+&=\frac{a}{2\pi}\int_0^{2\pi}\cos(\omega_ct+\phi)\,d\phi\\
+&=\frac{a}{2\pi}\Big[\sin(\omega_ct+\phi)\Big]_{\phi=0}^{2\pi}\\
+&=\frac{a}{2\pi}\big[\sin(\omega_ct+2\pi)-\sin(\omega_ct)\big]=0 &&\why{sin has period 2π}
+\end{aligned}$$
+<p><b>Autocorrelation.</b> Use $\cos A\cos B=\frac12[\cos(A-B)+\cos(A+B)]$ with $A=\omega_c(t+\tau)+\Phi$, $B=\omega_ct+\Phi$:</p>
+$$\begin{aligned}
+R_X(t,t+\tau)&=a^2E\big[\cos(\omega_c(t+\tau)+\Phi)\cos(\omega_ct+\Phi)\big]\\
+&=\frac{a^2}{2}E\big[\cos(\omega_c\tau)+\cos(2\omega_ct+\omega_c\tau+2\Phi)\big] &&\why{product-to-sum}\\
+&=\frac{a^2}{2}\cos(\omega_c\tau)+\frac{a^2}{2}\underbrace{E\big[\cos(2\omega_ct+\omega_c\tau+2\Phi)\big]}_{=0\text{ (same integral as the mean)}}\\
+&=\frac{a^2}{2}\cos(\omega_c\tau).
+\end{aligned}$$
+<p><b>Variance:</b> $\sigma_X^2(t)=R_X(t,t)-m_X^2=\frac{a^2}{2}$, the same at every $t$.</p>
+<p><b>Comments.</b></p>
+<ul>
+<li>The mean is constant (0) and $R$ depends only on the gap τ ⇒ <b>WSS</b>. In fact it is <b>SSS</b>: at every $t$, $X(t)$ has the same arcsine PDF on $[-a,a]$ (<a href="#ex4-2b">Example 4.2b</a>), because shifting time just adds a constant to a uniform phase, which is again uniform.</li>
+<li>Look at the picture at any vertical line: the values are spread over $[-a,a]$ in the same way. No instant is special. That is what stationarity looks like.</li>
+<li><b>Ergodic</b> in the mean and in the ACF (<a href="#ex7-2">Example 7.2</a>): the time average of every single sample function is 0, and its time-autocorrelation is $\frac{a^2}2\cos\omega_c\tau$, the ensemble values. One recording tells you everything.</li>
+<li>$R_X(\tau)$ is periodic and never dies out: knowing the signal now tells you its value exactly one period later. The sample functions are <b>deterministic</b> once φ is known (a "predictable" process): two samples of one waveform fix φ, and then the whole future.</li>
+</ul></details></div>
+
+<div class="ex" id="asg4-2"><span class="bt">Assignment #1, Q2: random frequency</span>
+<p>Sketch the ensemble of $Y(t)=a\cos(\Omega_ct+\phi)$, where $a,\phi$ are constants and $\Omega_c\sim U\big[\omega_c-\frac{\omega_1}{2},\ \omega_c+\frac{\omega_1}{2}\big]$. Comment on its behaviour.</p>
+<p class="small muted">(The handwritten sheet writes the interval as "$[\Omega_c+\Omega_1/2,\ \Omega_c+\Omega_1/2]$"; it clearly means a band of width $\omega_1$ centred on $\omega_c$, as above.)</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>The ensemble.</b> Each outcome fixes a frequency $\omega$ in the band, and the sample function is $a\cos(\omega t+\phi)$. At $t=0$ <b>every</b> sample function equals $a\cos\phi$: they all start at the same point, in step. Because the frequencies differ slightly, the waveforms gradually drift out of step: after a while one is at a peak while another is at a trough.</p>
+<div data-plot="asgEnsY"></div>
+<p><b>Mean.</b> The PDF of $\Omega_c$ is $\frac1{\omega_1}$ on the band. For $t\ne0$:</p>
+$$\begin{aligned}
+m_Y(t)&=\frac{a}{\omega_1}\int_{\omega_c-\omega_1/2}^{\omega_c+\omega_1/2}\cos(\omega t+\phi)\,d\omega\\
+&=\frac{a}{\omega_1t}\Big[\sin(\omega t+\phi)\Big]_{\omega_c-\omega_1/2}^{\omega_c+\omega_1/2}\\
+&=\frac{a}{\omega_1t}\Big[\sin\big((\omega_c+\tfrac{\omega_1}2)t+\phi\big)-\sin\big((\omega_c-\tfrac{\omega_1}2)t+\phi\big)\Big]\\
+&=\frac{a}{\omega_1t}\cdot2\cos(\omega_ct+\phi)\,\sin\Big(\frac{\omega_1t}{2}\Big) &&\why{$\sin A-\sin B=2\cos\frac{A+B}2\sin\frac{A-B}2$}\\
+&=a\cos(\omega_ct+\phi)\cdot\frac{\sin(\omega_1t/2)}{\omega_1t/2}.
+\end{aligned}$$
+<p>At $t=0$ the last factor is 1 (limit $\frac{\sin x}{x}\to1$), giving $m_Y(0)=a\cos\phi$, as it must. Write $\operatorname{sinc}(x)=\frac{\sin x}{x}$. The mean is a cosine at the centre frequency inside a <b>decaying envelope</b> $\operatorname{sinc}(\omega_1t/2)$:</p>
+<div data-plot="asgMeanY"></div>
+<p><b>Mean square.</b> Use $\cos^2\theta=\frac12(1+\cos2\theta)$, and the mean formula again with $t\to2t$, $\phi\to2\phi$:</p>
+$$\begin{aligned}
+E[Y^2(t)]&=\frac{a^2}{2}\Big(1+E\big[\cos(2\Omega_ct+2\phi)\big]\Big)\\
+&=\frac{a^2}{2}\Big(1+\cos(2\omega_ct+2\phi)\,\operatorname{sinc}(\omega_1t)\Big).
+\end{aligned}$$
+<p><b>Autocorrelation.</b> Product-to-sum again, with $\tau=t_2-t_1$:</p>
+$$\begin{aligned}
+R_Y(t_1,t_2)&=a^2E\big[\cos(\Omega_ct_1+\phi)\cos(\Omega_ct_2+\phi)\big]\\
+&=\frac{a^2}{2}\Big(E\big[\cos\Omega_c\tau\big]+E\big[\cos(\Omega_c(t_1+t_2)+2\phi)\big]\Big)\\
+&=\frac{a^2}{2}\Big(\cos(\omega_c\tau)\operatorname{sinc}\big(\tfrac{\omega_1\tau}{2}\big)+\cos\big(\omega_c(t_1+t_2)+2\phi\big)\operatorname{sinc}\big(\tfrac{\omega_1(t_1+t_2)}{2}\big)\Big).
+\end{aligned}$$
+<p class="small">(Each expectation is the mean formula with $a=1$: the first with "$t$" = τ and phase 0, the second with "$t$" = $t_1+t_2$ and phase 2φ.)</p>
+<p><b>Comments.</b></p>
+<ul>
+<li>$m_Y(t)$ depends on $t$ ⇒ <b>not WSS</b>, hence not SSS. $R_Y$ depends on $t_1+t_2$, not only on τ, which confirms it.</li>
+<li>Near $t=0$ the ensemble is tightly bunched: the variance $E[Y^2]-m_Y^2$ is 0 at $t=0$ (every sample equals $a\cos\phi$) and grows as the frequencies spread the waveforms apart.</li>
+<li>For large $t$ the terms with $\operatorname{sinc}(\cdot\,t)$ die out like $1/t$: $m_Y(t)\to0$ and $R_Y(t_1,t_2)\to\frac{a^2}{2}\cos(\omega_c\tau)\operatorname{sinc}(\omega_1\tau/2)$, a function of τ only. So the process is <b>asymptotically WSS</b>: after the waveforms have dephased, the random frequency acts like a random phase.</li>
+<li>Unlike Q1, the correlation $\cos(\omega_c\tau)\operatorname{sinc}(\omega_1\tau/2)$ <b>decays</b> with τ (over a time of order $2\pi/\omega_1$). A spread of frequencies means the waveform "forgets" its phase. The wider the band $\omega_1$, the faster it forgets. (This is the reason a narrow-band signal has a long correlation time.)</li>
+<li><b>Not ergodic.</b> One sample function is a pure cosine at <em>its own</em> frequency ω, so its time-autocorrelation is $\frac{a^2}2\cos(\omega\tau)$. That depends on which ω came up, so it cannot equal the ensemble ACF. One recording reveals only one frequency, not the spread.</li>
+</ul></details></div>
+
+<div class="ex" id="asg4-3"><span class="bt">Assignment #1, Q3: random slope</span>
+<p>Sketch the ensemble of $Z(t)=At+b$, $-\frac T2\le t\le\frac T2$, where $b$ is a constant and $A\sim U[-1,1]$. Comment on its behaviour.</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>The ensemble.</b> For each outcome, $z(t)=at+b$ is a straight line with slope $a\in[-1,1]$ through the point $(0,b)$. Together the lines fill a "bow-tie" between the extreme lines $b+t$ and $b-t$: pinched at $t=0$, widest at the ends $t=\pm\frac T2$.</p>
+<div data-plot="asgEnsZ"></div>
+<p><b>Moments of $A$.</b> $E[A]=0$, $\Var[A]=\frac{(1-(-1))^2}{12}=\frac13$, so $E[A^2]=\frac13$.</p>
+<p><b>Mean, variance, autocorrelation.</b></p>
+$$\begin{aligned}
+m_Z(t)&=t\,E[A]+b=b,\\
+\sigma_Z^2(t)&=\Var[At]=t^2\Var[A]=\frac{t^2}{3},\\
+R_Z(t_1,t_2)&=E[(At_1+b)(At_2+b)]\\
+&=t_1t_2E[A^2]+b(t_1+t_2)E[A]+b^2\\
+&=\frac{t_1t_2}{3}+b^2,\qquad K_Z(t_1,t_2)=\frac{t_1t_2}{3}.
+\end{aligned}$$
+<p>This is <a href="#ex4-1">Example 4.1</a> with a uniform slope.</p>
+<p><b>First-order PDF.</b> For $t\ne0$, $Z(t)=b+tA$ is a stretched copy of a uniform, so $Z(t)\sim U\big[b-|t|,\ b+|t|\big]$, height $\frac1{2|t|}$. At $t=0$ it is the constant $b$.</p>
+<p><b>Comments.</b></p>
+<ul>
+<li>The mean is constant, but the variance $t^2/3$ grows away from $t=0$, and $R(0,\frac T4)=b^2\ne R(\frac T4,\frac T2)=\frac{T^2}{24}+b^2$ although both gaps are $\frac T4$ ⇒ <b>not WSS</b>, so not SSS either. The first-order PDF visibly changes with $t$ (narrow near 0, wide at the ends).</li>
+<li>The correlation coefficient is $\rho(t_1,t_2)=\frac{t_1t_2/3}{\sqrt{t_1^2/3}\sqrt{t_2^2/3}}=\pm1$: values at any two times are <b>perfectly</b> (linearly) related. One observation $z(t_1)$ with $t_1\ne0$ gives $a=\frac{z(t_1)-b}{t_1}$ and so the entire line. The process is completely predictable from one sample.</li>
+<li>Ergodicity doesn't apply (the process isn't stationary). Notice, though, that a single line averaged over the symmetric window gives $\frac1T\int_{-T/2}^{T/2}(at+b)\,dt=b=m_Z$ for every $a$. A coincidence of the symmetric window, not ergodicity: its time-averaged power $b^2+\frac{a^2T^2}{12}$ still depends on $a$.</li>
+</ul></details></div>
+
+<div class="box key"><span class="bt">Overall comment (what the professor is after)</span>
+<table>
+<tr><th></th><th>Q1: random phase</th><th>Q2: random frequency</th><th>Q3: random slope</th></tr>
+<tr><td>sample functions</td><td>same cosine, shifted</td><td>cosines of slightly different frequency, all equal at $t=0$</td><td>lines through $(0,b)$</td></tr>
+<tr><td>mean</td><td>0</td><td>$a\cos(\omega_ct+\phi)\operatorname{sinc}(\omega_1t/2)$</td><td>$b$</td></tr>
+<tr><td>spread vs $t$</td><td>constant, $a^2/2$</td><td>0 at $t=0$, grows, levels off near $a^2/2$</td><td>$t^2/3$, grows</td></tr>
+<tr><td>$R$ depends on</td><td>τ only</td><td>τ and $t_1+t_2$ (τ only as $t\to\infty$)</td><td>$t_1t_2$</td></tr>
+<tr><td>verdict</td><td>SSS, WSS, ergodic</td><td>not WSS; asymptotically WSS; not ergodic</td><td>not WSS; perfectly correlated</td></tr>
+</table>
+<p>The common thread: in all three, randomness is drawn <b>once</b> and then frozen into a deterministic waveform. Whether the process is stationary depends on whether that one random choice "looks the same" from every time origin. A uniform phase does (shifting time shifts the phase, and a uniform phase stays uniform). A random frequency or slope does not: there is a special instant ($t=0$) where all sample functions agree.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="sheet"><span class="num">19</span>Formula sheet: Unit 4</h2>
 <div class="sheet">
   <div><h4>Basics</h4>$X(t,\xi)$: fix ξ → sample function; fix $t$ → RV<br>CT: $t\in\mathbb R$; DT: $t\in\mathbb Z$<br>Exact: $f_X(\alpha_1..\alpha_N;t_1..t_N)$ ∀N<br>Average: $m_X(t)$, $R_X(t_1,t_2)$</div>
   <div><h4>Moment functions</h4>$m_X(t)=E[X(t)]$<br>$R_X(t_1,t_2)=E[X(t_1)X(t_2)]$<br>$K_X=R_X-m_X(t_1)m_X(t_2)$<br>$\sigma_X^2(t)=R_X(t,t)-m_X^2(t)$<br>$R_{XY}=E[X(t_1)Y(t_2)]$, $K_{XY}=R_{XY}-m_Xm_Y$</div>
@@ -2516,7 +2661,7 @@ R_X(t_1,t_2)&=E\big[X(t_1)\{X(t_1)+(X(t_2)-X(t_1))\}\big]\\
 </div>
 
 <!-- ============================================================ -->
-<h2 id="answers"><span class="num">19</span>Answer key</h2>
+<h2 id="answers"><span class="num">20</span>Answer key</h2>
 <h4>Self-check</h4>
 <ol class="answer-key">
   <li>Fix $t$: a random variable $X(t)$. Fix ξ: a sample function (a deterministic waveform).</li>
@@ -2551,7 +2696,7 @@ R_X(t_1,t_2)&=E\big[X(t_1)\{X(t_1)+(X(t_2)-X(t_1))\}\big]\\
   <li>$m_Z=0$; $R_Z(\tau)=R_X(\tau)+R_Y(\tau)+E[X(t)]E[Y(t+\tau)]+E[Y(t)]E[X(t+\tau)]=R_X+R_Y$ (independence + zero means), a function of τ only ⇒ WSS.</li>
 </ol>
 
-<p class="muted small" style="margin-top:40px">Sources: lecturer's handwritten notes (pp. 83–121), the current lecturer's 2026 class notes (scanned PDF and photos in "ptsp unit 4 notes/"; their Markov-chain pages are covered in <a href="Unit5.html#markov">Unit 5</a>), and end-semester papers 2021–2026. Sections marked "Beyond class notes" (ACF/cross-correlation properties, ergodicity, power spectral density, random telegraph signal, merging/splitting) cover syllabus topics the handwritten notes skip; they follow standard textbook treatments (Schaum's Outline, Hsu, Ch. 5–6; Leon-Garcia).</p>
+<p class="muted small" style="margin-top:40px">Sources: lecturer's handwritten notes (pp. 83–121), the current lecturer's 2026 class notes (scanned PDF and photos in "ptsp unit 4 notes/"; their Markov-chain pages are covered in <a href="Unit5.html#markov">Unit 5</a>), the professor's "Random Process Assignment #1" (solved in §18), and end-semester papers 2021–2026. Sections marked "Beyond class notes" (ACF/cross-correlation properties, ergodicity, power spectral density, random telegraph signal, merging/splitting) cover syllabus topics the handwritten notes skip; they follow standard textbook treatments (Schaum's Outline, Hsu, Ch. 5–6; Leon-Garcia).</p>
 </main>
 </body>
 </html>

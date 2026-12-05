@@ -2233,7 +2233,7 @@ P(|S|\le2)&=P(-2\le S\le2)\\
 <h2 id="pyq"><span class="num">14</span>Past-paper questions, fully solved</h2>
 <p class="muted small">Every Unit 3 question from the 10 papers (MS = mid-sem, ES = end-sem), grouped by topic. Each solution starts with <b>What to notice</b>: the observation that tells you which tool to use. Then the working, one step per line, with reasons. It ends with a check or an interpretation. "Explain/define" questions have model answers of the length the marks call for.</p>
 
-<h3>A. Joint PMF: tables, marginals, independence</h3>
+<h3 id="pyqA">A. Joint PMF: tables, marginals, independence</h3>
 
 <div class="ex"><span class="bt"><span class="tag-pyq">MS 2021 Q2a</span> (3 marks)</span>
 <p>Binary communication channel: $X$ is the input, $Y$ the output. $P(X=0)=0.5$, $P(Y=1\mid X=0)=0.1$, $P(Y=0\mid X=1)=0.2$. (i) Find the joint PMF of $(X,Y)$. (ii) Find the marginal PMFs of $X$ and $Y$.</p>
@@ -2375,7 +2375,7 @@ E[XY]&=E[X\cdot X^2]=E[X^3]\\
 \end{aligned}$$
 <p><b>Interpretation.</b> $Y$ is a <em>function</em> of $X$, the strongest dependence possible, yet ρ = 0. The relationship is a symmetric parabola: as $X$ goes from −2 to 2, $Y$ goes down and then up, with no overall linear trend. (Formally dependent: $P(X=-2,Y=1)=0\ne\frac14\cdot\frac12$.)</p></details></div>
 
-<h3>B. Joint CDF</h3>
+<h3 id="pyqB">B. Joint CDF</h3>
 
 <div class="ex"><span class="bt"><span class="tag-pyq">MS 2021 Q5a</span> (3 marks)</span>
 <p>$(X,Y)$ is uniform on the unit square: $f_{XY}=1$ for $0\le x\le1$, $0\le y\le1$. Find the joint CDF.</p>
@@ -2497,7 +2497,7 @@ P(|X|\gt\beta,\ |Y|\gt\alpha)=\ &1-F(\beta,\infty)+F(-\beta,\infty)\\
   <li><b>C:</b> points within distance $\sqrt{100}=10$ of the origin: the closed disc of radius 10.</li>
 </ul></details></div>
 
-<h3>C. Joint PDF: constants, marginals, probabilities over regions</h3>
+<h3 id="pyqC">C. Joint PDF: constants, marginals, probabilities over regions</h3>
 
 <div class="ex"><span class="bt"><span class="tag-pyq">MS 2021 Q4a</span> (2.5 + 2.5 marks)</span>
 <p>A point is selected at random inside a circle of radius $R$ centred at the origin. $(X,Y)$ is uniform with $f_{XY}=k$ for $x^2+y^2\le R^2$, and 0 outside. (i) Find $k$. (ii) Find the marginal PDFs of $X$ and $Y$.</p>
@@ -2725,7 +2725,7 @@ $$f_X(x)=\int_{-\infty}^{\infty}f_{XY}(x,y)\,dy,\qquad f_Y(y)=\int_{-\infty}^{\i
 <p>A practical test: the joint PDF factors into a function of $x$ times a function of $y$, <em>and</em> its support is a rectangle.</p>
 <p>Consequences of independence: $f_{Y|X}=f_Y$; $E[XY]=E[X]E[Y]$; $\Cov(X,Y)=0$; $\Var(X+Y)=\Var X+\Var Y$; $M_{X+Y}=M_XM_Y$.</p></details></div>
 
-<h3>D. Covariance, correlation &amp; the correlation coefficient</h3>
+<h3 id="pyqD">D. Covariance, correlation &amp; the correlation coefficient</h3>
 
 <div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q2a</span> (5 marks)</span>
 <p>$f_{XY}(x,y)=2$ for $x,y\gt0$, $x+y\le1$, and 0 otherwise. Find the covariance of $X$ and $Y$.</p>
@@ -2839,7 +2839,7 @@ $$\begin{aligned}
 \end{aligned}$$
 <p>∎</p></details></div>
 
-<h3>E. Jointly Gaussian random variables</h3>
+<h3 id="pyqE">E. Jointly Gaussian random variables</h3>
 
 <div class="ex"><span class="bt"><span class="tag-pyq">MS 2023 Q5b</span> (1 mark)</span>
 <p>Define the joint Gaussian probability density function.</p>
@@ -2885,7 +2885,7 @@ $$\begin{aligned}
 <p>Since $-11\ne0$, <b>$W$ and $V$ are correlated</b>, and therefore not independent either.</p>
 <p>(For reference: $\sigma_V^2=4(1)+9(4)-2\cdot2\cdot3\cdot1=28$, and $\rho_{WV}=\frac{-11}{\sqrt{7\times28}}=-\frac{11}{14}\approx-0.79$, a strong negative correlation: $V$ subtracts $3Y$, and $Y$ is the bigger part of $W$.)</p></details></div>
 
-<h3>F. Functions of one random variable</h3>
+<h3 id="pyqF">F. Functions of one random variable</h3>
 
 <div class="ex"><span class="bt"><span class="tag-pyq">MS 2025 Q4a</span> (3 marks)</span>
 <p>$X$ is uniform on $(-5,15)$, and $Y=e^{-X/5}$. Find the PDF of $Y$, $E[Y]$ and $E[Y^2]$.</p>
@@ -3044,7 +3044,7 @@ E[Y^2]&=M_X(2)=e^{2}=7.389,\\
 <p><b>Interpretation:</b> the mean $e^{1/2}$ is bigger than $e^{E[X]}=e^0=1$. Large values of $X$ get exponentially magnified, which drags the mean of $Y$ upwards (the long right tail in the plot).</p>
 <div data-plot="lognormal"></div></details></div>
 
-<h3>G. Functions of two random variables</h3>
+<h3 id="pyqG">G. Functions of two random variables</h3>
 
 <div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q3b</span> (5 marks)</span>
 <p>$X,Y$ have joint PDF $f_{XY}$ and joint CDF $F_{XY}$, and $W=\min(X,Y)$. (a) Find the CDF of $W$. (b) Find the PDF of $W$ if $X,Y$ are independent exponentials with parameters λ, μ.</p>

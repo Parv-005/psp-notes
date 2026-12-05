@@ -378,6 +378,36 @@
   PLOTS.cloudB = cloud(Math.exp(-0.2), 72, '(t₁, t₂) = (6, 6.2): gap 0.2, same shape');
   PLOTS.cloudC = cloud(Math.exp(-3), 73, '(t₁, t₂) = (1, 4): gap 3, nearly round');
 
+  /* ================= §18 Random Process Assignment #1 ================= */
+  PLOTS.asgEnsX = {
+    w: 460, h: 230, x: [0, 2], y: [-1.45, 1.45], xlabel: 't', ylabel: 'x(t)', xticks: [{ v: 1, l: '2π/ω_c' }, { v: 2, l: '4π/ω_c' }], yticks: [{ v: -1, l: '−a' }, { v: 1, l: 'a' }],
+    items: [{ hline: 1, dash: true }, { hline: -1, dash: true },
+      ...[0.3, 1.6, 3.1, 4.7].map((th, i) => ({ fn: t => Math.cos(2 * PI * t + th), color: ['c1', 'c2', 'c3', 'c4'][i], width: 1.5 }))],
+    caption: 'Q1: a cos(ω_c t + φ) for four phases φ. Same amplitude and period, shifted copies; at every t the values fill [−a, a] the same way'
+  };
+  PLOTS.asgEnsY = {
+    w: 520, h: 240, x: [0, 4], y: [-1.45, 1.45], xlabel: 't', ylabel: 'y(t)', xticks: [1, 2, 3, 4], yticks: [{ v: -1, l: '−a' }, { v: 1, l: 'a' }],
+    items: [...[0.8, 0.9, 1.0, 1.1, 1.2].map((f, i) => ({ fn: t => Math.cos(2 * PI * f * t), color: ['c1', 'c2', 'c3', 'c4', 'c5'][i], width: 1.4 })),
+      { dot: [0, 1], color: 'c3' }, { text: 'all start at a cos φ', at: [0.08, 1.3], anchor: 'start', size: 12 }],
+    caption: 'Q2: five frequencies in the band (φ = 0, centre 1 Hz, band ±0.2 Hz). In step at t = 0, out of step by t ≈ 2.5'
+  };
+  PLOTS.asgMeanY = (() => {
+    const env = t => (t === 0 ? 1 : Math.sin(0.4 * PI * t) / (0.4 * PI * t));
+    return {
+      w: 520, h: 230, x: [0, 6], y: [-1.15, 1.15], xlabel: 't', ylabel: 'm_Y(t)', xticks: [{ v: 2.5, l: '2π/ω₁' }, { v: 5, l: '4π/ω₁' }], yticks: [{ v: 1, l: 'a cos φ' }],
+      items: [{ fn: t => Math.abs(env(t)), color: 'mu', dash: true }, { fn: t => -Math.abs(env(t)), color: 'mu', dash: true }, { fn: t => Math.cos(2 * PI * t) * env(t), color: 'c1', width: 1.6 },
+        { text: '± a·sinc(ω₁t/2)', at: [1.15, 0.85], anchor: 'start', size: 12, color: 'mu' }],
+      caption: 'Q2: the mean is a cosine at ω_c inside the envelope ±|sinc(ω₁t/2)|: it changes with t (not WSS) and dies out as the sample functions dephase'
+    };
+  })();
+  PLOTS.asgEnsZ = {
+    w: 460, h: 260, x: [-1.1, 1.1], y: [-0.7, 1.7], xlabel: 't', ylabel: 'z(t)', xticks: [{ v: -1, l: '−T/2' }, { v: 1, l: 'T/2' }], yticks: [{ v: 0.5, l: 'b' }],
+    items: [{ fn: t => 0.5 + t, from: -1, to: 1, color: 'mu', dash: true }, { fn: t => 0.5 - t, from: -1, to: 1, color: 'mu', dash: true },
+      ...[-0.85, -0.5, -0.15, 0.25, 0.6, 0.95].map((a, i) => ({ fn: t => 0.5 + a * t, from: -1, to: 1, color: ['c1', 'c2', 'c3', 'c4', 'c5', 'c1'][i], width: 1.5 })),
+      { dot: [0, 0.5], color: 'c2' }, { text: '(0, b)', at: [0.05, 0.62], anchor: 'start', size: 12 }, { text: 'b ± t (a = ±1)', at: [0.98, 1.6], anchor: 'end', size: 12, color: 'mu' }],
+    caption: 'Q3: lines of random slope a ∈ [−1, 1] through (0, b). Pinched at t = 0, widest at the ends: the spread (variance t²/3) grows with |t|'
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     const put = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
     put('fig-map4', conceptMap());

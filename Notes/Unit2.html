@@ -970,7 +970,7 @@ $$\sigma_X^2\ \ge\ \epsilon^2\int_{|\alpha-m_X|\ge\epsilon}f_X(\alpha)d\alpha=\e
 <h2 id="pyq"><span class="num">18</span>Past-paper questions, fully solved</h2>
 <p class="muted small">Every Unit 2 question from the 10 papers in your folder (MS = mid-sem, ES = end-sem), grouped by topic. Questions on joint distributions, functions of RVs ($Y=g(X)$ PDFs), covariance and CLT are in Unit 3.</p>
 
-<h3>A. CDF, PMF, PDF: validity, constants, probabilities</h3>
+<h3 id="pyqA">A. CDF, PMF, PDF: validity, constants, probabilities</h3>
 
 <div class="ex"><span class="bt"><span class="tag-pyq">MS 2023 Q1b</span> (1 mark)</span>
 <p>$X$ takes values $x_1,x_2,x_3,x_4$ with $2P(X=x_1)=3P(X=x_2)=P(X=x_3)=5P(X=x_4)$. Find the PMF and CDF of $X$.</p>
@@ -1086,7 +1086,7 @@ $$E[2^U]=\frac{1}{8\ln2}\big(2^{-3}-2^{-5}\big)+\frac{3}{8\ln2}\big(2^5-2^3\big)
 <p>(b) $P(X\ge x+a)=\int_{x+a}^\infty2e^{-2t}dt=\mathbf{e^{-2(x+a)}}$.</p>
 <p>(c) $\dfrac{P(X\ge x+a)}{P(X\ge a)}=\dfrac{e^{-2(x+a)}}{e^{-2a}}=\mathbf{e^{-2x}}=P(X\ge x)$: the memoryless property.</p></details></div>
 
-<h3>B. Expectation &amp; variance</h3>
+<h3 id="pyqB">B. Expectation &amp; variance</h3>
 
 <div class="ex"><span class="bt"><span class="tag-pyq">ES June 2026 Q1c</span> (5 marks)</span>
 <p>Find $\mu$, $\sigma^2$ and $\sigma$ for: $x_i=2,3,11$ with $f(x_i)=\frac13,\frac12,\frac16$.</p>
@@ -1149,7 +1149,7 @@ $$f_Y(y)=\sigma_X\,f_X(\sigma_Xy+\mu_X).$$
 <p>Calculate the mean and variance of the uniform distribution.</p>
 <details class="sol"><summary>Solution</summary><p>$E[X]=\frac{a+b}2$ and $\sigma^2=\frac{(b-a)^2}{12}$. Full derivation in §9. Write all three integrals: $E[X]$, $E[X^2]$, and the subtraction.</p></details></div>
 
-<h3>C. Bernoulli, binomial, Poisson</h3>
+<h3 id="pyqC">C. Bernoulli, binomial, Poisson</h3>
 
 <div class="ex"><span class="bt"><span class="tag-pyq">MS 2023 Q2b</span> (1 mark)</span>
 <p>Describe the Bernoulli and Poisson random variables.</p>
@@ -1195,7 +1195,7 @@ $$P(X\ge2)=1-(0.99)^{10}-10(0.01)(0.99)^9=1-0.90438-0.09135=\mathbf{0.0043}.$$
 <p>There are many atoms, each with a tiny chance of decaying, so use Poisson with $\lambda=3.2$:
 $$P(X\le2)=e^{-3.2}\Big(1+3.2+\frac{3.2^2}{2}\Big)=e^{-3.2}(9.32)=0.04076\times9.32=\mathbf{0.380}.$$</p></details></div>
 
-<h3>D. Gaussian &amp; Q-function</h3>
+<h3 id="pyqD">D. Gaussian &amp; Q-function</h3>
 
 <div class="ex"><span class="bt"><span class="tag-pyq">MS 2023 Q4a</span> (4 marks)</span>
 <p>$X$ is Gaussian with $m_X=0$, $\sigma_X^2=1$. Find (i) $P(|X|\gt2)$, (ii) $P(|X|\ge2)$, (iii) $P(X^2\gt9)$, (iv) $P(|2X+3|\gt2)$.</p>
@@ -1227,7 +1227,7 @@ $$Q(-0.5)+[1-Q(-2.5)]=[1-Q(0.5)]+Q(2.5)=0.6915+0.0062=\mathbf{0.6977}.$$</p></de
 $$f_Y(y)=p\,\frac{1}{\sqrt{2\pi}\sigma}e^{-(y-v)^2/2\sigma^2}+(1-p)\,\frac{1}{\sqrt{2\pi}\sigma}e^{-(y+v)^2/2\sigma^2}.$$</p>
 <div data-plot="mixGauss"></div></details></div>
 
-<h3>E. Moment generating function</h3>
+<h3 id="pyqE">E. Moment generating function</h3>
 
 <div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q1a</span> (5 marks)</span>
 <p>$m_X(t)=(1-2t)^{-1/2}$ for $t\lt\frac12$. Find the first and second moments of $X$.</p>
@@ -1240,7 +1240,7 @@ $$f_Y(y)=p\,\frac{1}{\sqrt{2\pi}\sigma}e^{-(y-v)^2/2\sigma^2}+(1-p)\,\frac{1}{\s
 <p>MGFs of (i) the PMF $\frac13,\frac23$ at $k=1,2$; (ii) Uniform(0,1); (iii) $N(0,1)$.</p>
 <details class="sol"><summary>Solution</summary><p>(i) $\frac13e^s+\frac23e^{2s}$. (ii) $\frac{e^s-1}{s}$. (iii) $e^{s^2/2}$. Full working in §13, items (1), (2), (6).</p></details></div>
 
-<h3>F. Inequalities</h3>
+<h3 id="pyqF">F. Inequalities</h3>
 
 <div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q3c</span> <span class="tag-pyq">ES June 2026 Q3a</span> (5 marks each)</span>
 <p>State and prove (a) Markov's inequality, (b) Chebyshev's inequality.</p>
