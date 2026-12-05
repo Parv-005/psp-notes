@@ -55,7 +55,7 @@
     UNITS.forEach(([file, label, name], i) => {
       const a = document.createElement('a');
       a.href = file; a.textContent = String(i + 1); a.title = label + ': ' + name;
-      if (file.toLowerCase() === here) { a.classList.add('current'); a.setAttribute('aria-current', 'page'); }
+      if (file.toLowerCase() === here || here === file.toLowerCase().replace('.html', '-summary.html')) { a.classList.add('current'); a.setAttribute('aria-current', 'page'); }
       row.appendChild(a);
     });
     const f = document.createElement('a');

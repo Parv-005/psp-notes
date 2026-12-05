@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSP Unit 5 — Summary: Markov Chains &amp; Queues</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/plot.js"></script>
+<script defer src="assets/unit5-figs.js"></script>
+<script defer src="assets/common.js"></script>
+<style>
+  .sum ul { margin: 4px 0 8px; padding-left: 20px; }
+  .sum li { margin: 2px 0; }
+  .sum table { font-size: 14.5px; }
+  .tight p { margin: 4px 0; }
+  .warn-i { color: var(--pyq); font-weight: 700; }
+</style>
+</head>
+<body>
+<button id="tocbtn" class="tool">☰ Contents</button>
+<nav id="toc">
+  <div class="toc-title">PSP · Unit 5 summary</div>
+  <div class="toc-sub">The whole Unit 5 syllabus on one page: definitions, formulas, recipes, one example each, and every PYQ answer</div>
+  <div class="toc-tools"></div>
+  <ol></ol>
+</nav>
+
+<main class="sum">
+<header class="unit-head">
+  <div class="kicker">Probability &amp; Stochastic Processes · Unit 5 · summary</div>
+  <h1>Markov Chains &amp; Queues: Short Notes</h1>
+  <p>Every syllabus topic, as short as it can be: Markov chains and their examples, finite, discrete- and continuous-parameter chains, classification of states, ergodicity, limiting distributions, birth–death and Poisson processes, steady-state and transient distributions, queueing basics, M/M/1 and M/M/1/N. Full explanations and full PYQ solutions are in <a href="Unit5.html">Unit 5</a>. <span class="warn-i">⚠</span> marks a common trap.</p>
+</header>
+
+<!-- ============================================================ -->
+<h2 id="s-exam" data-short="What the exam asks"><span class="num">0</span>What the exam asks</h2>
+<table>
+<tr><th>Question type</th><th>Method</th><th>§</th></tr>
+<tr><td>"Define Markov process / is $Y_n$ Markov?"</td><td>$Y_{n+1}=f(Y_n,\text{fresh noise})$ ⇒ yes; otherwise find a counterexample</td><td><a href="#s-markov">1</a></td></tr>
+<tr><td>path probability, $P^2$ entry, $\mathbf p(n)$</td><td>start × arrows; row·column; $\mathbf p(0)P^n$</td><td><a href="#s-dtmc">2</a></td></tr>
+<tr><td>two-state chain for general $n$</td><td>closed form with $r=1-a-b$</td><td><a href="#s-two">3</a></td></tr>
+<tr><td>"draw the diagram, comment on the states"</td><td>classes → closed/open → period</td><td><a href="#s-class">4</a></td></tr>
+<tr><td>"in the long run, how often…"</td><td>$\pi P=\pi$, $\sum\pi=1$</td><td><a href="#s-limit">5</a></td></tr>
+<tr><td>"define birth–death process, diagram, equilibrium equations"</td><td>rates out = rates in</td><td><a href="#s-bd">9</a></td></tr>
+<tr><td>"explain/derive M/M/1, M/M/1/N"; M/M/1 numericals</td><td>$p_n=(1-\rho)\rho^n$, Little's law</td><td><a href="#s-mm1">12</a>, <a href="#s-mm1n">13</a></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s-markov" data-short="1 · Markov property"><span class="num">1</span>Markov chains: definition and examples</h2>
+<div class="box def"><span class="bt">Markov property</span>
+$$P[X_{n+1}=j\mid X_n=i,\ X_{n-1},\dots,X_0]=P[X_{n+1}=j\mid X_n=i]$$
+<p>Given the present, the future is independent of the past. In continuous time: $P[X(t_{k+1})\le x\mid X(t_k),\dots,X(t_1)]=P[X(t_{k+1})\le x\mid X(t_k)]$. A Markov process with a discrete state space is a <b>Markov chain</b>.</p></div>
+<ul>
+<li><b>Markov:</b> any process with independent increments, i.e. sum processes $S_{n+1}=S_n+X_{n+1}$: the random walk, the binomial counting process, the Poisson and Wiener processes. Also the running maximum and the running average $Y_n=\frac1n\sum X_k$ (but that one is not homogeneous).</li>
+<li><b>iid ⇒ Markov</b> (ES July 2024): $P[X_{n+1}=j\mid\text{past}]=P[X=j]$, so <b>every row of $P$ equals the PMF</b> of $X$.</li>
+<li><b>Not Markov:</b> moving averages, e.g. $Z_n=\frac12(X_n+X_{n-1})$ or $Y_n=\frac13(X_n+X_{n-1}+X_{n-2})$ (ES 2022). The present value hides which $X$'s were 1, and an older value reveals it. Show this with one counterexample: $P[Z_n=1\mid Z_{n-1}=\tfrac12]=\tfrac14$ but $P[Z_n=1\mid Z_{n-1}=\tfrac12,Z_{n-2}=1]=0$.</li>
+<li>Everyday examples: weather today → tomorrow, brand switching, the number in a queue, a machine that is up or down.</li>
+<li><span class="warn-i">⚠</span> Markov ≠ independent, and homogeneous ≠ stationary.</li>
+<li>For a Markov process, the <b>second-order</b> PDFs determine every joint PDF: $f(x_1,x_2,x_3)=\frac{f(x_1,x_2)f(x_2,x_3)}{f(x_2)}$ (<a href="Unit5.html#asg2">Assignment Q2</a>).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s-dtmc" data-short="2 · Discrete-parameter chains"><span class="num">2</span>Finite and discrete-parameter Markov chains</h2>
+<table>
+<tr><th></th><th>Discrete parameter (DTMC)</th><th>Continuous parameter (CTMC)</th></tr>
+<tr><td>time</td><td>$n=0,1,2,\dots$</td><td>any $t\ge0$</td></tr>
+<tr><td>described by</td><td>$P$ (probabilities), rows sum to 1</td><td>$Q$ (rates), rows sum to 0</td></tr>
+<tr><td>$n$ steps / time $t$</td><td>$P^n$</td><td>$P(t)=e^{Qt}$</td></tr>
+<tr><td>steady state</td><td>$\pi P=\pi$</td><td>$\pi Q=0$</td></tr>
+</table>
+<p>A chain is <b>finite</b> if its state space is finite (weather, a machine) and <b>infinite</b> if it is countably infinite (a queue, a random walk). A chain is <b>homogeneous</b> if $p_{ij}$ doesn't depend on $n$.</p>
+<div class="box key"><span class="bt">The DTMC toolkit</span>
+<ul>
+<li><b>TPM:</b> $p_{ij}=P[X_{n+1}=j\mid X_n=i]$, with <b>row = now, column = next</b>. $p_{ij}\ge0$ and every row sums to 1. Diagram: one arrow per $p_{ij}\gt0$.</li>
+<li><b>Path:</b> $P[X_0=a,X_1=b,X_2=c]=p_a(0)\,p_{ab}\,p_{bc}$. <span class="warn-i">⚠</span> Write the path in <b>time order</b> first: $P(X_3=1,X_2=2,X_1=3)=P(X_1=3)\,p_{32}\,p_{21}$.</li>
+<li><b>Chapman–Kolmogorov:</b> $p_{ij}(n+m)=\sum_kp_{ik}(n)\,p_{kj}(m)$, so $P(n)=P^n$. One entry of $P^2$ is row $i$ · column $j$. <span class="warn-i">⚠</span> $p_{ij}(2)\ne p_{ij}^2$.</li>
+<li><b>State PMF:</b> $\mathbf p(n)=\mathbf p(n-1)P=\mathbf p(0)P^n$, with a <b>row</b> vector on the left. Entry $j$ is $\sum_ip_i(n-1)p_{ij}$ (total probability).</li>
+</ul></div>
+<div class="ex"><span class="bt"><span class="tag-pyq">PYQ</span> ES June 2026 Q5c</span>
+<p>$P=\begin{pmatrix}1/2&1/2\\3/4&1/4\end{pmatrix}$, $p^{(0)}=(\frac14,\frac34)$. Find $P^{(2)}_{21}$, $P^{(2)}_{12}$ and $p^{(2)}$.</p>
+$$\begin{aligned}
+P^{(2)}_{21}&=\tfrac34\cdot\tfrac12+\tfrac14\cdot\tfrac34=\tfrac9{16}\\
+P^{(2)}_{12}&=\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac14=\tfrac38\\
+p^{(2)}&=p^{(0)}P^2=\big[\tfrac{37}{64},\ \tfrac{27}{64}\big]
+\end{aligned}$$</div>
+
+<!-- ============================================================ -->
+<h2 id="s-two" data-short="3 · Two-state chain"><span class="num">3</span>The two-state chain</h2>
+<figure class="diagram"><div id="fig-two"></div><figcaption>a = P(leave 0), b = P(leave 1)</figcaption></figure>
+<div class="box key"><span class="bt">$P=\begin{bmatrix}1-a&a\\b&1-b\end{bmatrix}$, $\ r=1-a-b$</span>
+$$\begin{aligned}
+P[X_n=1]&=\frac{a}{a+b}+r^n\Big(P[X_0=1]-\frac{a}{a+b}\Big)\\
+P^n&=\frac{1}{a+b}\begin{bmatrix}b&a\\b&a\end{bmatrix}+\frac{r^n}{a+b}\begin{bmatrix}a&-a\\-b&b\end{bmatrix}\\
+\pi&=\Big[\frac{b}{a+b},\ \frac{a}{a+b}\Big]
+\end{aligned}$$
+<p>This comes from the recursion $x_{n+1}=a+r\,x_n$, whose fixed point is $\frac{a}{a+b}$. ES 2025 Q5c asks for exactly this, with $a=p$ and $b=q$. For example, $P(X_8=1\mid X_5=0)=p_{01}(3)=\frac{p}{p+q}\big[1-(1-p-q)^3\big]$.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="s-class" data-short="4 · Classification of states"><span class="num">4</span>Classification of states</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>accessible $i\to j$</td><td>$p_{ij}(n)\gt0$ for some $n$: a path of arrows from $i$ to $j$</td></tr>
+<tr><td>communicate $i\leftrightarrow j$</td><td>$i\to j$ and $j\to i$; this splits the states into <b>classes</b></td></tr>
+<tr><td>irreducible</td><td>only one class</td></tr>
+<tr><td>closed class</td><td>no arrow leaves it</td></tr>
+<tr><td>absorbing</td><td>$p_{ii}=1$</td></tr>
+<tr><td>recurrent / transient</td><td>return probability $f_{ii}=1$ / $\lt1$. Test: $\sum_np_{ii}(n)=\infty$ / $\lt\infty$</td></tr>
+<tr><td>positive / null recurrent</td><td>mean return time $E[T_i]\lt\infty$ / $=\infty$</td></tr>
+<tr><td>period</td><td>$d(i)=\gcd\{n:p_{ii}(n)\gt0\}$; aperiodic if $d=1$</td></tr>
+<tr><td>ergodic state</td><td>positive recurrent + aperiodic</td></tr>
+</table>
+<div class="box key"><span class="bt">Rules + recipe ("comment on the states")</span>
+<ul>
+<li>All states in a class share their type and period, so check one state per class.</li>
+<li><b>Finite chain:</b> a closed class is positive recurrent, an open class is transient, and not every state can be transient.</li>
+<li>A <b>self-loop</b> makes a state aperiodic. Cycles of lengths 2 and 3 give gcd 1, so aperiodic.</li>
+<li>Infinite chains: the random walk is recurrent only if $p=\frac12$ (then null recurrent). In the binomial counting process every state is transient.</li>
+</ul>
+<p><b>Recipe:</b> draw arrows → find classes → open (transient) or closed (recurrent) → period → write "irreducible/reducible; … transient, … positive recurrent, aperiodic ⇒ ergodic; a unique limit exists".</p></div>
+<div class="ex"><span class="bt"><span class="tag-pyq">PYQ</span> ES 2022 Q5c / Problem Set Q3</span>
+<p>$P=\begin{bmatrix}1/2&1/4&1/4\\1/3&0&2/3\\1/2&1/2&0\end{bmatrix}$ with $P(X_1=1)=P(X_1=2)=\frac14$. (i) Find $P(X_3=1,X_2=2,X_1=3)$. (ii) Comment on the states.</p>
+<p>(i) $P(X_1=3)=\frac12$, so $\frac12\cdot p_{32}\cdot p_{21}=\frac12\cdot\frac12\cdot\frac13=\frac1{12}$.</p>
+<p>(ii) Every state reaches every other ⇒ irreducible, finite ⇒ positive recurrent. The self-loop at 1 ⇒ aperiodic. So the chain is ergodic, with $\pi=[\frac{16}{35},\frac9{35},\frac{10}{35}]$.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="s-limit" data-short="5 · Ergodicity &amp; limits"><span class="num">5</span>Ergodicity, stationary and limiting distributions</h2>
+<div class="box def"><span class="bt">Definitions</span>
+<ul>
+<li><b>Stationary:</b> $\pi P=\pi$, $\pi_j\ge0$, $\sum\pi_j=1$. If $\mathbf p(0)=\pi$, then $\mathbf p(n)=\pi$ for all $n$.</li>
+<li><b>Limiting:</b> $\pi_j=\lim_{n\to\infty}p_{ij}(n)$, the same for every start $i$. All rows of $P^n$ tend to π.</li>
+<li><b>Ergodic chain:</b> irreducible + aperiodic + positive recurrent. For a <b>finite</b> chain, irreducible + aperiodic is enough. Then π exists, is unique, is the limit, and is the long-run <b>fraction of time</b> in each state (time average = ensemble average).</li>
+<li>$\pi_j=\dfrac{1}{E[T_j]}$, where $T_j$ is the return time to $j$. Transient and null-recurrent states have $\pi_j=0$.</li>
+</ul></div>
+<table>
+<tr><th>Stationary</th><th>Limiting</th></tr>
+<tr><td>solves $\pi P=\pi$</td><td>$\lim P^n$</td></tr>
+<tr><td>can exist without convergence (periodic chain: $\mathbf p(n)$ oscillates)</td><td>needs aperiodicity</td></tr>
+<tr><td>not unique if there are several closed classes</td><td>unique for an ergodic chain</td></tr>
+</table>
+<p>A limiting distribution is always stationary, but not the other way round. For a periodic chain with period $d$: $p_{jj}(nd)\to d\,\pi_j$.</p>
+<div class="box key"><span class="bt">Recipe: long-run distribution</span>
+<ol>
+<li>One equation per state from <b>column $j$</b>: $\pi_j=\sum_i\pi_ip_{ij}$. <span class="warn-i">⚠</span> Use columns, not rows.</li>
+<li>Drop one equation and add $\sum\pi_j=1$.</li>
+<li>Solve, then check the dropped equation.</li>
+</ol>
+<p><b>Two states:</b> flow out = flow in, $\pi_0a=\pi_1b$. <b>Neighbour-only chains:</b> use the cut equations $\pi_jp_{j,j+1}=\pi_{j+1}p_{j+1,j}$. If no normalisable solution exists, $p_{ij}(n)\to0$ for all $i,j$.</p></div>
+<div class="ex"><span class="bt"><span class="tag-pyq">PYQ</span> ES June 2026 Q5a, Q5b</span>
+<p><b>Smoker</b> ($p_{FN}=0.2$, $p_{NN}=0.7$, so $p_{NF}=0.3$):</p>
+$$\begin{aligned}
+0.2\,\pi_F&=0.3\,\pi_N &&\why{flow F→N = flow N→F}\\
+\pi_F&=\tfrac{0.3}{0.2+0.3}=0.6
+\end{aligned}$$
+<p><b>Gambler</b> ($p_{WW}=0.6$, $p_{LL}=0.7$, $P(W_1)=0.5$):</p>
+$$\begin{aligned}
+P(W_2)&=0.5(0.6)+0.5(0.3)=0.45\\
+P(W_3)&=0.45(0.6)+0.55(0.3)=0.435\\
+\pi_W&=\tfrac{0.3}{0.4+0.3}=\tfrac37
+\end{aligned}$$</div>
+
+<!-- ============================================================ -->
+<h2 id="s-absorb" data-short="6 · Absorption"><span class="num">6</span>Absorption (first-step analysis)</h2>
+<ul>
+<li>$a_i=P[\text{absorbed in }A\mid X_0=i]$: set $a=1$ in $A$ and $a=0$ in the other closed classes. For each transient $i$, $a_i=\sum_jp_{ij}a_j$.</li>
+<li>Mean time to absorption: $m_i=1+\sum_jp_{ij}m_j$.</li>
+<li>Gambler's ruin with total $N$: $a_i=\frac iN$ for a fair game, and $a_i=\frac{1-(q/p)^i}{1-(q/p)^N}$ otherwise. Two gamblers with Rs 1 vs Rs 2: $P[\text{A wins}]=\frac13$.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s-ctmc" data-short="7 · Continuous-parameter chains"><span class="num">7</span>Continuous-parameter Markov chains (CTMC)</h2>
+<div class="box key"><span class="bt">CTMC toolkit</span>
+<ul>
+<li>$p_{ij}(t)=P[X(s+t)=j\mid X(s)=i]$, $P(0)=I$, and $P(t+s)=P(t)P(s)$.</li>
+<li>The holding time in $i$ is <b>Exp($\nu_i$)</b>, because the Markov property makes it memoryless. The chain then jumps to $j$ with probability $\tilde p_{ij}$.</li>
+<li><b>Generator</b> $Q$: $q_{ij}=\lim_{h\to0}\frac{p_{ij}(h)}{h}=\nu_i\tilde p_{ij}\ge0$ and $q_{ii}=-\nu_i=-\sum_{j\ne i}q_{ij}$, so <b>rows sum to 0</b> and $Q=P'(0)$.</li>
+<li><b>Kolmogorov:</b> forward $P'(t)=P(t)Q$, backward $P'(t)=QP(t)$, so $P(t)=e^{Qt}$. For the state PMF: $\mathbf p'(t)=\mathbf p(t)Q$.</li>
+<li><b>Steady state:</b> $\pi Q=0$, $\sum\pi_j=1$, i.e. $\pi_j\nu_j=\sum_{i\ne j}\pi_iq_{ij}$ (rate out = rate in). There is no periodicity issue.</li>
+<li><b>Two states</b> (fail rate α, repair rate β): $p_0(t)=\frac{\beta}{\alpha+\beta}+\big(p_0(0)-\frac{\beta}{\alpha+\beta}\big)e^{-(\alpha+\beta)t}$, which tends to $\frac{\beta}{\alpha+\beta}$.</li>
+</ul></div>
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-e">Easy</span> $Q=\begin{bmatrix}-3&3\\2&-2\end{bmatrix}$: find π</span>
+$$\begin{aligned}
+-3\pi_0+2\pi_1&=0\ \Rightarrow\ \pi_1=\tfrac32\pi_0\\
+\pi_0+\tfrac32\pi_0&=1\ \Rightarrow\ \pi=\big[\tfrac25,\ \tfrac35\big]
+\end{aligned}$$</div>
+
+<!-- ============================================================ -->
+<h2 id="s-pois" data-short="8 · Poisson process"><span class="num">8</span>The Poisson process</h2>
+<div class="box key"><span class="bt">Poisson process $N(t)$ with rate λ</span>
+<ul>
+<li><b>Definition:</b> $N(0)=0$; independent and stationary increments; $P[1\text{ event in }h]=\lambda h+o(h)$, $P[\ge2]=o(h)$.</li>
+<li>$P[N(t)=n]=\dfrac{(\lambda t)^n}{n!}e^{-\lambda t}$, with $E=\Var=\lambda t$, $P[N(t)=0]=e^{-\lambda t}$ and $P[N(t)\gt1]=1-e^{-\lambda t}(1+\lambda t)$.</li>
+<li>It is a <b>pure-birth CTMC</b>: $p_0'=-\lambda p_0$ and $p_n'=-\lambda p_n+\lambda p_{n-1}$. Solving these one by one gives the PMF above.</li>
+<li><b>Inter-arrival times</b> are iid Exp(λ): $P[T\gt t]=e^{-\lambda t}$, mean $\frac1\lambda$, variance $\frac1{\lambda^2}$, memoryless.</li>
+<li>The $n$th arrival time $T_n$ is Erlang: $f(t)=\frac{\lambda^nt^{n-1}}{(n-1)!}e^{-\lambda t}$, from $\{T_n\le t\}=\{N(t)\ge n\}$.</li>
+<li>Given $N(t)=1$, the arrival time is $U(0,t)$. Given $N(t)=n$, the arrival times are $n$ sorted uniforms.</li>
+<li><b>Competing exponentials:</b> $\min(T_1,T_2)\sim$ Exp($\lambda_1+\lambda_2$) and $P[T_1\text{ first}]=\frac{\lambda_1}{\lambda_1+\lambda_2}$.</li>
+</ul></div>
+<p class="small"><b>Example:</b> 4 customers/hr, 30 min: $\lambda t=2$, so $P[N=2]=\frac{4}{2}e^{-2}=0.271$. 6 calls/hr, 20 min: $P[N=0]=e^{-2}=0.135$.</p>
+
+<!-- ============================================================ -->
+<h2 id="s-bd" data-short="9 · Birth–death process"><span class="num">9</span>Birth–death process</h2>
+<div class="box def"><span class="bt">Definition (PYQ ES Nov–Dec 2024 Q4b(ii))</span>
+<p>A CTMC $N(t)\in\{0,1,2,\dots\}$ that moves only to neighbouring states. In $(t,t+\Delta t)$:</p>
+<ul>
+<li>$n\to n+1$ (birth) with probability $\lambda_n\Delta t+o(\Delta t)$;</li>
+<li>$n\to n-1$ (death) with probability $\mu_n\Delta t+o(\Delta t)$, with $\mu_0=0$;</li>
+<li>two or more transitions with probability $o(\Delta t)$.</li>
+</ul></div>
+<figure class="diagram"><div id="fig-bd"></div><figcaption>Birth–death diagram: λₙ up, μₙ down</figcaption></figure>
+<p><b>Kolmogorov equations</b> (state $n$ can be reached from $n$, from $n-1$ by a birth, or from $n+1$ by a death):</p>
+$$\begin{aligned}
+p_n'(t)&=-(\lambda_n+\mu_n)p_n(t)+\lambda_{n-1}p_{n-1}(t)+\mu_{n+1}p_{n+1}(t)\\
+p_0'(t)&=-\lambda_0p_0(t)+\mu_1p_1(t)
+\end{aligned}$$
+<div class="box key"><span class="bt">Equilibrium (set $p_n'=0$): rate out = rate in</span>
+$$\begin{aligned}
+(\lambda_n+\mu_n)\,p_n&=\lambda_{n-1}p_{n-1}+\mu_{n+1}p_{n+1}\quad(n\ge1)\\
+\lambda_0p_0&=\mu_1p_1
+\end{aligned}$$
+<p><b>Solution.</b> Subtracting successive equations gives the cut equation $\lambda_np_n=\mu_{n+1}p_{n+1}$, so</p>
+$$\begin{aligned}
+p_n&=p_0\prod_{k=0}^{n-1}\frac{\lambda_k}{\mu_{k+1}}\\
+p_0&=\Big[1+\sum_{n\ge1}\prod_{k=0}^{n-1}\frac{\lambda_k}{\mu_{k+1}}\Big]^{-1}
+\end{aligned}$$
+<p>A steady state exists only if the sum is finite. With constant rates λ, μ: $p_n=(1-\rho)\rho^n$, which needs $\rho=\frac\lambda\mu\lt1$.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="s-st" data-short="10 · Steady vs transient"><span class="num">10</span>Steady-state vs transient distributions</h2>
+<table>
+<tr><th></th><th>Transient</th><th>Steady state (equilibrium)</th></tr>
+<tr><td>meaning</td><td>the PMF at a finite time; depends on the start</td><td>the long-run PMF; constant in time</td></tr>
+<tr><td>DTMC</td><td>$\mathbf p(n)=\mathbf p(0)P^n$</td><td>$\pi P=\pi$</td></tr>
+<tr><td>CTMC</td><td>$\mathbf p(t)=\mathbf p(0)e^{Qt}$, i.e. $\mathbf p'=\mathbf pQ$</td><td>$\pi Q=0$</td></tr>
+<tr><td>birth–death</td><td>$p_n'(t)=\dots$ (differential equations)</td><td>equilibrium equations ($p_n'=0$)</td></tr>
+</table>
+<p>In steady state the system still moves: only the <em>distribution</em> stops changing.</p>
+
+<!-- ============================================================ -->
+<h2 id="s-queue" data-short="11 · Queueing basics"><span class="num">11</span>Introduction to queueing theory</h2>
+<figure class="diagram"><div id="fig-queue"></div><figcaption>Single-server queue</figcaption></figure>
+<ul>
+<li><b>Components:</b> calling population (finite or infinite), arrival process (rate λ), queue, service mechanism (rate μ, mean service time $\frac1\mu$), queue discipline (FCFS, LCFS, SIRO, priority).</li>
+<li><b>Kendall notation</b> A/B/C/K/N/D: arrival distribution / service distribution / number of servers / capacity (including the one in service) / population / discipline. M = Markovian (Poisson arrivals, exponential service), D = deterministic, G = general. Omitted K and N mean ∞; omitted D means FCFS.</li>
+<li><b>Measures:</b> $L$ (number in system), $L_q$ (number in queue), $W$ (time in system), $W_q$ (time in queue). Traffic intensity $\rho=\lambda/\mu$ = the fraction of time the server is busy.</li>
+</ul>
+<div class="box key"><span class="bt">Little's law (any queue)</span>
+$$L=\lambda_aW,\qquad L_q=\lambda_aW_q,\qquad W=W_q+\frac1\mu$$
+<p>$\lambda_a$ is the rate of customers who actually enter: λ, or $\lambda(1-p_N)$ if customers are blocked. Why it holds: charge each customer 1 per unit time; the income rate is $L$, and is also $\lambda_a\times W$. Example: λ = 10/hr and W = 0.2 hr give L = 2.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="s-mm1" data-short="12 · M/M/1"><span class="num">12</span>M/M/1</h2>
+<p><b>Model:</b> Poisson(λ) arrivals, Exp(μ) service, 1 server, infinite room, FCFS. $N(t)$ is birth–death with $\lambda_n=\lambda$ and $\mu_n=\mu$.</p>
+<figure class="diagram"><div id="fig-mm1"></div><figcaption>M/M/1 chain</figcaption></figure>
+<div class="box thm"><span class="bt">Derivation (PYQ ES 2021 Q5a)</span>
+$$\begin{aligned}
+p_n&=p_0\rho^n &&\why{product formula}\\
+p_0\sum_{n\ge0}\rho^n&=1\ \Rightarrow\ p_0=1-\rho &&\why{geometric series, $\rho\lt1$}\\
+L&=\sum_n n(1-\rho)\rho^n=(1-\rho)\frac{\rho}{(1-\rho)^2}=\frac{\rho}{1-\rho} &&\why{$\sum n\rho^n=\frac{\rho}{(1-\rho)^2}$}\\
+L_q&=\sum_{n\ge1}(n-1)p_n=L-(1-p_0)=\frac{\rho^2}{1-\rho}\\
+W&=\frac L\lambda=\frac1{\mu-\lambda},\qquad W_q=\frac{L_q}\lambda=\frac{\rho}{\mu-\lambda} &&\why{Little}
+\end{aligned}$$</div>
+<div class="box key"><span class="bt">M/M/1 card ($\rho=\lambda/\mu\lt1$)</span>
+$$\begin{aligned}
+p_n&=(1-\rho)\rho^n,\quad P[\text{busy}]=\rho,\quad P[N\ge k]=\rho^k\\
+L&=\frac{\lambda}{\mu-\lambda},\quad L_q=\frac{\lambda^2}{\mu(\mu-\lambda)},\quad L-L_q=\rho\\
+W&=\frac1{\mu-\lambda},\quad W_q=\frac{\lambda}{\mu(\mu-\lambda)},\quad P[T\gt t]=e^{-(\mu-\lambda)t}
+\end{aligned}$$
+<p><span class="warn-i">⚠</span> "Mean service time 8 min" means μ = 1/8 per min. Use the same time unit for λ and μ. "Waiting" means $W_q$; "time in the shop" means $W$.</p></div>
+<div class="ex"><span class="bt"><span class="tag-pyq">PYQ</span> M/M/1 numericals (answers)</span>
+<ul>
+<li><b>Watch repair</b> (ES 2021 Q5b / Nov–Dec 2024 Q5c): λ = 1/10 and μ = 1/8 per min, so ρ = 0.8, L = 4, W = 40 min, W<sub>q</sub> = 32 min. With 10% more arrivals (λ = 0.11): L = 7.33, W = 66.7 min, W<sub>q</sub> = 58.7 min.</li>
+<li><b>Drive-in bank</b> (Nov–Dec 2024 Q5b(i)): "fewer than 5 in line 99% of the time" means $P[N\ge5]=\rho^5\le0.01$. So ρ ≤ 0.398 and μ ≥ 2/0.398 ≈ <b>5.02 per min</b>.</li>
+<li><b>Two computers</b> (Nov–Dec 2024 Q5b(ii)): two separate M/M/1 queues with μ = 1/3 per min. Internal jobs: ρ = 0.9, W<sub>q</sub> = 27 min. External jobs: ρ = 0.75, W<sub>q</sub> = 9 min. Weighted average ≈ 18.8 min.</li>
+<li>λ = 10/hr, μ = 15/hr: ρ = 2/3, $p_0$ = 1/3, $p_2$ = 0.148, L = 2, L<sub>q</sub> = 1.33, W = 12 min, W<sub>q</sub> = 8 min.</li>
+</ul></div>
+
+<!-- ============================================================ -->
+<h2 id="s-mm1n" data-short="13 · M/M/1/N"><span class="num">13</span>M/M/1/N (finite capacity)</h2>
+<p><b>Model:</b> as M/M/1, but at most $N$ customers in the system (including the one in service). Arrivals that find it full are lost: $\lambda_n=\lambda$ for $n\lt N$, and 0 at $N$. A steady state exists for <b>every</b> ρ, because the chain is finite.</p>
+<figure class="diagram"><div id="fig-mm1n"></div><figcaption>M/M/1/N chain, cut off at N</figcaption></figure>
+<div class="box key"><span class="bt">M/M/1/N card</span>
+$$\begin{aligned}
+p_n&=p_0\rho^n,\quad p_0=\frac{1-\rho}{1-\rho^{N+1}}\quad(\rho\ne1),\qquad p_n=\frac1{N+1}\quad(\rho=1)\\
+P_B&=p_N,\qquad \lambda_a=\lambda(1-p_N)=\mu(1-p_0)\\
+L&=\frac{\rho}{1-\rho}-\frac{(N+1)\rho^{N+1}}{1-\rho^{N+1}}\quad(\rho\ne1),\qquad L=\frac N2\quad(\rho=1)\\
+L_q&=L-(1-p_0),\qquad W=\frac{L}{\lambda_a},\qquad W_q=\frac{L_q}{\lambda_a}
+\end{aligned}$$
+<p><span class="warn-i">⚠</span> Use $\lambda_a$, not λ, in Little's law.</p></div>
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-m">Medium</span> λ = 4/hr, μ = 6/hr, N = 3</span>
+$$\begin{aligned}
+\rho&=\tfrac23,\qquad p_0=\frac{1/3}{1-16/81}=\tfrac{27}{65}\\
+p_1,p_2,p_3&=\tfrac{18}{65},\ \tfrac{12}{65},\ \tfrac{8}{65}\quad(P_B=12.3\%)\\
+\lambda_a&=4\big(1-\tfrac8{65}\big)=\tfrac{228}{65}=3.51\ \text{per hr}\\
+L&=\tfrac{18+24+24}{65}=\tfrac{66}{65}=1.02,\qquad L_q=\tfrac{66}{65}-\tfrac{38}{65}=\tfrac{28}{65}=0.43\\
+W&=\tfrac{66}{228}\ \text{hr}=17.4\ \text{min},\qquad W_q=\tfrac{28}{228}\ \text{hr}=7.4\ \text{min}
+\end{aligned}$$
+<p>Check: $W-W_q=10$ min $=1/\mu$ ✓.</p></div>
+
+<table>
+<tr><th></th><th>M/M/1</th><th>M/M/1/N</th></tr>
+<tr><td>states</td><td>0, 1, 2, …</td><td>0, …, N</td></tr>
+<tr><td>steady state</td><td>only if ρ &lt; 1</td><td>always</td></tr>
+<tr><td>$p_n$</td><td>$(1-\rho)\rho^n$</td><td>$\frac{(1-\rho)\rho^n}{1-\rho^{N+1}}$</td></tr>
+<tr><td>blocking</td><td>none</td><td>$p_N$</td></tr>
+<tr><td>Little's law uses</td><td>λ</td><td>$\lambda_a=\lambda(1-p_N)$</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s-pyq" data-short="14 · All PYQ answers"><span class="num">14</span>Every PYQ and assignment question, in one line</h2>
+<table>
+<tr><th>Question</th><th>Answer</th></tr>
+<tr><td><a href="Unit5.html#pyqA">ES 2022 Q5b</a>: is $Y_n=\frac13(X_n+X_{n-1}+X_{n-2})$ Markov?</td><td>No: an older value changes the conditional probability (counterexample)</td></tr>
+<tr><td><a href="Unit5.html#pyqA">ES July 2024 Q5b</a>: iid ⇒ Markov, P?</td><td>$P[X_{n+1}=j\mid\text{past}]=P[X=j]$; every row of $P$ is the PMF</td></tr>
+<tr><td><a href="Unit5.html#pyqB">ES 2022 Q5c</a></td><td>(i) $\frac1{12}$; (ii) irreducible, aperiodic, ergodic, $\pi=[\frac{16}{35},\frac9{35},\frac{10}{35}]$</td></tr>
+<tr><td><a href="Unit5.html#pyqB">ES Nov–Dec 2024 Q5a</a></td><td>(i) $p_{23}=\frac23$; (ii) $p_{11}=\frac14$; (iii) $\frac13\cdot\frac12=\frac16$; (iv) $\frac16\cdot\frac23=\frac19$</td></tr>
+<tr><td><a href="Unit5.html#pyqB">ES 2025 Q5c</a></td><td>$\mathbf p(3)=\frac1{p+q}[\,q+r^3(pp_0-qp_1),\ p-r^3(pp_0-qp_1)\,]$, $r=1-p-q$; (ii) $\frac{p}{p+q}(1-r^3)$</td></tr>
+<tr><td><a href="Unit5.html#pyqB">ES June 2026 Q5a, b, c</a></td><td>smoker: $\pi_F=0.6$; gambler: 0.45, 0.435, $\frac37$; $P^{(2)}_{21}=\frac9{16}$, $P^{(2)}_{12}=\frac38$, $p^{(2)}=[\frac{37}{64},\frac{27}{64}]$</td></tr>
+<tr><td><a href="Unit5.html#pyqC">ES Nov–Dec 2024 Q4b(ii)</a>: birth–death</td><td>definition + diagram + equilibrium equations (§9)</td></tr>
+<tr><td><a href="Unit5.html#pyqD">ES 2021 Q5a</a>: derive M/M/1 $L$, $L_q$</td><td>§12 derivation</td></tr>
+<tr><td><a href="Unit5.html#pyqD">ES 2022 Q5a, July 2024 Q5a</a>: explain M/M/1, M/M/1/N</td><td>model + diagram + $p_n$ + measures (§12, §13)</td></tr>
+<tr><td><a href="Unit5.html#pyqE">M/M/1 numericals</a></td><td>see §12</td></tr>
+<tr><td><a href="Unit5.html#asgA">Assignment Q1–Q7</a></td><td>Q1: walk is Markov, $p_{i,i\pm1}=p,1-p$. Q2: second-order PDFs suffice. Q3: Erlang PDF. Q4: $U(0,t)$. Q5: Markov, $P=p_X((n+1)y-nx)$, not homogeneous. Q6: $\frac13$. Q7: $\{1,2\}$ recurrent, $\{3,4\}$ transient, $\pi=(\frac23,\frac13,0,0)$</td></tr>
+<tr><td><a href="Unit5.html#asgPS">Problem Set Q1–Q8</a></td><td>Q1: no limit, $p_{ij}(n)\to0$. Q2: $\frac57$. Q3: $\frac1{12}$. Q4: 0.28, $X_1$ uniform. Q5: $\frac{\lambda T^2}2$, $\frac\lambda2[s^2+(T-s)^2]$. Q6: $\frac{\lambda_C}{\lambda_C+\lambda_A}$. Q7: $e^{-\mu h}$, $\frac{\lambda(e^{\mu h}-1)}{\lambda(e^{\mu h}-1)+\mu}$. Q8: $\frac2{\lambda_1}+\frac2{\lambda_2}-\frac1{\lambda_1+\lambda_2}$</td></tr>
+</table>
+
+<p class="muted small" style="margin-top:40px">A condensed version of <a href="Unit5.html">Unit 5</a>, arranged by the syllabus topic list. Full derivations, the professor's class-notes material and full PYQ solutions are on the Unit 5 page.</p>
+</main>
+</body>
+</html>
