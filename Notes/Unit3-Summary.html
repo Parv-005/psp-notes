@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSP Unit 3 — Formula &amp; Revision Sheet</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/plot.js"></script>
+<script defer src="assets/unit3-figs.js"></script>
+<script defer src="assets/common.js"></script>
+<style>
+  .sum ul, .sum ol { margin: 4px 0 8px; padding-left: 22px; }
+  .sum li { margin: 3px 0; }
+  .sum table { font-size: 14.5px; }
+  .warn-i { color: var(--pyq); font-weight: 700; }
+  .sum .box > ul:first-of-type { margin-top: 6px; }
+</style>
+</head>
+<body>
+<button id="tocbtn" class="tool">☰ Contents</button>
+<nav id="toc">
+  <div class="toc-title">PSP · Unit 3 revision</div>
+  <div class="toc-sub">Every Unit 3 formula, a step-by-step method for each question type, one worked past-paper question per topic, and every past-paper answer</div>
+  <div class="toc-tools"></div>
+  <ol></ol>
+</nav>
+
+<main class="sum">
+<header class="unit-head">
+  <div class="kicker">Probability &amp; Stochastic Processes · Unit 3 · formula &amp; revision sheet</div>
+  <h1>Multiple Random Variables: Formula &amp; Revision Sheet</h1>
+  <ul>
+    <li>Each topic has three parts: <b>Formulas</b>, then <b>How to solve</b>, then a <b>worked PYQ</b> (tap "Solution" to open it).</li>
+    <li>§0 tells you which topic a question belongs to, from its wording.</li>
+    <li>§1 is the integration toolkit: the limits for the eight regions that keep coming back.</li>
+    <li>§14 lists every Unit 3 past-paper question with its final answer.</li>
+    <li>Full explanations and full solutions are on the <a href="Unit3.html">Unit 3</a> page.</li>
+    <li><span class="warn-i">⚠</span> marks a common trap.</li>
+  </ul>
+</header>
+
+<!-- ============================================================ -->
+<h2 id="s-start" data-short="0 · Which method?"><span class="num">0</span>Which method? Read the question, write the first line</h2>
+<table>
+<tr><th>The question says…</th><th>First line to write</th><th>Then</th><th>§</th></tr>
+<tr><td>"find $k$"</td><td>$\iint_{\text{support}}f\,dx\,dy=1$<br>(table: all cells add to 1)</td><td>draw the support<br>set limits<br>solve for $k$</td><td><a href="#s-pdf">4</a></td></tr>
+<tr><td>a joint PMF table</td><td>row sums and column sums in the margins</td><td>marginals<br>then what is asked</td><td><a href="#s-pmf">3</a></td></tr>
+<tr><td>"marginal PDF of $X$"</td><td>$f_X(x)=\int f_{XY}(x,y)\,dy$</td><td>integrate along the vertical strip at $x$<br>state the range of $x$</td><td><a href="#s-pdf">4</a></td></tr>
+<tr><td>"find $P(\dots X,Y\dots)$"</td><td><b>draw</b> (event) ∩ (support)</td><td>choose strips<br>read limits<br>integrate</td><td><a href="#s-tools">1</a>, <a href="#s-pdf">4</a></td></tr>
+<tr><td>"joint CDF"</td><td>$F(\alpha,\beta)=\iint_{x\le\alpha,\,y\le\beta}f$</td><td>split the plane into zones<br>one formula per zone</td><td><a href="#s-cdf">2</a></td></tr>
+<tr><td>"independent?"</td><td>does $f$ factor?<br>is the support a rectangle?</td><td>prove: $f_{XY}=f_Xf_Y$ everywhere<br>disprove: one point / cell</td><td><a href="#s-indep">5</a></td></tr>
+<tr><td>"given $X=x$"</td><td>$f_{Y|X}(y\mid x)=\dfrac{f_{XY}(x,y)}{f_X(x)}$</td><td>a PDF in $y$<br>its mean is $E[Y\mid X=x]$</td><td><a href="#s-cond">6</a></td></tr>
+<tr><td>"covariance", "ρ", "uncorrelated"</td><td>five numbers:<br>$E[X],E[Y],E[X^2],E[Y^2],E[XY]$</td><td>$\Cov=E[XY]-E[X]E[Y]$<br>$\rho=\Cov/(\sigma_X\sigma_Y)$</td><td><a href="#s-mom">7</a></td></tr>
+<tr><td>"jointly Gaussian"<br>"PDF of $aX+bY$"</td><td>$W=aX+bY$ is Gaussian</td><td>find $\mu_W$ and $\sigma_W^2$<br>standardise</td><td><a href="#s-gauss">8</a></td></tr>
+<tr><td>"PDF of $Y=g(X)$"</td><td>sketch $g$<br>count the roots of $g(x)=y$</td><td>CDF method (always works)<br>or the root formula</td><td><a href="#s-gx">10</a></td></tr>
+<tr><td>"PDF of $X+Y$", "$X-Y$", "$XY$"</td><td>$f_Z(z)=\int f_X(z-y)f_Y(y)\,dy$ (sum)</td><td>where is each factor non-zero?<br>cases in $z$</td><td><a href="#s-gxy">11</a></td></tr>
+<tr><td>"PDF of max / min"</td><td>max: $F_Z=F_XF_Y$<br>min: $1-F_Z=(1-F_X)(1-F_Y)$</td><td>differentiate</td><td><a href="#s-gxy">11</a></td></tr>
+<tr><td>"sum of many iid", "approximately"</td><td>CLT: $S_n\approx N(n\mu,n\sigma^2)$</td><td>standardise<br>use $Q$ or Φ</td><td><a href="#s-clt">12</a></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s-tools" data-short="1 · Integration toolkit"><span class="num">1</span>Integration toolkit: limits, polar, Leibniz</h2>
+
+<div class="box recipe"><span class="bt">How to set the limits of a double integral ("freeze and walk")</span>
+<ol>
+  <li>Shade the region: (support of $f$) ∩ (the event).</li>
+  <li>Pick the outer variable, say $x$.</li>
+  <li>Its limits are plain numbers: how far left and right the region reaches.</li>
+  <li><b>Freeze</b> $x$ at a typical value and draw that vertical line.</li>
+  <li><b>Walk up</b> the line: the curve where you enter the region is the lower limit of $y$.</li>
+  <li>The curve where you leave is the upper limit of $y$.</li>
+  <li>Slide the line left and right. If the entry or exit curve changes, split the integral at that $x$.</li>
+  <li><span class="warn-i">⚠</span> Inner limits may contain $x$. Outer limits never contain a variable.</li>
+</ol></div>
+
+<div class="plots-row"><div data-plot="gR1"></div><div data-plot="gR2"></div><div data-plot="gR3"></div><div data-plot="gR4"></div></div>
+<div class="plots-row"><div data-plot="gR5"></div><div data-plot="gR6"></div><div data-plot="gR7"></div><div data-plot="gR8"></div></div>
+
+<table>
+<tr><th>Region</th><th>Vertical strips ($y$ inside)</th><th>Horizontal strips ($x$ inside)</th></tr>
+<tr><td>① $y\lt x$ in the unit square</td><td>$\int_0^1\!\int_0^{x}dy\,dx$</td><td>$\int_0^1\!\int_y^{1}dx\,dy$</td></tr>
+<tr><td>② $x+y\le1$, $x,y\ge0$</td><td>$\int_0^1\!\int_0^{1-x}dy\,dx$</td><td>$\int_0^1\!\int_0^{1-y}dx\,dy$</td></tr>
+<tr><td>③ $x+y\le\theta$ in the square</td><td>θ ≤ 1: $\int_0^\theta\!\int_0^{\theta-x}dy\,dx$<br>θ &gt; 1: 1 − (corner triangle)</td><td>same, by symmetry</td></tr>
+<tr><td>④ $|x-y|\gt c$</td><td>two triangles:<br>$\int_c^1\!\int_0^{x-c}dy\,dx$ + its mirror</td><td>same</td></tr>
+<tr><td>⑤ $y\gt x^2$</td><td>$\int_0^1\!\int_{x^2}^{1}dy\,dx$</td><td>$\int_0^1\!\int_0^{\sqrt y}dx\,dy$</td></tr>
+<tr><td>⑥ $xy\gt\theta$</td><td>$\int_\theta^1\!\int_{\theta/x}^{1}dy\,dx$</td><td>$\int_\theta^1\!\int_{\theta/y}^{1}dx\,dy$</td></tr>
+<tr><td>⑦ $\max\le z$<br>$\min\gt z$</td><td>square $[0,z]^2$<br>square $[z,1]^2$</td><td>same</td></tr>
+<tr><td>⑧ $0\lt y\lt x$, unbounded</td><td>$\int_0^\infty\!\int_0^{x}dy\,dx$</td><td>$\int_0^\infty\!\int_y^{\infty}dx\,dy$</td></tr>
+</table>
+
+<div class="box key"><span class="bt">Tools you reuse</span>
+<p><b>Polar coordinates</b> (circles, or $x^2+y^2$ in $f$):</p>
+$$\begin{aligned}
+x&=r\cos\phi\\
+y&=r\sin\phi\\
+dx\,dy&=r\,dr\,d\phi
+\end{aligned}$$
+<p><b>Leibniz rule</b> (CDF → PDF when the limit moves):</p>
+$$\frac{d}{d\theta}\int_{-\infty}^{h(\theta)}g(\alpha)\,d\alpha=g\big(h(\theta)\big)\,h'(\theta)$$
+<p><b>Integrals worth knowing:</b></p>
+$$\begin{aligned}
+\int_0^\infty x^ne^{-ax}\,dx&=\frac{n!}{a^{n+1}}\\
+\int_0^\infty re^{-r^2/2\sigma^2}\,dr&=\sigma^2\\
+\int_{-\infty}^{\infty}e^{-x^2/2}\,dx&=\sqrt{2\pi}
+\end{aligned}$$
+<p><b>Monomials on a rectangle</b> split into two single integrals:</p>
+$$\int_0^a\!\!\int_0^b x^my^n\,dy\,dx=\frac{a^{m+1}}{m+1}\cdot\frac{b^{n+1}}{n+1}$$
+<ul>
+  <li>Odd function over a symmetric range integrates to 0.</li>
+  <li>Expand squares before integrating: $(x+\tfrac y2)^2=x^2+xy+\tfrac{y^2}4$.</li>
+</ul></div>
+
+<!-- ============================================================ -->
+<h2 id="s-cdf" data-short="2 · Joint CDF"><span class="num">2</span>Joint CDF</h2>
+<div class="box def"><span class="bt">Formulas</span>
+$$\begin{aligned}
+F_{XY}(x,y)&=P(X\le x,\ Y\le y)\\[4pt]
+F(-\infty,y)&=0\\
+F(x,-\infty)&=0\\
+F(\infty,\infty)&=1\\[4pt]
+F_X(x)&=F(x,\infty)\\
+F_Y(y)&=F(\infty,y)\\[4pt]
+f_{XY}&=\frac{\partial^2F}{\partial x\,\partial y}
+\end{aligned}$$
+<p><b>Rectangle rule:</b></p>
+$$P(x_1\lt X\le x_2,\ y_1\lt Y\le y_2)=F(x_2,y_2)-F(x_1,y_2)-F(x_2,y_1)+F(x_1,y_1)$$
+<p><b>North-east quadrant:</b></p>
+$$P(X\gt a,\ Y\gt b)=1-F_X(a)-F_Y(b)+F(a,b)$$
+<p><b>Properties</b> (asked as theory):</p>
+<ul>
+  <li>$0\le F\le1$.</li>
+  <li>Non-decreasing in each argument.</li>
+  <li>Right-continuous in each argument.</li>
+  <li>Every rectangle probability is ≥ 0.</li>
+  <li>Independent ⇔ $F(x,y)=F_X(x)F_Y(y)$ for all $x,y$.</li>
+</ul></div>
+
+<div class="box recipe"><span class="bt">How to solve</span>
+<ol>
+  <li><b>CDF from a PDF:</b> draw the support.</li>
+  <li>Move the corner $(\alpha,\beta)$ around: below/left of the support, inside it, above it, right of it, beyond both.</li>
+  <li>In each zone, $F$ = probability of (south-west quadrant of the corner) ∩ (support).</li>
+  <li>Write the answer as cases, one per zone.</li>
+  <li><b>Marginal CDF from a joint CDF:</b> put ∞ in for the other variable.</li>
+  <li><b>"Corner" or "outside" events:</b> go to the complement and use the rectangle rule.</li>
+  <li><b>$Y=h(X)$:</b> turn $\{Y\le\beta\}$ into a condition on $X$, then intersect.</li>
+</ol></div>
+
+<div class="ex"><span class="bt"><span class="tag-pyq">MS 2021 Q5a</span> Joint CDF of the uniform unit square</span>
+<p>$f_{XY}=1$ on $0\le x,y\le1$. Find the joint CDF.</p>
+<details class="sol"><summary>Solution</summary>
+<p>With density 1, $F(x,y)$ = area of (quadrant south-west of $(x,y)$) ∩ (square).</p>
+<ul>
+  <li>Corner left of or below the square: area 0.</li>
+  <li>Corner inside: rectangle $[0,x]\times[0,y]$, area $xy$.</li>
+  <li>Corner above ($y\gt1$): strip $[0,x]\times[0,1]$, area $x$.</li>
+  <li>Corner to the right ($x\gt1$): strip $[0,1]\times[0,y]$, area $y$.</li>
+  <li>Corner beyond both: the whole square, area 1.</li>
+</ul>
+$$F_{XY}(x,y)=\begin{cases}0,&x\lt0\ \text{or}\ y\lt0\\xy,&0\le x\le1,\ 0\le y\le1\\x,&0\le x\le1,\ y\gt1\\y,&x\gt1,\ 0\le y\le1\\1,&x\gt1,\ y\gt1\end{cases}$$
+<p>Check: this equals $F_X(x)F_Y(y)$, so $X,Y$ are independent $U(0,1)$.</p></details></div>
+
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2022 Q3a</span> From a joint CDF to probabilities</span>
+<p>$F_{XY}=(1-e^{-ax})(1-e^{-by})$ for $x,y\ge0$. Find the marginals, check independence, and find $P(X\gt x,Y\gt y)$.</p>
+<details class="sol"><summary>Solution</summary>
+<p>Marginals (put ∞ for the other variable):</p>
+$$\begin{aligned}
+F_X(x)&=F(x,\infty)\\
+&=1-e^{-ax}\\[4pt]
+F_Y(y)&=1-e^{-by}
+\end{aligned}$$
+<p>$F=F_XF_Y$ everywhere, so <b>independent</b>.</p>
+<p>North-east quadrant:</p>
+$$\begin{aligned}
+P(X\gt x,Y\gt y)&=1-F_X(x)-F_Y(y)+F(x,y)\\
+&=1-(1-e^{-ax})-(1-e^{-by})+(1-e^{-ax})(1-e^{-by})\\
+&=e^{-ax}e^{-by}
+\end{aligned}$$</details></div>
+
+<!-- ============================================================ -->
+<h2 id="s-pmf" data-short="3 · Joint PMF tables"><span class="num">3</span>Joint PMF tables</h2>
+<div class="box def"><span class="bt">Formulas</span>
+$$\begin{aligned}
+p(x_i,y_j)&=P(X=x_i,\ Y=y_j)\\[4pt]
+\sum_i\sum_jp(x_i,y_j)&=1\\[4pt]
+p_X(x_i)&=\sum_jp(x_i,y_j)&&\why{row sum}\\
+p_Y(y_j)&=\sum_ip(x_i,y_j)&&\why{column sum}\\[4pt]
+p(x,y)&=p_X(x)\,P(Y=y\mid X=x)&&\why{channel questions}\\[4pt]
+E[g(X,Y)]&=\sum_i\sum_jg(x_i,y_j)\,p(x_i,y_j)
+\end{aligned}$$
+<ul>
+  <li>Independent ⇔ <b>every</b> cell equals (row total) × (column total).</li>
+  <li>Without replacement (hypergeometric): $p(x,y)=\dfrac{\binom{R}{x}\binom{W}{y}\binom{B}{n-x-y}}{\binom{N}{n}}$.</li>
+</ul></div>
+
+<div class="box recipe"><span class="bt">How to solve</span>
+<ol>
+  <li>Fill in the table and write the row and column sums in the margins.</li>
+  <li>Independence: look for one cell that breaks the product rule.</li>
+  <li>The quickest such cell is a <b>zero</b> cell whose row and column totals are both non-zero.</li>
+  <li>$E[X]$ and $E[X^2]$ come from the row totals.</li>
+  <li>$E[Y]$ and $E[Y^2]$ come from the column totals.</li>
+  <li>$E[XY]$: go row by row, (value of $x$) × [Σ (value of $y$) × cell].</li>
+  <li>Then $\Cov$ and ρ as in <a href="#s-mom">§7</a>.</li>
+</ol></div>
+
+<div class="ex"><span class="bt"><span class="tag-pyq">ES June 2026 Q2a</span> Covariance and ρ from a table</span>
+<table class="center"><tr><th>$X\backslash Y$</th><th>−3</th><th>2</th><th>4</th><th>Sum</th></tr><tr><th>1</th><td>0.1</td><td>0.2</td><td>0.2</td><td>0.5</td></tr><tr><th>3</th><td>0.3</td><td>0.1</td><td>0.1</td><td>0.5</td></tr><tr><th>Sum</th><td>0.4</td><td>0.3</td><td>0.3</td><td>1</td></tr></table>
+<p>Find the marginals, $\Cov(X,Y)$ and $\rho$.</p>
+<details class="sol"><summary>Solution</summary>
+<p>Marginals are the margins:</p>
+<ul>
+  <li>$X$: 1 and 3, each with probability 0.5.</li>
+  <li>$Y$: −3, 2, 4 with probabilities 0.4, 0.3, 0.3.</li>
+</ul>
+$$\begin{aligned}
+E[X]&=1(0.5)+3(0.5)\\
+&=2\\[4pt]
+E[Y]&=-3(0.4)+2(0.3)+4(0.3)\\
+&=0.6\\[4pt]
+\text{row }X=1:&\quad1\times[(-3)(0.1)+2(0.2)+4(0.2)]=0.9\\
+\text{row }X=3:&\quad3\times[(-3)(0.3)+2(0.1)+4(0.1)]=-0.9\\
+E[XY]&=0.9-0.9\\
+&=0\\[4pt]
+\Cov&=E[XY]-E[X]E[Y]\\
+&=0-2(0.6)\\
+&=-1.2\\[4pt]
+\sigma_X^2&=5-2^2=1\\
+\sigma_Y^2&=9.6-0.6^2=9.24\\[4pt]
+\rho&=\frac{-1.2}{1\times\sqrt{9.24}}\\
+&=-0.39
+\end{aligned}$$
+<p><span class="warn-i">⚠</span> Here $E[XY]=0$ (orthogonal), but $\Cov\ne0$ (correlated).</p></details></div>
+
+<!-- ============================================================ -->
+<h2 id="s-pdf" data-short="4 · Joint PDF"><span class="num">4</span>Joint PDF: constant, marginals, probabilities</h2>
+<div class="box def"><span class="bt">Formulas</span>
+$$\begin{aligned}
+f_{XY}(x,y)&\ge0\\[4pt]
+\iint f_{XY}\,dx\,dy&=1\\[4pt]
+P\big((X,Y)\in C\big)&=\iint_Cf_{XY}\,dx\,dy\\[4pt]
+f_X(x)&=\int_{-\infty}^{\infty}f_{XY}(x,y)\,dy\\
+f_Y(y)&=\int_{-\infty}^{\infty}f_{XY}(x,y)\,dx
+\end{aligned}$$
+<ul>
+  <li>Uniform on a region: $f=\dfrac{1}{\text{area}}$.</li>
+  <li>Uniform: probability = (area of event) / (total area).</li>
+  <li>Uniform disc of radius $R$: $f_X(x)=\dfrac{2\sqrt{R^2-x^2}}{\pi R^2}$ for $|x|\le R$.</li>
+  <li>Distance $D$ from the centre of that disc: $P(D\le a)=\dfrac{a^2}{R^2}$.</li>
+  <li>Then $f_D(a)=\dfrac{2a}{R^2}$ and $E[D]=\dfrac{2R}{3}$.</li>
+</ul></div>
+
+<div class="box recipe"><span class="bt">How to solve</span>
+<ol>
+  <li><b>Draw the support</b> (where $f\gt0$). Every limit comes from this picture.</li>
+  <li><b>Find $k$:</b> integrate over the support, set the total equal to 1.</li>
+  <li><b>Marginal $f_X(x)$:</b> fix $x$, integrate over $y$ along the vertical strip inside the support.</li>
+  <li>Write the range of $x$ and "0 elsewhere".</li>
+  <li><b>Probability:</b> shade (event) ∩ (support), read the limits (§1), integrate.</li>
+  <li>If the event is a small corner, integrate over the complement and subtract from 1.</li>
+  <li>If $f(x,y)=f(y,x)$, then $P(X\lt Y)=\frac12$ with no integral.</li>
+  <li><b>Check:</b> marginals integrate to 1, and probabilities lie in [0, 1].</li>
+</ol></div>
+
+<div class="plots-row"><div data-plot="ms25Sq1"></div><div data-plot="ms25Sq2"></div></div>
+
+<div class="ex"><span class="bt"><span class="tag-pyq">MS 2025 Q5a</span> Constant, marginals, three probabilities</span>
+<p>$f_{XY}=k(x+y)$ on $0\le x,y\le1$. Find $k$, the marginals, $P(X\lt Y)$, $P(Y\lt X^2)$ and $P(X+Y\gt0.5)$.</p>
+<details class="sol"><summary>Solution</summary>
+<p><b>Constant:</b></p>
+$$\begin{aligned}
+\int_0^1\!\!\int_0^1(x+y)\,dx\,dy&=\frac12+\frac12\\
+&=1\\
+k&=1
+\end{aligned}$$
+<p><b>Marginals:</b></p>
+$$\begin{aligned}
+f_X(x)&=\int_0^1(x+y)\,dy\\
+&=x+\tfrac12,\qquad0\le x\le1\\[4pt]
+f_Y(y)&=y+\tfrac12,\qquad0\le y\le1
+\end{aligned}$$
+<p><b>$P(X\lt Y)$:</b> $f$ is symmetric in $x,y$, so $P(X\lt Y)=P(Y\lt X)=\frac12$.</p>
+<p><b>$P(Y\lt X^2)$:</b> freeze $x$; $y$ runs from 0 up to the parabola $x^2$.</p>
+$$\begin{aligned}
+P(Y\lt X^2)&=\int_0^1\!\int_0^{x^2}(x+y)\,dy\,dx\\
+&=\int_0^1\Big[xy+\frac{y^2}{2}\Big]_0^{x^2}dx\\
+&=\int_0^1\Big(x^3+\frac{x^4}{2}\Big)dx\\
+&=\frac14+\frac1{10}\\
+&=\frac{7}{20}
+\end{aligned}$$
+<p><b>$P(X+Y\gt0.5)$:</b> the complement is the small corner triangle $x+y\le\frac12$.</p>
+$$\begin{aligned}
+P(X+Y\le\tfrac12)&=\int_0^{1/2}\!\int_0^{1/2-x}(x+y)\,dy\,dx\\
+&=\int_0^{1/2}\tfrac12\Big(\tfrac14-x^2\Big)dx\\
+&=\tfrac12\Big(\tfrac18-\tfrac1{24}\Big)\\
+&=\tfrac1{24}\\[4pt]
+P(X+Y\gt\tfrac12)&=1-\tfrac1{24}\\
+&=\tfrac{23}{24}
+\end{aligned}$$</details></div>
+
+<!-- ============================================================ -->
+<h2 id="s-indep" data-short="5 · Independence"><span class="num">5</span>Independence</h2>
+<div class="box def"><span class="bt">Formulas</span>
+$$\begin{aligned}
+F_{XY}(x,y)&=F_X(x)\,F_Y(y)\quad\text{for all }x,y\\
+\iff f_{XY}(x,y)&=f_X(x)\,f_Y(y)\\
+\iff p(x_i,y_j)&=p_X(x_i)\,p_Y(y_j)
+\end{aligned}$$
+<p><b>Consequences</b> of independence:</p>
+<ul>
+  <li>$f_{Y|X}=f_Y$.</li>
+  <li>$E[XY]=E[X]E[Y]$.</li>
+  <li>$\Cov(X,Y)=0$.</li>
+  <li>$\Var(X+Y)=\Var X+\Var Y$.</li>
+  <li>$M_{X+Y}(t)=M_X(t)M_Y(t)$.</li>
+  <li>$P(X\in A,\ Y\in B)=P(X\in A)\,P(Y\in B)$.</li>
+  <li>For independent Exp($\lambda_X$) and Exp($\lambda_Y$): $P(X\lt Y)=\dfrac{\lambda_X}{\lambda_X+\lambda_Y}$.</li>
+</ul></div>
+
+<div class="box recipe"><span class="bt">How to solve</span>
+<ol>
+  <li>Check that $f$ factors: $f(x,y)=g(x)\,h(y)$.</li>
+  <li>Check that the support is a rectangle (a quadrant or the whole plane counts).</li>
+  <li>Both true ⇒ independent. Normalise $g$ and $h$ to get the marginals.</li>
+  <li>Support not a rectangle (a triangle, a disc) ⇒ dependent, whatever the formula looks like.</li>
+  <li>To disprove, one point is enough: find $(x,y)$ with $f_{XY}\ne f_Xf_Y$.</li>
+  <li>Once independent, split every probability into a product.</li>
+</ol>
+<p><span class="warn-i">⚠</span> Uncorrelated does <b>not</b> imply independent (except for jointly Gaussian RVs).</p></div>
+
+<div class="ex"><span class="bt"><span class="tag-pyq">MS 2023 Q5a</span> Factorise, then everything is short</span>
+<p>$f_{XY}=k\,e^{-(u\alpha+g\beta)}$ for $\alpha,\beta\gt0$. Find $k$. Independent? Find $P(X\gt Y)$ for $u=10^{-4}$, $g=1.2\times10^{-4}$.</p>
+<details class="sol"><summary>Solution</summary>
+$$\begin{aligned}
+1&=k\int_0^\infty e^{-u\alpha}d\alpha\cdot\int_0^\infty e^{-g\beta}d\beta\\
+&=k\cdot\frac1u\cdot\frac1g\\
+k&=ug
+\end{aligned}$$
+<p>$f=(ue^{-u\alpha})(ge^{-g\beta})$ on a quadrant ⇒ <b>independent</b>.</p>
+<p>So $X\sim$ Exp($u$) and $Y\sim$ Exp($g$).</p>
+<p>$X\gt Y$: freeze α; β runs from 0 to α.</p>
+$$\begin{aligned}
+P(X\gt Y)&=\int_0^\infty ue^{-u\alpha}\Big[\int_0^\alpha ge^{-g\beta}d\beta\Big]d\alpha\\
+&=\int_0^\infty ue^{-u\alpha}\big(1-e^{-g\alpha}\big)\,d\alpha\\
+&=1-\frac{u}{u+g}\\
+&=\frac{g}{u+g}\\
+&=\frac{1.2}{2.2}\\
+&=0.545
+\end{aligned}$$</details></div>
+
+<!-- ============================================================ -->
+<h2 id="s-cond" data-short="6 · Conditional"><span class="num">6</span>Conditional densities &amp; conditional expectation</h2>
+<div class="box def"><span class="bt">Formulas</span>
+$$\begin{aligned}
+f_{Y|X}(y\mid x)&=\frac{f_{XY}(x,y)}{f_X(x)}\\[4pt]
+f_{X|Y}(x\mid y)&=\frac{f_{XY}(x,y)}{f_Y(y)}\\[4pt]
+P(Y=y_j\mid X=x_i)&=\frac{p(x_i,y_j)}{p_X(x_i)}\\[4pt]
+E[Y\mid X=x]&=\int y\,f_{Y|X}(y\mid x)\,dy\\[4pt]
+f_Y(y)&=\int f_{Y|X}(y\mid x)\,f_X(x)\,dx\\[4pt]
+E[Y]&=E\big[E[Y\mid X]\big]
+\end{aligned}$$
+<p>Jointly Gaussian:</p>
+$$\begin{aligned}
+E[Y\mid X=x]&=\mu_Y+\rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)\\
+\Var(Y\mid X=x)&=\sigma_Y^2(1-\rho^2)
+\end{aligned}$$</div>
+
+<div class="box recipe"><span class="bt">How to solve</span>
+<ol>
+  <li>Find the marginal of the variable you condition on, with its range.</li>
+  <li>Divide the joint by it.</li>
+  <li>Treat the conditioning value as a fixed number; the answer is a function of the other variable.</li>
+  <li>Its range is the strip of the support at that fixed value.</li>
+  <li>Check that it integrates to 1 over the strip.</li>
+  <li>$E[Y\mid X=x]$: integrate $y\cdot f_{Y|X}$ over the strip.</li>
+</ol></div>
+
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-m">Practice 2</span> Conditional PDF and conditional mean (no PYQ yet)</span>
+<p>$f_{XY}=c\,x$ on $0\lt x\lt y\lt1$. Find $c$, $f_Y$, $f_{X|Y}$ and $E[X\mid Y=y]$.</p>
+<details class="sol"><summary>Solution</summary>
+<p>Support: the triangle above the diagonal. Freeze $y$; $x$ runs from 0 to $y$.</p>
+$$\begin{aligned}
+1&=\int_0^1\!\int_0^ycx\,dx\,dy\\
+&=\int_0^1\frac{cy^2}{2}\,dy\\
+&=\frac c6\\
+c&=6\\[4pt]
+f_Y(y)&=\int_0^y6x\,dx\\
+&=3y^2,\qquad0\lt y\lt1\\[4pt]
+f_{X|Y}(x\mid y)&=\frac{6x}{3y^2}\\
+&=\frac{2x}{y^2},\qquad0\lt x\lt y\\[4pt]
+E[X\mid Y=y]&=\int_0^yx\cdot\frac{2x}{y^2}\,dx\\
+&=\frac{2}{y^2}\cdot\frac{y^3}{3}\\
+&=\frac{2y}{3}
+\end{aligned}$$</details></div>
+
+<!-- ============================================================ -->
+<h2 id="s-mom" data-short="7 · Covariance & ρ"><span class="num">7</span>Joint moments: correlation, covariance, ρ</h2>
+<div class="box def"><span class="bt">Formulas</span>
+$$\begin{aligned}
+E[g(X,Y)]&=\iint g(x,y)\,f_{XY}(x,y)\,dx\,dy\\[4pt]
+E[aX+bY]&=aE[X]+bE[Y]\\[4pt]
+R_{XY}&=E[XY]&&\why{correlation}\\[4pt]
+\Cov(X,Y)&=E\big[(X-m_X)(Y-m_Y)\big]\\
+&=E[XY]-m_Xm_Y\\[4pt]
+\rho&=\frac{\Cov(X,Y)}{\sigma_X\sigma_Y}\\[4pt]
+-1&\le\rho\le1\\[4pt]
+\Var(aX+bY)&=a^2\sigma_X^2+b^2\sigma_Y^2+2ab\Cov(X,Y)\\[4pt]
+\Cov(aX+b,\ cY+d)&=ac\Cov(X,Y)\\[4pt]
+\Cov(aX+bY,\ cX+dY)&=ac\,\sigma_X^2+bd\,\sigma_Y^2+(ad+bc)\Cov(X,Y)
+\end{aligned}$$
+<ul>
+  <li><b>Orthogonal:</b> $E[XY]=0$.</li>
+  <li><b>Uncorrelated:</b> $\Cov=0$, i.e. $E[XY]=E[X]E[Y]$.</li>
+  <li>Independent ⇒ uncorrelated. The converse is false.</li>
+  <li>$\rho=\pm1$ ⇔ $Y=aX+b$ exactly (sign of $a$).</li>
+  <li>ρ measures only <em>linear</em> dependence.</li>
+  <li>Sample mean of $n$ iid: $E[M_n]=\mu$ and $\Var M_n=\sigma^2/n$.</li>
+</ul></div>
+
+<div class="box recipe"><span class="bt">How to solve: the five numbers</span>
+<ol>
+  <li>$E[X]$ and $E[X^2]$ from the marginal $f_X$ (single integrals).</li>
+  <li>$E[Y]$ and $E[Y^2]$ from the marginal $f_Y$.</li>
+  <li>$E[XY]$ from the <b>joint</b> $f$: the only double integral.</li>
+  <li>$\sigma_X^2=E[X^2]-E[X]^2$ and $\sigma_Y^2=E[Y^2]-E[Y]^2$.</li>
+  <li>$\Cov=E[XY]-E[X]E[Y]$.</li>
+  <li>$\rho=\Cov/(\sigma_X\sigma_Y)$.</li>
+  <li><b>Shortcut:</b> if $f$ is even in $x$ (depends on $x^2$ only), then $E[X]=E[XY]=0$ ⇒ uncorrelated.</li>
+  <li><b>Check:</b> variances &gt; 0, $|\rho|\le1$, and the sign of ρ matches the tilt of the support.</li>
+</ol></div>
+
+<div data-plot="triSupport"></div>
+
+<div class="ex"><span class="bt"><span class="tag-pyq">ES July 2024 Q2a</span> Covariance on a triangle</span>
+<p>$f_{XY}=2$ for $x,y\gt0$, $x+y\le1$. Find $\Cov(X,Y)$.</p>
+<details class="sol"><summary>Solution</summary>
+<p>Freeze $x$; $y$ runs from 0 to $1-x$.</p>
+$$\begin{aligned}
+f_X(x)&=\int_0^{1-x}2\,dy\\
+&=2(1-x),\qquad0\lt x\lt1\\[4pt]
+E[X]&=\int_0^1x\cdot2(1-x)\,dx\\
+&=\frac13\\
+&=E[Y]&&\why{symmetry}\\[4pt]
+E[XY]&=\int_0^1\!\int_0^{1-x}2xy\,dy\,dx\\
+&=\int_0^1x(1-x)^2\,dx\\
+&=\frac12-\frac23+\frac14\\
+&=\frac1{12}\\[4pt]
+\Cov&=\frac1{12}-\frac13\cdot\frac13\\
+&=-\frac1{36}
+\end{aligned}$$
+<p>Negative: a large $X$ leaves little room for $Y$.</p>
+<p>(Further: $\sigma_X^2=\frac16-\frac19=\frac1{18}$, so $\rho=-\frac12$.)</p></details></div>
+
+<!-- ============================================================ -->
+<h2 id="s-gauss" data-short="8 · Jointly Gaussian"><span class="num">8</span>Jointly Gaussian random variables</h2>
+<div class="box def"><span class="bt">Formulas</span>
+<p>With $z_1=\dfrac{x-\mu_1}{\sigma_1}$ and $z_2=\dfrac{y-\mu_2}{\sigma_2}$:</p>
+$$\begin{aligned}
+f_{XY}(x,y)&=\frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}\exp\Big\{-\frac{q}{2}\Big\}\\[4pt]
+q&=\frac{z_1^2-2\rho z_1z_2+z_2^2}{1-\rho^2}
+\end{aligned}$$
+<p>Vector form:</p>
+$$f(\mathbf x)=\frac{1}{(2\pi)^{N/2}|\mathbf K|^{1/2}}\exp\Big\{-\tfrac12(\mathbf x-\boldsymbol\mu)^T\mathbf K^{-1}(\mathbf x-\boldsymbol\mu)\Big\}$$
+<ul>
+  <li>Marginals: $X\sim N(\mu_1,\sigma_1^2)$ and $Y\sim N(\mu_2,\sigma_2^2)$.</li>
+  <li>ρ = 0 ⇔ independent (only for jointly Gaussian).</li>
+  <li>Any linear combination is Gaussian.</li>
+</ul>
+$$\begin{aligned}
+W&=aX+bY\\
+\mu_W&=a\mu_1+b\mu_2\\
+\sigma_W^2&=a^2\sigma_1^2+b^2\sigma_2^2+2ab\,\Cov(X,Y)\\[4pt]
+\mathbf V&=A\mathbf X\\
+\boldsymbol\mu_V&=A\boldsymbol\mu_X\\
+\mathbf K_V&=A\mathbf K_XA^T\\[4pt]
+P(W\gt c)&=Q\Big(\frac{c-\mu_W}{\sigma_W}\Big)
+\end{aligned}$$</div>
+
+<div class="box recipe"><span class="bt">How to solve</span>
+<ol>
+  <li>Write the five parameters $\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho$.</li>
+  <li>Get $\Cov=\rho\sigma_1\sigma_2$, or $\Cov=E[XY]-\mu_1\mu_2$ if $E[XY]$ is given.</li>
+  <li>For a combination $W$: find $\mu_W$ and $\sigma_W^2$, then write $N(\mu_W,\sigma_W^2)$.</li>
+  <li>For a probability: standardise and use $Q$ or Φ.</li>
+  <li>"Are $W,V$ uncorrelated / independent?": expand $\Cov(W,V)$ like brackets.</li>
+  <li>"Given $X=x$": use the conditional mean and variance from §6.</li>
+  <li>Never integrate the bivariate PDF in a numerical question.</li>
+</ol></div>
+
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q3b</span> PDF of a sum; are two combinations correlated?</span>
+<p>$m_X=1$, $m_Y=2$, $\sigma_X^2=1$, $\sigma_Y^2=4$, $E[XY]=3$. $W=X+Y$, $V=2X-3Y$. Find $f_W$. Are $W,V$ uncorrelated?</p>
+<details class="sol"><summary>Solution</summary>
+$$\begin{aligned}
+\Cov(X,Y)&=E[XY]-m_Xm_Y\\
+&=3-2\\
+&=1\\[4pt]
+m_W&=1+2\\
+&=3\\[4pt]
+\sigma_W^2&=1+4+2(1)\\
+&=7\\[4pt]
+f_W(w)&=\frac{1}{\sqrt{14\pi}}\exp\Big\{-\frac{(w-3)^2}{14}\Big\}\\[4pt]
+\Cov(W,V)&=2\Var X-3\Cov(X,Y)+2\Cov(X,Y)-3\Var Y\\
+&=2-3+2-12\\
+&=-11
+\end{aligned}$$
+<p>$-11\ne0$, so $W$ and $V$ are <b>correlated</b> (hence not independent).</p></details></div>
+
+<!-- ============================================================ -->
+<h2 id="s-mgf" data-short="9 · Joint MGF & sums"><span class="num">9</span>Joint MGF &amp; sums of independent RVs</h2>
+<div class="box def"><span class="bt">Formulas</span>
+$$\begin{aligned}
+M_{XY}(t_1,t_2)&=E\big[e^{t_1X+t_2Y}\big]\\[4pt]
+E[X^iY^j]&=\frac{\partial^{i+j}M_{XY}}{\partial t_1^i\,\partial t_2^j}\Big|_{t_1=t_2=0}\\[4pt]
+\text{independent}&\iff M_{XY}(t_1,t_2)=M_X(t_1)\,M_Y(t_2)\\[4pt]
+M_{X+Y}(t)&=M_X(t)\,M_Y(t)&&\why{independent}\\[4pt]
+\text{Gaussian: }M(\mathbf t)&=\exp\Big\{\boldsymbol\mu^T\mathbf t+\tfrac12\mathbf t^T\mathbf K\mathbf t\Big\}
+\end{aligned}$$
+<p>Sums of independent RVs:</p>
+<ul>
+  <li>$N(\mu_1,\sigma_1^2)+N(\mu_2,\sigma_2^2)=N(\mu_1+\mu_2,\ \sigma_1^2+\sigma_2^2)$.</li>
+  <li>Poisson($\lambda_1$) + Poisson($\lambda_2$) = Poisson($\lambda_1+\lambda_2$).</li>
+  <li>Bin($n,p$) + Bin($m,p$) = Bin($n+m,p$) (same $p$).</li>
+  <li>Sum of $n$ iid Exp(λ) = Erlang($n$, λ).</li>
+</ul></div>
+
+<div class="box recipe"><span class="bt">How to solve "distribution of a sum"</span>
+<ol>
+  <li>Write the MGF of each term.</li>
+  <li>Multiply them (independence).</li>
+  <li>Recognise the product as a known MGF.</li>
+</ol></div>
+
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-e">Model</span> Sum of independent Poissons</span>
+<details class="sol"><summary>Solution</summary>
+$$\begin{aligned}
+M_X(t)&=e^{\lambda_1(e^t-1)}\\
+M_Y(t)&=e^{\lambda_2(e^t-1)}\\[4pt]
+M_{X+Y}(t)&=M_X(t)\,M_Y(t)\\
+&=e^{(\lambda_1+\lambda_2)(e^t-1)}
+\end{aligned}$$
+<p>This is the Poisson($\lambda_1+\lambda_2$) MGF.</p></details></div>
+
+<!-- ============================================================ -->
+<h2 id="s-gx" data-short="10 · Y = g(X)"><span class="num">10</span>Functions of one RV: $Y=g(X)$</h2>
+<div class="box def"><span class="bt">Formulas</span>
+<p><b>CDF method</b> (always works):</p>
+$$\begin{aligned}
+F_Y(y)&=P\big(g(X)\le y\big)\\
+f_Y(y)&=\frac{d}{dy}F_Y(y)
+\end{aligned}$$
+<p><b>Root formula</b> (roots $x_k$ of $g(x)=y$):</p>
+$$\begin{aligned}
+f_Y(y)&=\sum_k\frac{f_X(x_k)}{|g'(x_k)|}\\[4pt]
+\text{one root: }f_Y(y)&=f_X(x)\,\Big|\frac{dx}{dy}\Big|
+\end{aligned}$$
+<p><b>Standard cases:</b></p>
+$$\begin{aligned}
+Y=aX+b:&\quad f_Y(y)=\frac{1}{|a|}f_X\Big(\frac{y-b}{a}\Big)\\[4pt]
+Y=X^2:&\quad f_Y(y)=\frac{1}{2\sqrt y}\Big[f_X(\sqrt y)+f_X(-\sqrt y)\Big],\ \ y\gt0\\[4pt]
+Y=|X|:&\quad f_Y(y)=f_X(y)+f_X(-y),\ \ y\gt0\\[4pt]
+Y=1/X:&\quad f_Y(y)=\frac{1}{y^2}f_X\Big(\frac1y\Big)\\[4pt]
+Y=e^X:&\quad F_Y(y)=F_X(\ln y),\ \ y\gt0
+\end{aligned}$$
+<p><b>Circuits</b> (lecturer):</p>
+<ul>
+  <li>Half-wave rectifier $Y=\max(X,0)$: $f_Y=F_X(0)\,\delta(y)+f_X(y)\,u(y)$.</li>
+  <li>Limiter at ±c: impulse $F_X(-c)$ at $-c$.</li>
+  <li>Limiter at ±c: impulse $1-F_X(c)$ at $+c$.</li>
+  <li>Limiter at ±c: $f_Y=f_X$ in between.</li>
+  <li>Dead zone (output 0 for $|X|\le c$): impulse $P(|X|\le c)$ at 0.</li>
+  <li>Quantizer: purely discrete, $P(Y=\text{level})=P(X\in\text{its step interval})$.</li>
+  <li>A <b>flat</b> piece of $g$ ⇒ an impulse in $f_Y$ (a jump in $F_Y$).</li>
+  <li>A <b>jump</b> in $g$ ⇒ a gap in the range of $Y$ ($F_Y$ flat there).</li>
+</ul>
+<p><b>Probability integral transform:</b></p>
+<ul>
+  <li>$F_X(X)\sim U(0,1)$.</li>
+  <li>$F_X^{-1}(U)$ has CDF $F_X$.</li>
+  <li>Example: $-\frac1\lambda\ln U\sim$ Exp(λ).</li>
+</ul>
+<p><b>Moments without $f_Y$:</b></p>
+$$E[g(X)]=\int g(x)\,f_X(x)\,dx$$</div>
+
+<div class="box recipe"><span class="bt">How to solve</span>
+<ol>
+  <li><b>Sketch $g$</b> over the support of $X$.</li>
+  <li><b>Range of $Y$:</b> the heights the curve reaches. A decreasing $g$ swaps the endpoints.</li>
+  <li>Draw a horizontal line at height $y$.</li>
+  <li>$\{Y\le y\}$ = the $x$-intervals where the curve is on or below that line.</li>
+  <li>$F_Y(y)$ = probability of those intervals.</li>
+  <li>If the number of intervals (roots) changes with $y$, split into ranges of $y$.</li>
+  <li>Differentiate for $f_Y$.</li>
+  <li>Add an impulse for every flat piece of $g$.</li>
+  <li><b>Check:</b> area under $f_Y$ + impulse weights = 1.</li>
+</ol></div>
+
+<div class="ex"><span class="bt"><span class="tag-pyq">MS 2025 Q4a</span> Monotone $g$ (one root)</span>
+<p>$X\sim U(-5,15)$, $Y=e^{-X/5}$. Find $f_Y$ and $E[Y]$.</p>
+<details class="sol"><summary>Solution</summary>
+<p>$g$ is decreasing, so the endpoints swap:</p>
+$$\begin{aligned}
+x=-5&\mapsto y=e\\
+x=15&\mapsto y=e^{-3}
+\end{aligned}$$
+<p>Invert and differentiate:</p>
+$$\begin{aligned}
+x&=-5\ln y\\
+\Big|\frac{dx}{dy}\Big|&=\frac5y
+\end{aligned}$$
+<p>PDF, with $f_X=\frac1{20}$:</p>
+$$\begin{aligned}
+f_Y(y)&=\frac{1}{20}\cdot\frac5y\\
+&=\frac{1}{4y},\qquad e^{-3}\lt y\lt e
+\end{aligned}$$
+<p>Mean:</p>
+$$\begin{aligned}
+E[Y]&=\int_{e^{-3}}^{e}y\cdot\frac{1}{4y}\,dy\\
+&=\frac{e-e^{-3}}{4}\\
+&=0.667
+\end{aligned}$$
+<p>(Similarly $E[Y^2]=\frac{e^2-e^{-6}}{8}=0.923$.)</p></details></div>
+
+<div data-plot="sqD"></div>
+
+<div class="ex"><span class="bt"><span class="tag-pyq">ES Nov–Dec 2024 Q3b</span> $Y=X^2$ with a lopsided support (roots change)</span>
+<p>$X\sim U(-1,2)$, $Y=X^2$. Find and sketch $f_Y$.</p>
+<details class="sol"><summary>Solution</summary>
+<p>$f_X=\frac13$ on $(-1,2)$.</p>
+<p>Range of $Y$: $[0,4)$.</p>
+<p>The root $-\sqrt y$ is inside $(-1,2)$ only while $y\lt1$, so split at $y=1$.</p>
+<p><b>0 &lt; y &lt; 1</b> (two roots):</p>
+$$\begin{aligned}
+f_Y(y)&=\frac{1}{2\sqrt y}\Big[\tfrac13+\tfrac13\Big]\\
+&=\frac{1}{3\sqrt y}
+\end{aligned}$$
+<p><b>1 &lt; y &lt; 4</b> (one root):</p>
+$$\begin{aligned}
+f_Y(y)&=\frac{1}{2\sqrt y}\Big[\tfrac13+0\Big]\\
+&=\frac{1}{6\sqrt y}
+\end{aligned}$$
+<p>Otherwise $f_Y=0$.</p>
+<p>Check with the CDF:</p>
+$$\begin{aligned}
+F_Y(y)&=\frac{2\sqrt y}{3},\qquad0\le y\lt1\\
+F_Y(y)&=\frac{\sqrt y+1}{3},\qquad1\le y\lt4\\
+F_Y(4)&=1\ ✓
+\end{aligned}$$</details></div>
+
+<!-- ============================================================ -->
+<h2 id="s-gxy" data-short="11 · Z = g(X, Y)"><span class="num">11</span>Functions of two RVs: sum, difference, product, max, min</h2>
+<div class="box def"><span class="bt">Formulas</span>
+<p><b>General (CDF method):</b></p>
+$$F_Z(z)=\iint_{g(x,y)\le z}f_{XY}(x,y)\,dx\,dy$$
+<p><b>Sum, difference, product, quotient:</b></p>
+$$\begin{aligned}
+Z=X+Y:&\quad f_Z(z)=\int f_{XY}(z-y,\ y)\,dy\\
+&\quad\phantom{f_Z(z)}=\int f_X(z-y)\,f_Y(y)\,dy&&\why{independent: convolution}\\[4pt]
+Z=X-Y:&\quad f_Z(z)=\int f_X(z+y)\,f_Y(y)\,dy\\[4pt]
+Z=XY:&\quad f_Z(z)=\int\frac{1}{|x|}\,f_{XY}\Big(x,\frac zx\Big)\,dx\\[4pt]
+Z=X/Y:&\quad f_Z(z)=\int|y|\,f_{XY}(zy,\ y)\,dy
+\end{aligned}$$
+<p><b>Max and min:</b></p>
+$$\begin{aligned}
+F_{\max}(z)&=F_{XY}(z,z)\\
+&=F_X(z)F_Y(z)&&\why{independent}\\[4pt]
+f_{\max}(z)&=f_X(z)F_Y(z)+F_X(z)f_Y(z)\\[4pt]
+F_{\min}(w)&=F_X(w)+F_Y(w)-F_{XY}(w,w)\\
+&=1-[1-F_X(w)][1-F_Y(w)]&&\why{independent}\\[4pt]
+f_{\min}(w)&=f_X(w)[1-F_Y(w)]+f_Y(w)[1-F_X(w)]
+\end{aligned}$$
+<p><b>Standard results:</b></p>
+<ul>
+  <li>$U(0,1)+U(0,1)$: triangle, $f_Z=z$ on (0,1) and $2-z$ on (1,2).</li>
+  <li>Exp(λ) + Exp(λ): $f_Z=\lambda^2ze^{-\lambda z}$, $z\gt0$.</li>
+  <li>$\min$(Exp(λ), Exp(μ)) = Exp(λ + μ).</li>
+  <li>Max of $n$ iid: $F_Z=F^n$.</li>
+  <li>Min of $n$ iid: $1-F_Z=(1-F)^n$.</li>
+  <li>$X-Y$, iid Exp(1): Laplace $\frac12e^{-|z|}$.</li>
+  <li>$XY$, iid $U(0,1)$: $f_Z=-\ln z$, $0\lt z\lt1$.</li>
+  <li>iid $N(0,\sigma^2)$: $X^2+Y^2\sim$ Exp with mean $2\sigma^2$.</li>
+  <li>iid $N(0,\sigma^2)$: $R=\sqrt{X^2+Y^2}$ is Rayleigh, $f_R=\dfrac{r}{\sigma^2}e^{-r^2/2\sigma^2}$, $r\ge0$.</li>
+  <li>The phase $\tan^{-1}(Y/X)$ is uniform and independent of $R$.</li>
+</ul></div>
+
+<div class="box recipe"><span class="bt">How to solve</span>
+<p><b>Convolution (sum or difference):</b></p>
+<ol>
+  <li>Write where each factor is non-zero, as a condition on the integration variable $y$.</li>
+  <li>The integral runs over the overlap of those conditions.</li>
+  <li>The overlap changes with $z$: find the $z$-values where the ends cross.</li>
+  <li>Those values split $z$ into cases; integrate in each case.</li>
+  <li>For a difference, the cases are usually $z\ge0$ and $z\lt0$.</li>
+  <li>Check: total area 1; support from (min + min) to (max + max).</li>
+</ol>
+<p><b>Max / min:</b></p>
+<ol>
+  <li>Use the event that is a single region.</li>
+  <li>max ≤ z ⇔ <b>both</b> ≤ z.</li>
+  <li>min &gt; w ⇔ <b>both</b> &gt; w.</li>
+  <li>Multiply (if independent), then differentiate.</li>
+</ol>
+<p><b>Product or quotient:</b> CDF method on the region under the curve $xy=z$ (gallery ⑥), or the formula.</p></div>
+
+<div data-plot="laplace"></div>
+
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2025 Q3c</span> Difference of iid exponentials</span>
+<p>$X,Y$ iid with $f(x)=e^{-x}u(x)$. Find the PDF of $Z=X-Y$.</p>
+<details class="sol"><summary>Solution</summary>
+<p>Integrand: $f_X(z+y)f_Y(y)=e^{-(z+y)}e^{-y}=e^{-z-2y}$.</p>
+<p>It is non-zero when $y\gt0$ <b>and</b> $z+y\gt0$.</p>
+<p><b>Case $z\ge0$:</b> $z+y\gt0$ holds for every $y\gt0$.</p>
+$$\begin{aligned}
+f_Z(z)&=\int_0^\infty e^{-z-2y}\,dy\\
+&=e^{-z}\cdot\tfrac12\\
+&=\tfrac12e^{-z}
+\end{aligned}$$
+<p><b>Case $z\lt0$:</b> need $y\gt-z$.</p>
+$$\begin{aligned}
+f_Z(z)&=\int_{-z}^\infty e^{-z-2y}\,dy\\
+&=e^{-z}\cdot\tfrac12e^{2z}\\
+&=\tfrac12e^{z}
+\end{aligned}$$
+<p>Together:</p>
+$$f_Z(z)=\tfrac12e^{-|z|},\qquad-\infty\lt z\lt\infty\quad\text{(Laplace)}$$
+<p>(Part 2, $R=XY$: $f_R(r)=\int_0^\infty\frac1x\,e^{-x-r/x}\,dx$, $r\gt0$, has no elementary closed form. Leave it as the integral.)</p></details></div>
+
+<div class="ex"><span class="bt"><span class="tag-pyq">ES 2021 Q3b</span> Minimum of two RVs</span>
+<p>$W=\min(X,Y)$. Find $F_W$ in general, and $f_W$ for independent Exp(λ), Exp(μ).</p>
+<details class="sol"><summary>Solution</summary>
+<p>"min &gt; w" means "both &gt; w":</p>
+$$\begin{aligned}
+F_W(w)&=1-P(X\gt w,\ Y\gt w)\\
+&=1-\big[1-F_X(w)-F_Y(w)+F_{XY}(w,w)\big]\\
+&=F_X(w)+F_Y(w)-F_{XY}(w,w)
+\end{aligned}$$
+<p>Independent exponentials:</p>
+$$\begin{aligned}
+F_W(w)&=1-e^{-\lambda w}e^{-\mu w}\\
+&=1-e^{-(\lambda+\mu)w},\qquad w\ge0\\[4pt]
+f_W(w)&=(\lambda+\mu)\,e^{-(\lambda+\mu)w}
+\end{aligned}$$
+<p>So $W\sim$ Exp(λ + μ).</p></details></div>
+
+<!-- ============================================================ -->
+<h2 id="s-clt" data-short="12 · LLN & CLT"><span class="num">12</span>Law of large numbers &amp; central limit theorem</h2>
+<div class="box def"><span class="bt">Formulas</span>
+<p>$X_1,\dots,X_n$ iid with mean μ and variance σ²:</p>
+$$\begin{aligned}
+S_n&=X_1+\cdots+X_n\\
+M_n&=\frac{S_n}{n}\\[4pt]
+E[S_n]&=n\mu\\
+\Var S_n&=n\sigma^2\\[4pt]
+E[M_n]&=\mu\\
+\Var M_n&=\frac{\sigma^2}{n}\\[4pt]
+P(|M_n-\mu|\ge\epsilon)&\le\frac{\sigma^2}{n\epsilon^2}&&\why{weak LLN, by Chebyshev}\\[4pt]
+Z_n&=\frac{S_n-n\mu}{\sigma\sqrt n}\ \to\ N(0,1)&&\why{CLT}\\[4pt]
+S_n&\approx N(n\mu,\ n\sigma^2)\\
+M_n&\approx N\Big(\mu,\ \frac{\sigma^2}{n}\Big)
+\end{aligned}$$
+<ul>
+  <li>Binomial($n,p$) ≈ $N(np,\ npq)$.</li>
+  <li>Poisson(λ), large λ ≈ $N(\lambda,\lambda)$.</li>
+  <li>Integer-valued sums: continuity correction, $P(S\gt120)\approx P(S\gt120.5)$.</li>
+</ul></div>
+
+<div class="box recipe"><span class="bt">How to solve a CLT numerical</span>
+<ol>
+  <li>Find μ and σ² of <b>one</b> term.</li>
+  <li>Scale: the sum has mean $n\mu$ and variance $n\sigma^2$.</li>
+  <li>Standardise: $z=\dfrac{\text{value}-n\mu}{\sigma\sqrt n}$.</li>
+  <li>Read $Q(z)$ or $\Phi(z)$.</li>
+</ol>
+<p><b>Proof skeleton</b> (5 lines for "state and prove"):</p>
+<ol>
+  <li>Standardise: $Y_i=(X_i-\mu)/\sigma$, so $Z_n=\frac1{\sqrt n}\sum Y_i$.</li>
+  <li>Taylor: $M_Y(t)=1+\frac{t^2}{2}+o(t^2)$, since $E[Y]=0$ and $E[Y^2]=1$.</li>
+  <li>Independence: $M_{Z_n}(t)=\big[M_Y(t/\sqrt n)\big]^n=\big[1+\frac{t^2}{2n}+o(\frac1n)\big]^n$.</li>
+  <li>Limit: $\to e^{t^2/2}$, using $(1+\frac an)^n\to e^a$.</li>
+  <li>$e^{t^2/2}$ is the MGF of $N(0,1)$, so $Z_n\to N(0,1)$. ∎</li>
+</ol></div>
+
+<div class="ex"><span class="bt"><span class="tag-lvl lvl-e">Practice 14</span> CLT numerical</span>
+<p>100 independent Poisson(1) counts. Approximate $P(S\gt120)$.</p>
+<details class="sol"><summary>Solution</summary>
+$$\begin{aligned}
+\mu&=1\\
+\sigma^2&=1\\[4pt]
+E[S]&=100\\
+\Var S&=100\\
+\sigma_S&=10\\[4pt]
+P(S\gt120)&\approx Q\Big(\frac{120-100}{10}\Big)\\
+&=Q(2)\\
+&=0.0228
+\end{aligned}$$
+<p>With the continuity correction: $Q(2.05)=0.0202$.</p></details></div>
+
+<!-- ============================================================ -->
+<h2 id="s-traps" data-short="13 · Traps"><span class="num">13</span>Traps to avoid</h2>
+<ul>
+  <li><span class="warn-i">⚠</span> Ignoring the support when setting limits. Always draw it first.</li>
+  <li><span class="warn-i">⚠</span> Forgetting "0 elsewhere" and the range when writing a marginal.</li>
+  <li><span class="warn-i">⚠</span> Calling $f$ independent because it factors, when the support is a triangle.</li>
+  <li><span class="warn-i">⚠</span> Uncorrelated ≠ independent (e.g. $Y=X^2$ with symmetric $X$).</li>
+  <li><span class="warn-i">⚠</span> Orthogonal ($E[XY]=0$) ≠ uncorrelated ($\Cov=0$), unless a mean is 0.</li>
+  <li><span class="warn-i">⚠</span> Given $E[XY]$? Convert to $\Cov$ before using variance formulas.</li>
+  <li><span class="warn-i">⚠</span> $\Var(X-Y)=\Var X+\Var Y-2\Cov$: the variances still <b>add</b>.</li>
+  <li><span class="warn-i">⚠</span> In $f_Y=f_X/|g'|$, evaluate everything at the root, then write it in terms of $y$.</li>
+  <li><span class="warn-i">⚠</span> Missing a root when the support of $X$ is not symmetric.</li>
+  <li><span class="warn-i">⚠</span> Forgetting the impulse from a flat piece of $g$.</li>
+  <li><span class="warn-i">⚠</span> Convolution limits: the answer usually has cases in $z$.</li>
+  <li><span class="warn-i">⚠</span> A PDF in the paper that doesn't integrate to 1 (MS 2024 Q4a): say so, correct it, continue.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s-pyq" data-short="14 · Every PYQ answer"><span class="num">14</span>Every Unit 3 past-paper question: final answers</h2>
+<p class="muted small">MS = mid-sem, ES = end-sem. Each "Full" link opens the step-by-step solution on the Unit 3 page.</p>
+<table>
+<tr><th>Paper</th><th>Question</th><th>Answer</th><th>Full</th></tr>
+
+<tr><td>MS 2021 Q2a</td><td>binary channel<br>$P(X=0)=0.5$<br>errors 0.1, 0.2</td><td>joint: 0.45, 0.05, 0.10, 0.40<br>$P_Y(0)=0.55$<br>$P_Y(1)=0.45$</td><td><a href="Unit3.html#pyqA">A</a></td></tr>
+<tr><td>ES 2021 Q3a</td><td>urn 2R 3W 4B, draw 3<br>$X$ = red, $Y$ = white</td><td>$p=\binom2x\binom3y\binom4{3-x-y}/84$<br>$P_X$: 35, 42, 7 (/84)<br>$P_Y$: 20, 45, 18, 1 (/84)<br>dependent ($p(2,2)=0$)</td><td><a href="Unit3.html#pyqA">A</a></td></tr>
+<tr><td>ES June 2026 Q2a</td><td>2×3 table: Cov, ρ</td><td>$E[X]=2$, $E[Y]=0.6$<br>$E[XY]=0$<br>$\Cov=-1.2$<br>$\rho=-0.39$</td><td><a href="Unit3.html#pyqA">A</a></td></tr>
+<tr><td>MS 2024 Q5a</td><td>mass ⅓ at (0,1), (1,0), (2,1)</td><td>dependent<br>uncorrelated ($\Cov=0$)</td><td><a href="Unit3.html#pyqA">A</a></td></tr>
+<tr><td>ES June 2026 Q3b</td><td>$X=\pm1,\pm2$, $Y=X^2$</td><td>$P(Y=1)=P(Y=4)=\frac12$<br>$\rho=0$ (yet dependent)</td><td><a href="Unit3.html#pyqA">A</a></td></tr>
+
+<tr><td>MS 2021 Q5a</td><td>joint CDF, uniform square</td><td>0, $xy$, $x$, $y$, 1 by zone</td><td><a href="Unit3.html#pyqB">B</a></td></tr>
+<tr><td>ES 2022 Q3a</td><td>$F=(1-e^{-ax})(1-e^{-by})$</td><td>Exp($a$), Exp($b$), independent<br>$F(1,1)=(1-e^{-a})(1-e^{-b})$<br>$P(X\le1)=1-e^{-a}$<br>$P(Y\gt1)=e^{-b}$<br>$P(X\gt x,Y\gt y)=e^{-ax}e^{-by}$</td><td><a href="Unit3.html#pyqB">B</a></td></tr>
+<tr><td>ES 2022 Q3b</td><td>$Y=h(X)$, $h$ increasing</td><td>$F_{XY}(\alpha,\beta)=F_X\big(\min\{\alpha,h^{-1}(\beta)\}\big)$</td><td><a href="Unit3.html#pyqB">B</a></td></tr>
+<tr><td>MS 2025 Q4b</td><td>$P(|Y|\gt\alpha,|X|\gt\beta)$ via $F$</td><td>1 − (two strips) + (central rectangle)</td><td><a href="Unit3.html#pyqB">B</a></td></tr>
+<tr><td>MS 2024 Q4b</td><td>properties of joint CDF, PDF, PMF</td><td>see the lists in <a href="#s-cdf">§2</a>, <a href="#s-pdf">§4</a>, <a href="#s-pmf">§3</a></td><td><a href="Unit3.html#pyqB">B</a></td></tr>
+<tr><td>MS 2024 Q1b</td><td>regions A, B, C</td><td>A: half-plane below $x+y=10$<br>B: plane minus $\{x\gt5,y\gt5\}$<br>C: disc of radius 10</td><td><a href="Unit3.html#pyqB">B</a></td></tr>
+
+<tr><td>MS 2021 Q4a</td><td>uniform disc radius $R$</td><td>$k=\frac{1}{\pi R^2}$<br>$f_X=\frac{2\sqrt{R^2-x^2}}{\pi R^2}$, $|x|\le R$</td><td><a href="Unit3.html#pyqC">C</a></td></tr>
+<tr><td>ES Nov–Dec 2024 Q3a</td><td>distance $D$ in the disc</td><td>$P(D\le a)=\frac{a^2}{R^2}$<br>$E[D]=\frac{2R}{3}$</td><td><a href="Unit3.html#pyqC">C</a></td></tr>
+<tr><td>MS 2023 Q5a</td><td>$ke^{-(u\alpha+g\beta)}$</td><td>$k=ug$, independent<br>$P(X\gt Y)=\frac{g}{u+g}=0.545$<br>$P(X\gt1)=e^{-10^{-4}}\approx0.9999$</td><td><a href="Unit3.html#pyqC">C</a></td></tr>
+<tr><td>MS 2024 Q4a</td><td>$2e^{-x}e^{-y}$ (misprint; read as $2e^{-x}e^{-2y}$)</td><td>$P(X\gt1,Y\lt1)=0.318$<br>$P(X\lt Y)=\frac13$<br>$P(X\lt a)=1-e^{-a}$<br>$f_X=e^{-x}$</td><td><a href="Unit3.html#pyqC">C</a></td></tr>
+<tr><td>MS 2025 Q5a</td><td>$k(x+y)$ on the unit square</td><td>$k=1$<br>$f_X=x+\frac12$<br>$P(X\lt Y)=\frac12$<br>$P(Y\lt X^2)=\frac7{20}$<br>$P(X+Y\gt0.5)=\frac{23}{24}$</td><td><a href="Unit3.html#pyqC">C</a></td></tr>
+<tr><td>ES 2025 Q3a</td><td>$k(x+y/2)^2$ on $(0,2)\times(0,3)$</td><td>$k=\frac2{43}$<br>$E[X]=1.326$, $E[Y]=1.866$<br>$\sigma_X^2=0.252$, $\sigma_Y^2=0.647$<br>$\Cov=-0.0495$<br>$P(X\lt Y)=\frac{91}{129}\approx0.705$</td><td><a href="Unit3.html#pyqC">C</a></td></tr>
+<tr><td>ES June 2026 Q3c</td><td>$\frac14e^{-|x|-|y|}$</td><td>independent (two Laplace)<br>$P(X\le1,Y\le0)=\frac12-\frac1{4e}=0.408$</td><td><a href="Unit3.html#pyqC">C</a></td></tr>
+<tr><td>ES July 2024 Q2c</td><td>explain marginal PDF; independence condition</td><td>$f_X=\int f\,dy$<br>$f_{XY}=f_Xf_Y$ for all $x,y$</td><td><a href="Unit3.html#pyqC">C</a></td></tr>
+
+<tr><td>ES July 2024 Q2a</td><td>$f=2$ on the triangle $x+y\le1$</td><td>$\Cov=-\frac1{36}$<br>($\rho=-\frac12$)</td><td><a href="Unit3.html#pyqD">D</a></td></tr>
+<tr><td>ES July 2024 Q2b<br>MS 2025 Q5b</td><td>explain correlation, covariance, ρ</td><td>definitions in <a href="#s-mom">§7</a></td><td><a href="Unit3.html#pyqD">D</a></td></tr>
+<tr><td>ES 2021 Q3c</td><td>$\frac{x^2+y^2}{4\pi}e^{-(x^2+y^2)/2}$</td><td>uncorrelated (odd symmetry)<br>but dependent</td><td><a href="Unit3.html#pyqD">D</a></td></tr>
+<tr><td>ES June 2026 Q1b</td><td>independent ⇒ three results</td><td>prove $E[XY]=E[X]E[Y]$ first<br>then $\Cov=0$<br>then $\Var(X+Y)$</td><td><a href="Unit3.html#pyqD">D</a></td></tr>
+
+<tr><td>MS 2023 Q5b</td><td>define the joint Gaussian PDF</td><td>formula in <a href="#s-gauss">§8</a></td><td><a href="Unit3.html#pyqE">E</a></td></tr>
+<tr><td>ES 2025 Q3b</td><td>$W=X+Y$, $V=2X-3Y$</td><td>$W\sim N(3,7)$<br>$\Cov(W,V)=-11$: correlated</td><td><a href="Unit3.html#pyqE">E</a></td></tr>
+
+<tr><td>MS 2025 Q4a</td><td>$X\sim U(-5,15)$, $Y=e^{-X/5}$</td><td>$f_Y=\frac1{4y}$ on $(e^{-3},e)$<br>$E[Y]=0.667$<br>$E[Y^2]=0.923$</td><td><a href="Unit3.html#pyqF">F</a></td></tr>
+<tr><td>MS 2021 Q4b</td><td>$g$ jumps from $-c$ to $c$ at 0</td><td>$F_X(y+c)$ for $y\lt-c$<br>$F_X(0)$ for $-c\le y\lt c$<br>$F_X(y-c)$ for $y\ge c$</td><td><a href="Unit3.html#pyqF">F</a></td></tr>
+<tr><td>ES 2021 Q2c</td><td>Laplace $X$, $Y=X^2$</td><td>$F_Y=1-e^{-\sqrt y}$, $y\ge0$</td><td><a href="Unit3.html#pyqF">F</a></td></tr>
+<tr><td>ES Nov–Dec 2024 Q3b</td><td>$X\sim U(-1,2)$, $Y=X^2$</td><td>$\frac{1}{3\sqrt y}$ on (0, 1)<br>$\frac{1}{6\sqrt y}$ on (1, 4)</td><td><a href="Unit3.html#pyqF">F</a></td></tr>
+<tr><td>ES July 2024 Q3b</td><td>$X\sim U(-\frac\pi2,\frac\pi2)$, $Y=\tan X$</td><td>Cauchy $\frac{1}{\pi(1+y^2)}$</td><td><a href="Unit3.html#pyqF">F</a></td></tr>
+<tr><td>ES 2022 Q3c</td><td>$Y=e^X$</td><td>$F_Y=F_X(\ln y)$<br>log-normal for $N(0,1)$<br>$E[Y]=\sqrt e=1.649$<br>$\Var Y=e^2-e=4.671$</td><td><a href="Unit3.html#pyqF">F</a></td></tr>
+
+<tr><td>ES 2021 Q3b</td><td>$W=\min(X,Y)$</td><td>$F_W=F_X+F_Y-F_{XY}(w,w)$<br>Exp(λ + μ) for independent exponentials</td><td><a href="Unit3.html#pyqG">G</a></td></tr>
+<tr><td>ES Nov–Dec 2024 Q3c</td><td>$XY$, iid $U(0,1)$</td><td>$f_Z=-\ln z$, $0\lt z\lt1$</td><td><a href="Unit3.html#pyqG">G</a></td></tr>
+<tr><td>ES 2025 Q3c</td><td>iid Exp(1): $X-Y$, $XY$</td><td>$X-Y$: $\frac12e^{-|z|}$<br>$XY$: $\int_0^\infty\frac1xe^{-x-r/x}dx$</td><td><a href="Unit3.html#pyqG">G</a></td></tr>
+
+<tr><td>ES July 2024 Q3a<br>ES June 2026 Q4b</td><td>state and prove the CLT</td><td>proof skeleton in <a href="#s-clt">§12</a></td><td><a href="Unit3.html#pyqH">H</a></td></tr>
+</table>
+
+<p class="muted small" style="margin-top:40px">Built from the <a href="Unit3.html">full Unit 3 notes</a> (lecturer's handwritten notes pp. 42–82 and past papers 2021–2026). Conditional densities and the LLN are standard syllabus topics that the handwritten notes skip (Schaum's Outline, Hsu, Ch. 3–4).</p>
+</main>
+</body>
+</html>

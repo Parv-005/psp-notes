@@ -516,6 +516,39 @@
     items: [{ pts: [[-0.4, 0], [0, 0], [1, 0.5], [2, 0.5], [3, 0], [3.4, 0]], color: 'c1' }, { area: { pts: [[0, 0], [1, 0.5], [2, 0.5], [3, 0]] }, color: 'c1', opacity: 0.18 }],
     caption: 'U(0,1) + U(0,2): a trapezoid (unequal widths ⇒ flat top)' };
 
+  // ---- "which method" worked examples (§9) ----
+  const yr = Math.exp(-1.5);
+  PLOTS.wmMapA = {
+    w: 300, h: 220, x: [-0.1, 1.3], y: [-0.2, 4], xlabel: 'x', ylabel: 'y = g(x)', xticks: [{ v: yr, l: 'e^{-y}' }, 1], yticks: [{ v: 1.5, l: 'y' }],
+    items: [{ fn: x => -Math.log(x), from: 0.018, to: 1, color: 'c1' },
+      { hline: 1.5, from: 0, to: 1.2, color: 'c2' }, { vline: yr, from: 0, to: 1.5, color: 'c2' }, { dot: [yr, 1.5], color: 'c2' },
+      { text: 'g(x) = −ln x', at: [0.62, 2.6], size: 12, color: 'c1' }, { text: 'one root', at: [0.6, 1.75], size: 11.5, color: 'c2' }],
+    caption: 'Decreasing: each height y is hit once, at x = e^{-y}'
+  };
+  PLOTS.wmFA = {
+    w: 300, h: 220, x: [-0.3, 5], y: [0, 1.15], xlabel: 'y', ylabel: 'f_Y(y)', xticks: [1, 2, 3, 4], yticks: [1],
+    items: [{ fn: y => Math.exp(-y), from: 0, to: 5, color: 'c2' }, { dot: [0, 1], color: 'c2' }],
+    caption: 'f_Y(y) = e^{-y}, y > 0: Exp(1)'
+  };
+  PLOTS.wmMapB = {
+    w: 320, h: 230, x: [-1.2, 3.4], y: [-0.3, 4.6], xlabel: 'x', ylabel: 'y = g(x)', xticks: [-0.5, 1, 3], yticks: [4],
+    items: [{ pts: [[0, -0.3], [3, -0.3], [3, 4.6], [0, 4.6]], close: true, fill: 'c1', opacity: 0.08, noStroke: true },
+      { fn: x => (x - 1) ** 2, from: -1.15, to: 0, color: 'mu', dash: true },
+      { fn: x => (x - 1) ** 2, from: 0, to: 3, color: 'c1' },
+      { hline: 0.49, from: -1.2, to: 3.4, color: 'c2' }, { dot: [0.3, 0.49], color: 'c2' }, { dot: [1.7, 0.49], color: 'c2' },
+      { hline: 2.25, from: -1.2, to: 3.4, color: 'c2' }, { dot: [2.5, 2.25], color: 'c2' }, { dot: [-0.5, 2.25], color: 'mu', open: true },
+      { text: 'support of X', at: [1.5, 4.25], size: 11.5, color: 'c1' }, { text: 'outside', at: [-0.78, 1.55], size: 11, color: 'mu' }, { text: 'y = 0.49', at: [2.8, 0.68], size: 11, color: 'c2' }, { text: 'y = 2.25', at: [1.6, 2.45], size: 11, color: 'c2' }],
+    caption: 'y = 0.49: two roots inside. y = 2.25: one root is outside (0, 3)'
+  };
+  PLOTS.wmFB = {
+    w: 300, h: 230, x: [-0.2, 4.6], y: [0, 0.8], xlabel: 'y', ylabel: 'f_Y(y)', xticks: [1, 2, 3, 4], yticks: [{ v: 2 / 9, l: '2/9' }, { v: 1 / 6, l: '1/6' }],
+    items: [{ fn: y => 2 / (9 * Math.sqrt(y)), from: 0.08, to: 1, color: 'c2' },
+      { fn: y => 1 / (9 * Math.sqrt(y)) + 1 / 9, from: 1, to: 4, color: 'c2' },
+      { vline: 4, from: 0, to: 1 / 6, color: 'c2', dash: false }, { vline: 1, from: 0, to: 0.8, dash: true },
+      { text: 'two roots', at: [0.5, 0.09], size: 11 }, { text: 'one root', at: [2.5, 0.09], size: 11 }],
+    caption: 'f_Y: two roots on (0, 1), one root on (1, 4)'
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     const put = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
     put('fig-map3', conceptMap());

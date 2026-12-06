@@ -30,6 +30,7 @@
 
 <div class="box tip">
   <span class="bt">How to use this unit</span>
+  <p><b>Revision sheet:</b> every formula, a step-by-step method for each question type, one worked PYQ per topic and every PYQ answer are on the <a href="Unit3-Summary.html">Unit 3 formula &amp; revision sheet</a>.</p>
   <p>Unit 2 was about <em>one</em> random number. Real systems produce several at once: the bit that was sent and the bit that was received; the $x$ and $y$ coordinates of a dart; the noise voltage at two different instants. This unit teaches you to describe such numbers <b>together</b>. It also asks what happens to a random variable when it passes through a function such as an amplifier, a rectifier or a quantizer. Unit 4 (random processes) is really "infinitely many random variables described together", so everything here gets reused there.</p>
   <p>This is the hardest unit of the course, so it is written slowly, and it now starts with a picture-first tour (§0) before the formal sections. Every derivation is shown <b>one step per line</b>. The small grey text beside a line says <span style="color:#8a8f99">why that step is allowed</span>. After most results there is a paragraph saying, in plain words, what the result <em>means</em>. Don't skip those paragraphs: in exams, knowing what a formula means is what tells you which formula to use.</p>
   <p>Colour code:
@@ -1434,12 +1435,147 @@ F_Y(\beta)&=P(Y\le\beta)\\
 <div class="box key"><span class="bt">Which method for $Y=g(X)$? Decide in ten seconds</span>
 <table>
 <tr><th>Look at the graph of $g$ over the support of $X$</th><th>Use</th></tr>
-<tr><td>strictly increasing or decreasing (one root for each $y$)</td><td>$f_Y(y)=f_X(x)\Big/|g'(x)|$ at $x=g^{-1}(y)$</td></tr>
-<tr><td>goes up and down (several roots), no flat pieces</td><td>sum over the roots: $\sum_kf_X(x_k)/|g'(x_k)|$, <b>keeping only roots inside the support</b></td></tr>
+<tr><td>strictly increasing or decreasing (one root for each $y$)</td><td>$f_Y(y)=f_X(x)\Big/|g'(x)|$ at $x=g^{-1}(y)$<br><a href="#wm-one">Worked example below ↓</a></td></tr>
+<tr><td>goes up and down (several roots), no flat pieces</td><td>sum over the roots: $\sum_kf_X(x_k)/|g'(x_k)|$, <b>keeping only roots inside the support</b><br><a href="#wm-many">Worked example below ↓</a></td></tr>
 <tr><td>has flat pieces (clipper, rectifier, limiter, quantizer, $\min(X,c)$)</td><td><b>CDF method</b>; each flat piece gives an impulse (a jump in $F_Y$)</td></tr>
 <tr><td>unsure / piecewise / anything else</td><td>CDF method: it always works</td></tr>
 <tr><td>only $E[g(X)]$ or $P(g(X)\in A)$ is asked</td><td>don't find $f_Y$ at all: $\int g\,f_X$, or translate the event to $X$</td></tr>
 </table></div>
+
+<div class="ex" id="wm-one"><span class="bt"><span class="tag-lvl lvl-e">Easy</span>Row 1 in action: one root. $X\sim U(0,1)$, $Y=-\ln X$</span>
+<p>Find the PDF of $Y$.</p>
+<details class="sol" open><summary>Solution, step by step</summary>
+<div class="plots-row"><div data-plot="wmMapA"></div><div data-plot="wmFA"></div></div>
+<p><b>Step 1: look at the graph of $g(x)=-\ln x$ over the support $(0,1)$.</b></p>
+<p>Its slope is $g'(x)=-\dfrac1x$, which is negative for every $x$ in $(0,1)$.</p>
+<p>So $g$ is strictly <b>decreasing</b>: every height $y$ is reached exactly once.</p>
+<p>That is the first row of the table: one root, use $f_Y=f_X/|g'|$.</p>
+<p><b>Step 2: find the range of $Y$.</b> Put the ends of the support into $g$:</p>
+$$\begin{aligned}
+x\to0^+&\ \Rightarrow\ y=-\ln x\to\infty\\
+x=1&\ \Rightarrow\ y=-\ln1=0
+\end{aligned}$$
+<p>So $Y$ lives on $(0,\infty)$.</p>
+<p>(The endpoints swapped places because $g$ is decreasing.)</p>
+<p><b>Step 3: solve $g(x)=y$ for the root.</b></p>
+$$\begin{aligned}
+y&=-\ln x\\
+\ln x&=-y\\
+x&=e^{-y}
+\end{aligned}$$
+<p><b>Step 4: the slope at the root, written in terms of $y$.</b></p>
+$$\begin{aligned}
+|g'(x)|&=\frac1x\\
+&=\frac{1}{e^{-y}} &&\why{put in the root $x=e^{-y}$}\\
+&=e^{y}
+\end{aligned}$$
+<p><b>Step 5: the PDF of $X$ at the root.</b></p>
+<p>$f_X=1$ on $(0,1)$, and the root $e^{-y}$ is inside $(0,1)$ for every $y\gt0$.</p>
+$$f_X\big(e^{-y}\big)=1$$
+<p><b>Step 6: assemble.</b></p>
+$$\begin{aligned}
+f_Y(y)&=\frac{f_X(x)}{|g'(x)|}\Big|_{x=e^{-y}}\\
+&=\frac{1}{e^{y}}\\
+&=e^{-y},\qquad y\gt0
+\end{aligned}$$
+<p>and $f_Y(y)=0$ for $y\le0$.</p>
+<p>So $Y\sim$ Exp(1).</p>
+<p><b>Step 7: check.</b> The area is 1:</p>
+$$\int_0^\infty e^{-y}\,dy=1\ ✓$$
+<p>The CDF method gives the same answer:</p>
+$$\begin{aligned}
+F_Y(y)&=P(-\ln X\le y)\\
+&=P(\ln X\ge-y) &&\why{multiplying by −1 flips the inequality}\\
+&=P(X\ge e^{-y}) &&\why{$e^{(\cdot)}$ is increasing}\\
+&=1-e^{-y}\\
+f_Y(y)&=e^{-y}\ ✓
+\end{aligned}$$
+<p><b>What it means:</b> this is the inverse-CDF trick from Example 9.8. It turns uniform random numbers into exponential ones.</p></details></div>
+
+<div class="ex" id="wm-many"><span class="bt"><span class="tag-lvl lvl-m">Medium</span>Row 2 in action: several roots, keep only those inside the support. $f_X(x)=\frac{2x}{9}$ on $(0,3)$, $Y=(X-1)^2$</span>
+<p>Find the PDF of $Y$.</p>
+<details class="sol" open><summary>Solution, step by step</summary>
+<div class="plots-row"><div data-plot="wmMapB"></div><div data-plot="wmFB"></div></div>
+<p><b>Step 1: look at the graph of $g(x)=(x-1)^2$ over the support $(0,3)$.</b></p>
+<p>It is a parabola with its lowest point at $x=1$.</p>
+<p>It goes <b>down</b> on $(0,1)$ and <b>up</b> on $(1,3)$, and it has no flat pieces.</p>
+<p>That is the second row of the table: sum over the roots, keeping only the roots inside the support.</p>
+<p><b>Step 2: find the range of $Y$.</b></p>
+$$\begin{aligned}
+\text{lowest: }&g(1)=0\\
+\text{at the left end: }&g(0)=1\\
+\text{at the right end: }&g(3)=4
+\end{aligned}$$
+<p>So $Y$ lives on $[0,4)$.</p>
+<p><b>Step 3: solve $g(x)=y$ for the roots.</b></p>
+$$\begin{aligned}
+(x-1)^2&=y\\
+x-1&=\pm\sqrt y\\
+x_1&=1-\sqrt y\\
+x_2&=1+\sqrt y
+\end{aligned}$$
+<p><b>Step 4: keep only the roots inside the support $(0,3)$.</b> This is the step people skip.</p>
+<ul>
+  <li>$x_1=1-\sqrt y\gt0$ only when $\sqrt y\lt1$, i.e. $y\lt1$.</li>
+  <li>$x_2=1+\sqrt y\lt3$ only when $\sqrt y\lt2$, i.e. $y\lt4$.</li>
+</ul>
+<p>So the number of roots changes at $y=1$:</p>
+<ul>
+  <li>For $0\lt y\lt1$: two roots, $x_1$ and $x_2$.</li>
+  <li>For $1\lt y\lt4$: one root, $x_2$ only.</li>
+</ul>
+<p>In the left picture, the line at height 0.49 cuts the curve twice inside the shaded support. The line at height 2.25 cuts it once inside, and once at $x=-0.5$, which is outside, so that root is dropped.</p>
+<p><b>Step 5: the slope at each root.</b></p>
+$$\begin{aligned}
+g'(x)&=2(x-1)\\
+|g'(x_1)|&=|2(-\sqrt y)|=2\sqrt y\\
+|g'(x_2)|&=|2(\sqrt y)|=2\sqrt y
+\end{aligned}$$
+<p><b>Step 6: the PDF of $X$ at each root.</b></p>
+$$\begin{aligned}
+f_X(x_1)&=\frac{2(1-\sqrt y)}{9}\\
+f_X(x_2)&=\frac{2(1+\sqrt y)}{9}
+\end{aligned}$$
+<p><b>Step 7a: assemble for $0\lt y\lt1$</b> (both roots).</p>
+$$\begin{aligned}
+f_Y(y)&=\frac{f_X(x_1)}{|g'(x_1)|}+\frac{f_X(x_2)}{|g'(x_2)|}\\
+&=\frac{1}{2\sqrt y}\Big[\frac{2(1-\sqrt y)}{9}+\frac{2(1+\sqrt y)}{9}\Big]\\
+&=\frac{1}{2\sqrt y}\cdot\frac{4}{9} &&\why{the $\pm\sqrt y$ terms cancel}\\
+&=\frac{2}{9\sqrt y}
+\end{aligned}$$
+<p><b>Step 7b: assemble for $1\lt y\lt4$</b> (only $x_2$).</p>
+$$\begin{aligned}
+f_Y(y)&=\frac{f_X(x_2)}{|g'(x_2)|}\\
+&=\frac{1}{2\sqrt y}\cdot\frac{2(1+\sqrt y)}{9}\\
+&=\frac{1+\sqrt y}{9\sqrt y}\\
+&=\frac{1}{9\sqrt y}+\frac19
+\end{aligned}$$
+<p><b>Answer:</b></p>
+$$f_Y(y)=\begin{cases}\dfrac{2}{9\sqrt y},&0\lt y\lt1\\[8pt]\dfrac{1}{9\sqrt y}+\dfrac19,&1\lt y\lt4\\[8pt]0,&\text{otherwise}\end{cases}$$
+<p><b>Step 8: check the area.</b></p>
+$$\begin{aligned}
+\int_0^1\frac{2}{9\sqrt y}\,dy&=\frac29\Big[2\sqrt y\Big]_0^1\\
+&=\frac49\\[4pt]
+\int_1^4\Big(\frac{1}{9\sqrt y}+\frac19\Big)dy&=\frac19\Big[2\sqrt y\Big]_1^4+\frac19\cdot3\\
+&=\frac29+\frac39\\
+&=\frac59\\[4pt]
+\text{total}&=\frac49+\frac59=1\ ✓
+\end{aligned}$$
+<p><b>Cross-check with the CDF method.</b></p>
+<p>For $0\le y\lt1$, both ends of the interval are inside the support:</p>
+$$\begin{aligned}
+F_Y(y)&=P\big(1-\sqrt y\le X\le1+\sqrt y\big)\\
+&=\frac{(1+\sqrt y)^2-(1-\sqrt y)^2}{9} &&\why{$F_X(x)=x^2/9$ on $(0,3)$}\\
+&=\frac{4\sqrt y}{9}
+\end{aligned}$$
+<p>For $1\le y\lt4$, the left end is below 0, so the interval starts at 0:</p>
+$$\begin{aligned}
+F_Y(y)&=P\big(0\lt X\le1+\sqrt y\big)\\
+&=\frac{(1+\sqrt y)^2}{9}
+\end{aligned}$$
+<p>At $y=4$ this is $\frac{9}{9}=1$ ✓.</p>
+<p>Differentiating the two pieces gives $\frac{2}{9\sqrt y}$ and $\frac{1+\sqrt y}{9\sqrt y}$ ✓.</p>
+<p><b>What it means:</b> for $y\lt1$, two different inputs (one on each side of $x=1$) produce the same output, so their probabilities add. Above $y=1$, only the right branch can reach that high, so only one input contributes. Forgetting Step 4 would give $\frac{2}{9\sqrt y}$ all the way to 4, which has area more than 1.</p></details></div>
 
 <h3 id="linear">Linear transformation $Y=aX+b$ (lecturer)</h3>
 <div class="plots-row"><div data-plot="linMap"></div></div>
